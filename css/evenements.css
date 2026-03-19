@@ -1,0 +1,810 @@
+/* ═══════════════════════════════════════════════════════════
+   LA TABLE MÉDITERRANÉENNE — evenements.css
+   Page Événements — glissement depuis la droite (unique)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── ANIMATION EVE-REVEAL (depuis la droite) ─────────────── */
+.eve-reveal {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity .65s cubic-bezier(.16, 1, .3, 1),
+        transform .65s cubic-bezier(.16, 1, .3, 1);
+}
+
+.eve-reveal.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ── HERO ────────────────────────────────────────────────── */
+.eve-hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.eve-hero-media {
+    position: absolute;
+    inset: 0;
+}
+
+.eve-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    animation: eveHeroZoom 14s ease forwards;
+}
+
+@keyframes eveHeroZoom {
+    from {
+        transform: scale(1.06);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.eve-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10, 6, 2, .75) 0%, rgba(10, 6, 2, .45) 50%, rgba(10, 6, 2, .65) 100%);
+}
+
+.eve-hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(var(--max-width), 100% - 2 * var(--space-md));
+    margin-inline: auto;
+    max-width: 680px;
+    padding-top: var(--header-h);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.eve-hero-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--or-light);
+    display: block;
+    margin-bottom: 1rem;
+    animation: eveFadeRight .7s cubic-bezier(.16, 1, .3, 1) .3s both;
+}
+
+.eve-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: var(--blanc);
+    line-height: 1.1;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .4);
+    margin-bottom: 1.5rem;
+    animation: eveFadeRight .9s cubic-bezier(.16, 1, .3, 1) .45s both;
+}
+
+.eve-hero-title em {
+    font-style: italic;
+    color: var(--or-light);
+}
+
+.eve-hero-line {
+    width: 50px;
+    height: 1px;
+    background: var(--or);
+    margin: 0 auto 1.25rem;
+    animation: eveLineGrow .8s ease .65s both;
+}
+
+@keyframes eveLineGrow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 50px;
+    }
+}
+
+.eve-hero-sub {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 300;
+    color: rgba(255, 255, 255, .7);
+    letter-spacing: .08em;
+    margin-bottom: 2rem;
+    animation: eveFadeRight .7s cubic-bezier(.16, 1, .3, 1) .75s both;
+}
+
+.eve-hero-cta {
+    animation: eveFadeRight .7s cubic-bezier(.16, 1, .3, 1) .9s both;
+    display: inline-block;
+}
+
+@keyframes eveFadeRight {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.eve-hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: clamp(1.5rem, 4vw, 4rem);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    color: rgba(255, 255, 255, .4);
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+}
+
+.eve-scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .35), transparent);
+}
+
+
+/* ── INTRO + STATS ───────────────────────────────────────── */
+.eve-intro {
+    background-color: var(--blanc);
+    padding-block: var(--space-xl);
+}
+
+.eve-intro-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.eve-intro-text h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    margin-bottom: 1.5rem;
+}
+
+.eve-intro-text p {
+    font-size: var(--fs-md);
+    color: var(--gris-txt);
+    line-height: 1.85;
+    margin-bottom: 1rem;
+}
+
+.eve-intro-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background-color: var(--gris-light);
+    border: 1.5px solid var(--gris-light);
+    min-width: 300px;
+}
+
+.eve-stat {
+    background-color: var(--blanc);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+}
+
+.eve-stat-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--or-dark);
+    line-height: 1;
+}
+
+.eve-stat-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gris-txt);
+    margin-top: .4rem;
+}
+
+
+/* ── OFFRES ──────────────────────────────────────────────── */
+.eve-offres {
+    background-color: var(--creme);
+    padding-block: var(--space-xl);
+}
+
+.eve-offres-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eve-offre {
+    background-color: var(--blanc);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.eve-offre:hover {
+    box-shadow: 0 16px 48px rgba(44, 32, 22, .12);
+    transform: translateY(-4px);
+}
+
+.eve-offre-media {
+    overflow: hidden;
+    height: 240px;
+}
+
+.eve-offre-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s var(--ease);
+}
+
+.eve-offre:hover .eve-offre-media img {
+    transform: scale(1.05);
+}
+
+.eve-offre-body {
+    padding: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.eve-offre-tag {
+    font-family: var(--font-body);
+    font-size: .62rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--or-dark);
+    border: 1px solid var(--or-light);
+    padding: .2rem .55rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: .85rem;
+}
+
+.eve-offre-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--brun);
+    margin-bottom: .75rem;
+}
+
+.eve-offre-body>p {
+    font-size: var(--fs-sm);
+    color: var(--gris-txt);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+}
+
+.eve-offre-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    flex: 1;
+}
+
+.eve-offre-list li {
+    font-size: var(--fs-sm);
+    color: var(--gris-txt);
+    padding-left: 1.1rem;
+    position: relative;
+    font-weight: 300;
+}
+
+.eve-offre-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--or);
+    font-size: .5rem;
+    top: .25rem;
+}
+
+.eve-offre-cta {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--brun);
+    border-bottom: 1px solid var(--or);
+    padding-bottom: .2rem;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    align-self: flex-start;
+}
+
+.eve-offre-cta:hover {
+    color: var(--or-dark);
+    border-color: var(--or-dark);
+}
+
+
+/* ── AMBIANCE ────────────────────────────────────────────── */
+.eve-ambiance {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.eve-ambiance-media {
+    position: absolute;
+    inset: 0;
+}
+
+.eve-ambiance-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+.eve-ambiance-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 6, 2, .6);
+}
+
+.eve-ambiance-inner {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--space-lg);
+}
+
+.eve-ambiance-quote {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.eve-ambiance-quote p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 300;
+    color: var(--creme);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.eve-ambiance-quote cite {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--or-light);
+    letter-spacing: .08em;
+    font-style: normal;
+}
+
+
+/* ── INCLUS ──────────────────────────────────────────────── */
+.eve-inclus {
+    background-color: var(--blanc);
+    padding-block: var(--space-xl);
+}
+
+.eve-inclus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eve-inclus-item {
+    padding: 2rem;
+    background-color: var(--creme);
+    border-radius: var(--radius-sm);
+    border-top: 3px solid var(--or);
+}
+
+.eve-inclus-icon {
+    font-size: .9rem;
+    color: var(--or);
+    margin-bottom: 1rem;
+}
+
+.eve-inclus-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--brun);
+    margin-bottom: .6rem;
+}
+
+.eve-inclus-item p {
+    font-size: var(--fs-sm);
+    color: var(--gris-txt);
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+
+/* ── TÉMOIGNAGES ─────────────────────────────────────────── */
+.eve-temoignages {
+    background-color: var(--creme);
+    padding-block: var(--space-xl);
+}
+
+.eve-temoignages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eve-temoignage {
+    background-color: var(--blanc);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 20px rgba(44, 32, 22, .06);
+}
+
+.eve-temoignage-stars {
+    color: var(--or);
+    font-size: 1rem;
+    letter-spacing: .15em;
+    margin-bottom: 1rem;
+}
+
+.eve-temoignage blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--brun-mid);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+.eve-temoignage-author {
+    padding-top: 1rem;
+    border-top: 1px solid var(--gris-light);
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.eve-temoignage-nom {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--brun);
+}
+
+.eve-temoignage-lieu {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    color: var(--gris-txt);
+}
+
+
+/* ── FORMULAIRE DEVIS ────────────────────────────────────── */
+.eve-devis {
+    background-color: var(--brun);
+    padding-block: var(--space-xl);
+}
+
+.eve-devis-inner {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+}
+
+.eve-devis-text .section-label {
+    color: var(--or-light);
+}
+
+.eve-devis-text h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--creme);
+    margin-top: .5rem;
+    margin-bottom: 1.25rem;
+}
+
+.eve-devis-text h2 em {
+    color: var(--or-light);
+}
+
+.eve-devis-text>p {
+    font-size: var(--fs-md);
+    color: rgba(245, 239, 228, .65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.eve-devis-contact {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+}
+
+.eve-devis-tel,
+.eve-devis-wa {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--creme);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.eve-devis-tel:hover,
+.eve-devis-wa:hover {
+    color: var(--or-light);
+}
+
+.eve-devis-form {
+    background-color: var(--blanc);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.eve-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.eve-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.eve-form-full {
+    margin-bottom: 1.25rem;
+}
+
+.eve-form-group label {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .08em;
+    color: var(--brun-mid);
+    text-transform: uppercase;
+}
+
+.eve-form-group input,
+.eve-form-group select,
+.eve-form-group textarea {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--brun);
+    background-color: var(--creme);
+    border: 1.5px solid var(--gris-light);
+    border-radius: var(--radius-sm);
+    padding: .75rem 1rem;
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    width: 100%;
+    appearance: none;
+}
+
+.eve-form-group input:focus,
+.eve-form-group select:focus,
+.eve-form-group textarea:focus {
+    outline: none;
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(184, 151, 90, .15);
+}
+
+.eve-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.eve-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.eve-form-legal {
+    font-size: var(--fs-xs);
+    color: var(--gris-txt);
+    line-height: 1.5;
+    flex: 1;
+    min-width: 200px;
+}
+
+.eve-form-success {
+    display: none;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(34, 139, 34, .08);
+    border: 1px solid rgba(34, 139, 34, .2);
+    border-radius: var(--radius-sm);
+}
+
+.eve-form-success.visible {
+    display: flex;
+}
+
+.eve-form-success span {
+    font-size: 1.2rem;
+    color: #228B22;
+}
+
+.eve-form-success p {
+    font-size: var(--fs-sm);
+    color: var(--brun-mid);
+}
+
+
+/* ── CTA FINAL ───────────────────────────────────────────── */
+.eve-cta {
+    background: linear-gradient(135deg, var(--brun-mid) 0%, var(--brun) 100%);
+    padding-block: var(--space-lg);
+    text-align: center;
+}
+
+.eve-cta-inner {
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.eve-cta .section-label {
+    color: var(--or-light);
+}
+
+.eve-cta h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    color: var(--creme);
+    margin-bottom: 1rem;
+}
+
+.eve-cta h2 em {
+    color: var(--or-light);
+}
+
+.eve-cta p {
+    font-size: var(--fs-md);
+    color: rgba(245, 239, 228, .65);
+    margin-bottom: 2rem;
+    line-height: 1.75;
+}
+
+.eve-cta-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-secondary-light {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--creme);
+    border: 1.5px solid rgba(245, 239, 228, .4);
+    padding: .85rem 1.75rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.btn-secondary-light:hover {
+    border-color: var(--or-light);
+    color: var(--or-light);
+}
+
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .eve-offres-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .eve-inclus-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .eve-temoignages-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .eve-intro-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .eve-intro-stats {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .eve-devis-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .eve-hero-title {
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+    }
+
+    .eve-hero-scroll {
+        display: none;
+    }
+
+    .eve-offres-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin-inline: auto;
+    }
+
+    .eve-inclus-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eve-temoignages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eve-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .eve-form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .eve-cta-btns {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .eve-intro-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

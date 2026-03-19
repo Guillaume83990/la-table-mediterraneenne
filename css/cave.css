@@ -1,0 +1,762 @@
+/* ═══════════════════════════════════════════════════════════
+   LA TABLE MÉDITERRANÉENNE — cave.css
+   Page La Cave — ambiance sombre, or, typographie oenologique
+   Distinct des autres pages : fond très sombre, couleurs vins
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── VARIABLES CAVE ──────────────────────────────────────── */
+:root {
+    --cave-bg: #0E0A06;
+    --cave-surface: #1A1209;
+    --cave-card: #231810;
+    --cave-border: rgba(184, 151, 90, .18);
+    --cave-text: rgba(245, 239, 228, .75);
+    --cave-text-dim: rgba(245, 239, 228, .4);
+    --rouge-vin: #8B1A2A;
+    --blanc-vin: #D4C87A;
+    --rose-vin: #C8697A;
+    --champagne: #C8B86A;
+}
+
+/* Page entière fond sombre */
+.cave-page {
+    background-color: var(--cave-bg);
+    color: var(--cave-text);
+}
+
+.cave-page .site-footer {
+    background-color: #060403;
+}
+
+/* ── ANIMATION CAVE ──────────────────────────────────────── */
+/* Fondu + légère montée — sobre pour l'ambiance cave */
+.cave-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .65s cubic-bezier(.16, 1, .3, 1),
+        transform .65s cubic-bezier(.16, 1, .3, 1);
+}
+
+.cave-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ── HERO CAVE ───────────────────────────────────────────── */
+.cave-hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.cave-hero-media {
+    position: absolute;
+    inset: 0;
+}
+
+.cave-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    animation: caveHeroZoom 14s ease forwards;
+}
+
+@keyframes caveHeroZoom {
+    from {
+        transform: scale(1.06);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.cave-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(6, 4, 2, .3) 0%,
+            rgba(6, 4, 2, .2) 35%,
+            rgba(6, 4, 2, .7) 70%,
+            rgba(6, 4, 2, .92) 100%);
+}
+
+.cave-hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(var(--max-width), 100% - 2 * var(--space-md));
+    margin-inline: auto;
+    padding-bottom: 6rem;
+}
+
+.cave-hero-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1rem;
+    display: block;
+    animation: caveFadeUp .7s cubic-bezier(.16, 1, .3, 1) .3s both;
+}
+
+.cave-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    color: var(--blanc);
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+    animation: caveFadeUp .9s cubic-bezier(.16, 1, .3, 1) .45s both;
+}
+
+.cave-hero-title em {
+    font-style: italic;
+    color: var(--or-light);
+}
+
+.cave-hero-line {
+    width: 40px;
+    height: 1px;
+    background-color: var(--or);
+    margin-bottom: 1.25rem;
+    animation: caveLineGrow .8s ease .65s both;
+}
+
+@keyframes caveLineGrow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 40px;
+    }
+}
+
+.cave-hero-sub {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 300;
+    color: rgba(255, 255, 255, .6);
+    letter-spacing: .06em;
+    animation: caveFadeUp .7s cubic-bezier(.16, 1, .3, 1) .8s both;
+}
+
+@keyframes caveFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stats en bas du hero */
+.cave-hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 2rem;
+    background: rgba(6, 4, 2, .6);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--cave-border);
+    animation: caveFadeUp .7s ease 1s both;
+}
+
+.cave-stat {
+    text-align: center;
+    padding: 0 3rem;
+}
+
+.cave-stat-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300;
+    color: var(--or-light);
+    line-height: 1;
+}
+
+.cave-stat-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--cave-text-dim);
+    margin-top: .35rem;
+}
+
+.cave-stat-sep {
+    width: 1px;
+    height: 40px;
+    background-color: var(--cave-border);
+    flex-shrink: 0;
+}
+
+
+/* ── INTRO SOMMELIER ─────────────────────────────────────── */
+.cave-intro {
+    background-color: var(--cave-surface);
+    padding-block: var(--space-xl);
+    border-bottom: 1px solid var(--cave-border);
+}
+
+.cave-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.cave-intro .section-label {
+    color: var(--or);
+}
+
+.cave-intro h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    color: var(--creme);
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cave-intro h2 em {
+    color: var(--or-light);
+}
+
+.cave-intro p {
+    font-size: var(--fs-md);
+    color: var(--cave-text);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+}
+
+.cave-intro-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--or-light);
+    border-left: 2px solid var(--or);
+    padding-left: 1.25rem;
+    margin-top: 1.75rem;
+    line-height: 1.6;
+}
+
+.cave-intro-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+
+.cave-intro-visual img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+
+/* ── NAVIGATION RÉGIONS ──────────────────────────────────── */
+.cave-nav {
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+    background-color: var(--cave-surface);
+    border-bottom: 1px solid var(--cave-border);
+}
+
+.cave-nav-inner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.cave-nav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.cave-nav-inner {
+    -webkit-overflow-scrolling: touch;
+}
+
+.cave-nav-btn {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cave-text-dim);
+    background: none;
+    border: none;
+    padding: 1.25rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.cave-nav-btn:hover {
+    color: var(--creme);
+}
+
+.cave-nav-btn.active {
+    color: var(--or-light);
+}
+
+.cave-nav-line {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--or-dark), var(--or-light));
+    transition: left .35s var(--ease-out), width .35s var(--ease-out);
+}
+
+
+/* ── SECTIONS RÉGIONS ────────────────────────────────────── */
+.cave-sections {
+    background-color: var(--cave-bg);
+}
+
+.cave-section {
+    display: none;
+}
+
+.cave-section.active {
+    display: block;
+    animation: caveSectionIn .45s var(--ease-out) both;
+}
+
+@keyframes caveSectionIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Image région ── */
+.cave-region-hero {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+}
+
+.cave-region-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 8s ease;
+}
+
+.cave-section.active .cave-region-hero img {
+    transform: scale(1.04);
+}
+
+.cave-region-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(6, 4, 2, .15) 0%,
+            rgba(6, 4, 2, .65) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+}
+
+.cave-region-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--blanc);
+    letter-spacing: .04em;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, .4);
+}
+
+.cave-region-sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--or-light);
+    margin-top: .4rem;
+}
+
+
+/* ── Grille des vins ── */
+.cave-vins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    padding-block: 0;
+    background-color: var(--cave-border);
+}
+
+.vin-card {
+    display: flex;
+    background-color: var(--cave-card);
+    transition: background-color var(--dur-fast) var(--ease);
+    overflow: hidden;
+}
+
+.vin-card:hover {
+    background-color: #2C1E12;
+}
+
+/* Bande couleur vin à gauche */
+.vin-color {
+    width: 4px;
+    flex-shrink: 0;
+}
+
+.vin-rouge {
+    background-color: var(--rouge-vin);
+}
+
+.vin-blanc {
+    background-color: var(--blanc-vin);
+}
+
+.vin-rose {
+    background-color: var(--rose-vin);
+}
+
+.vin-champagne {
+    background-color: var(--champagne);
+}
+
+.vin-body {
+    flex: 1;
+    padding: 1.75rem 1.75rem 1.5rem;
+}
+
+.vin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: .4rem;
+}
+
+.vin-nom {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 400;
+    color: var(--creme);
+    line-height: 1.2;
+    flex: 1;
+}
+
+.vin-millesime {
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--or);
+    flex-shrink: 0;
+    letter-spacing: .05em;
+}
+
+.vin-appellation {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--or-light);
+    margin-bottom: .5rem;
+}
+
+.vin-cepage {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    color: var(--cave-text-dim);
+    margin-bottom: .75rem;
+    font-style: italic;
+}
+
+.vin-desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--cave-text);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+}
+
+.vin-prix {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cave-border);
+}
+
+.vin-verre,
+.vin-bouteille {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--or);
+}
+
+.vin-verre small,
+.vin-bouteille small {
+    font-family: var(--font-body);
+    font-size: .65rem;
+    font-weight: 400;
+    color: var(--cave-text-dim);
+    letter-spacing: .06em;
+    margin-left: .15rem;
+}
+
+
+/* ── ACCORDS METS & VINS ─────────────────────────────────── */
+.cave-accords {
+    background-color: var(--cave-surface);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--cave-border);
+}
+
+.cave-accords-inner {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.cave-accords .section-label {
+    color: var(--or);
+}
+
+.cave-accords h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    color: var(--creme);
+    margin-top: .5rem;
+    margin-bottom: 1.25rem;
+}
+
+.cave-accords h2 em {
+    color: var(--or-light);
+}
+
+.cave-accords>.cave-accords-inner>.cave-accords-text>p {
+    font-size: var(--fs-md);
+    color: var(--cave-text);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.cave-accords-items {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    margin-bottom: 2rem;
+}
+
+.accord-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.accord-plat {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--creme);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.accord-dot-line {
+    flex: 1;
+    height: 1px;
+    background-image: repeating-linear-gradient(to right,
+            var(--cave-border) 0px,
+            var(--cave-border) 4px,
+            transparent 4px,
+            transparent 10px);
+    min-width: 30px;
+}
+
+.accord-vin {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--or-light);
+    font-style: italic;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.cave-accords-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+
+.cave-accords-visual img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ── CTA CAVE ────────────────────────────────────────────── */
+.cave-cta {
+    background-color: var(--cave-bg);
+    padding-block: var(--space-lg);
+    text-align: center;
+    border-top: 1px solid var(--cave-border);
+}
+
+.cave-cta-inner {
+    max-width: 560px;
+    margin-inline: auto;
+}
+
+.cave-cta .section-label {
+    color: var(--or);
+}
+
+.cave-cta h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    color: var(--creme);
+    margin-bottom: 1rem;
+}
+
+.cave-cta h2 em {
+    color: var(--or-light);
+}
+
+.cave-cta p {
+    font-size: var(--fs-md);
+    color: var(--cave-text);
+    margin-bottom: 2rem;
+    line-height: 1.75;
+}
+
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .cave-intro-grid {
+        grid-template-columns: 1fr 320px;
+    }
+
+    .cave-accords-inner {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Hero */
+    .cave-hero-stats {
+        gap: 0;
+        padding: 1.25rem 1rem;
+    }
+
+    .cave-stat {
+        padding: 0 1.25rem;
+    }
+
+    .cave-stat-num {
+        font-size: 1.5rem;
+    }
+
+    /* Intro */
+    .cave-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .cave-intro-visual img {
+        height: 340px;
+    }
+
+    /* Nav */
+    /* Nav régions mobile — texte réduit + scroll horizontal */
+    .cave-nav-btn {
+        padding: .9rem .6rem;
+        font-size: .55rem;
+        letter-spacing: .08em;
+    }
+
+    /* Région hero */
+    .cave-region-hero {
+        height: 260px;
+    }
+
+    /* Grille vins → 1 colonne */
+    .cave-vins-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Accords */
+    .cave-accords-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .cave-accords-visual img {
+        height: 300px;
+    }
+
+    /* Accord items : empiler sur mobile */
+    .accord-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .25rem;
+    }
+
+    .accord-dot-line {
+        display: none;
+    }
+
+    .accord-vin {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .cave-stat-sep {
+        display: none;
+    }
+
+    .cave-hero-stats {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .cave-stat {
+        padding: 0 1rem;
+    }
+}

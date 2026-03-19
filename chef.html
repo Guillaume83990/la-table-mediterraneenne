@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+    <meta name="description"
+        content="Marc Villeneuve, Chef exécutif de La Table Méditerranéenne à Saint-Tropez. Découvrez son parcours, sa philosophie culinaire et sa passion pour les produits locaux du Var." />
+    <meta name="keywords"
+        content="chef gastronomique Saint-Tropez, Marc Villeneuve chef, cuisine méditerranéenne Var, chef étoilé Côte d'Azur" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="Le Chef — Marc Villeneuve · La Table Méditerranéenne Saint-Tropez" />
+    <meta property="og:description"
+        content="Découvrez Marc Villeneuve, chef exécutif de La Table Méditerranéenne — son parcours, sa philosophie et sa passion pour les produits du terroir varois." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/chef.html" />
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marc Villeneuve",
+    "jobTitle": "Chef Exécutif",
+    "worksFor": {
+      "@type": "Restaurant",
+      "name": "La Table Méditerranéenne",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Saint-Tropez",
+        "addressCountry": "FR"
+      }
+    },
+    "description": "Chef gastronomique spécialisé dans la cuisine méditerranéenne et les produits du terroir varois"
+  }
+  </script>
+
+    <title>Le Chef Marc Villeneuve — La Table Méditerranéenne · Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/chef.html" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/chef.css" />
+</head>
+
+<body>
+
+    <!-- ── HEADER ── -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+            <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
+                    <li><a href="chef.html" class="active" data-i18n="nav.chef">Le Chef</a></li>
+                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
+                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-flag">🇫🇷</span>
+                    <span class="lang-code">FR</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" id="lang-dropdown">
+                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
+                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
+                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                </div>
+            </div>
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ── MENU MOBILE ── -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
+        <nav>
+            <ul>
+                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
+                <li><a href="chef.html" class="active" data-i18n="nav.chef">Le Chef</a></li>
+                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
+                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
+                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                <li><a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
+                        class="btn-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur
+                        WhatsApp</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-lang">
+            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
+            <span class="mobile-lang-sep">·</span>
+            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
+            <span class="mobile-lang-sep">·</span>
+            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ── HERO ── -->
+        <section class="chef-hero">
+            <div class="chef-hero-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/hero-chef-mobile.webp" width="768" height="960" />
+                    <img src="images/hero-chef-desktop.webp"
+                        alt="Marc Villeneuve, Chef exécutif de La Table Méditerranéenne Saint-Tropez"
+                        class="chef-hero-img" fetchpriority="high" decoding="async" width="1920" height="1080" />
+                </picture>
+                <div class="chef-hero-overlay"></div>
+            </div>
+            <div class="chef-hero-content">
+                <div class="chef-hero-inner">
+                    <p class="chef-hero-label" data-i18n="chef.hero.label">Chef Exécutif</p>
+                    <h1 class="chef-hero-name" data-i18n="chef.hero.name">Marc<br /><em>Villeneuve</em></h1>
+                    <div class="chef-hero-line"></div>
+                    <blockquote class="chef-hero-quote" data-i18n="chef.hero.quote">
+                        « La cuisine méditerranéenne n'est pas une recette — c'est une mémoire, une lumière, une façon
+                        d'être au monde. »
+                    </blockquote>
+                </div>
+            </div>
+            <div class="chef-hero-scroll" aria-hidden="true">
+                <span data-i18n="hero.scroll">Défiler</span>
+                <div class="chef-scroll-line"></div>
+            </div>
+        </section>
+
+
+        <!-- ── BIOGRAPHIE ── -->
+        <section class="chef-bio">
+            <div class="container chef-bio-grid">
+
+                <div class="chef-bio-text">
+                    <span class="section-label chef-reveal" data-i18n="chef.bio.label">Biographie</span>
+                    <h2 class="chef-reveal" data-i18n="chef.bio.title">Une vie au service<br />de la
+                        <em>Méditerranée</em>
+                    </h2>
+                    <p class="chef-reveal" data-i18n="chef.bio.p1">
+                        Né à Toulon en 1978 dans une famille de pêcheurs, Marc Villeneuve grandit avec la mer comme
+                        horizon et les filets comme premier terrain de jeu. Dès l'adolescence, il passe ses après-midis
+                        dans la cuisine de sa grand-mère, apprenant que chaque plat raconte l'histoire d'un territoire.
+                    </p>
+                    <p class="chef-reveal" data-i18n="chef.bio.p2">
+                        Après sa formation à l'École Hôtelière de Marseille, il fait ses armes dans les grandes maisons
+                        — Paris, Lyon, puis la Côte d'Azur — avant de rejoindre des cuisines étoilées à Monaco et Nice.
+                        Mais c'est à Saint-Tropez qu'il trouve enfin son ancrage, sa lumière, son identité.
+                    </p>
+                    <p class="chef-reveal" data-i18n="chef.bio.p3">
+                        En 2012, il fonde La Table Méditerranéenne avec une conviction simple : la grande cuisine ne
+                        vient pas de Paris. Elle vient de la mer à l'aube, des marchés de Cogolin, des collines du Var.
+                    </p>
+                    <div class="chef-bio-distinctions chef-reveal">
+                        <div class="distinction">
+                            <span class="distinction-icon">✦</span>
+                            <span data-i18n="chef.dist1">Gault &amp; Millau — Jeune Talent 2014</span>
+                        </div>
+                        <div class="distinction">
+                            <span class="distinction-icon">✦</span>
+                            <span data-i18n="chef.dist2">Toques Blanches Méditerranée — Membre depuis 2016</span>
+                        </div>
+                        <div class="distinction">
+                            <span class="distinction-icon">✦</span>
+                            <span data-i18n="chef.dist3">Maître Restaurateur — Label d'État 2018</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chef-bio-visual">
+                    <div class="chef-bio-img-wrap chef-reveal">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="images/chef-portrait-mobile.webp" width="480"
+                                height="600" />
+                            <img src="images/chef-portrait-desktop.webp"
+                                alt="Portrait de Marc Villeneuve, chef gastronomique à Saint-Tropez" width="520"
+                                height="650" loading="lazy" decoding="async" />
+                        </picture>
+                        <div class="chef-bio-badge chef-reveal">
+                            <span class="badge-year">2012</span>
+                            <span class="badge-txt" data-i18n="chef.badge">Fondateur</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ── PHILOSOPHIE ── -->
+        <section class="chef-philo">
+            <div class="chef-philo-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/chef-cuisine-mobile.webp" width="768"
+                        height="500" />
+                    <img src="images/chef-cuisine-desktop.webp"
+                        alt="Le chef Marc Villeneuve en action dans les cuisines de La Table Méditerranéenne"
+                        width="1920" height="700" loading="lazy" decoding="async" />
+                </picture>
+                <div class="chef-philo-overlay"></div>
+            </div>
+            <div class="container chef-philo-inner">
+                <span class="section-label chef-reveal" data-i18n="chef.philo.label">Philosophie</span>
+                <h2 class="chef-philo-title chef-reveal" data-i18n="chef.philo.title">
+                    « Cuisiner, c'est<br /><em>écouter</em> la saison. »
+                </h2>
+                <div class="chef-philo-cols">
+                    <p class="chef-reveal" data-i18n="chef.philo.p1">
+                        Pour Marc Villeneuve, la grande cuisine commence avant les fourneaux — elle commence au marché à
+                        6h du matin, dans la conversation avec le pêcheur, dans la confiance accordée au maraîcher bio
+                        de Ramatuelle qui cultive les meilleures courgettes du Var.
+                    </p>
+                    <p class="chef-reveal" data-i18n="chef.philo.p2">
+                        Sa carte, renouvelée chaque semaine, refuse l'immobilisme des grands restaurants. Pas de plats
+                        signature immuables, pas de menu figé depuis dix ans. Seulement ce que la saison propose,
+                        interprété avec les techniques acquises dans les meilleures cuisines d'Europe.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ── PARCOURS / TIMELINE ── -->
+        <section class="chef-parcours">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label chef-reveal" data-i18n="chef.parcours.label">Parcours</span>
+                    <h2 class="chef-reveal" data-i18n="chef.parcours.title">Les étapes d'un <em>destin</em></h2>
+                </div>
+
+                <div class="chef-timeline">
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">1996</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="chef.t1.titre">École Hôtelière de Marseille</h3>
+                            <p data-i18n="chef.t1.desc">Formation en cuisine classique française. Prix d'excellence —
+                                meilleur apprenti de la promotion 1998.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">1999</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="chef.t2.titre">Paris — Restaurant Ledoyen</h3>
+                            <p data-i18n="chef.t2.desc">Commis puis demi-chef de partie. Première rencontre avec
+                                l'exigence des maisons étoilées — rigueur et précision.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">2003</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="chef.t3.titre">Lyon — Bocuse</h3>
+                            <p data-i18n="chef.t3.desc">Trois années fondatrices aux côtés des équipes de Paul Bocuse.
+                                Maîtrise des sauces classiques, des fonds, de la technique française au sommet.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">2006</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="chef.t4.titre">Monaco — Hôtel de Paris</h3>
+                            <p data-i18n="chef.t4.desc">Chef de partie puis sous-chef. Découverte des produits
+                                méditerranéens d'exception — poissons nobles, truffes, agrumes de la Riviera.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">2009</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 data-i18n="chef.t5.titre">Nice — Chef Exécutif</h3>
+                            <p data-i18n="chef.t5.desc">Premier poste de chef exécutif. Développement d'une cuisine
+                                personnelle, ancrée dans les produits de la région PACA.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item chef-reveal">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-dot timeline-dot--gold"></div>
+                        <div class="timeline-content timeline-content--highlight">
+                            <h3 data-i18n="chef.t6.titre">La Table Méditerranéenne — Saint-Tropez</h3>
+                            <p data-i18n="chef.t6.desc">Fondation du restaurant avec une vision claire : une cuisine
+                                gastronomique enracinée dans le terroir varois, à mi-chemin entre tradition et création.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ── PRODUCTEURS ── -->
+        <section class="chef-producteurs">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label chef-reveal" data-i18n="chef.prod.label">Nos partenaires</span>
+                    <h2 class="chef-reveal" data-i18n="chef.prod.title">Les <em>artisans</em> du goût</h2>
+                    <p class="chef-prod-intro chef-reveal" data-i18n="chef.prod.intro">
+                        Derrière chaque assiette, des hommes et des femmes qui cultivent, pêchent et élèvent avec
+                        passion dans le Var et la Provence.
+                    </p>
+                </div>
+
+                <div class="chef-prod-grid">
+
+                    <div class="prod-card chef-reveal">
+                        <div class="prod-card-img">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="images/pecheur-mobile.webp" width="320"
+                                    height="240" />
+                                <img src="images/pecheur-desktop.webp"
+                                    alt="Pêcheur local de Cogolin — partenaire de La Table Méditerranéenne" width="400"
+                                    height="300" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="prod-card-body">
+                            <span class="prod-tag" data-i18n="chef.prod1.tag">Pêche</span>
+                            <h3 data-i18n="chef.prod1.nom">Les Pêcheurs de Cogolin</h3>
+                            <p data-i18n="chef.prod1.desc">Pêche artisanale en Méditerranée — loup, daurade,
+                                saint-pierre livrés à l'aube chaque matin. Partenariat depuis 2012.</p>
+                        </div>
+                    </div>
+
+                    <div class="prod-card chef-reveal">
+                        <div class="prod-card-img">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="images/maraicher-local-mobile.webp"
+                                    width="320" height="240" />
+                                <img src="images/maraicher-local-desktop.webp"
+                                    alt="Maraîcher bio du Var — légumes et herbes aromatiques pour La Table Méditerranéenne"
+                                    width="400" height="300" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="prod-card-body">
+                            <span class="prod-tag" data-i18n="chef.prod2.tag">Maraîchage</span>
+                            <h3 data-i18n="chef.prod2.nom">Ferme des Collines — Ramatuelle</h3>
+                            <p data-i18n="chef.prod2.desc">Culture biologique de légumes anciens, herbes aromatiques et
+                                fleurs comestibles sur les hauteurs de Ramatuelle.</p>
+                        </div>
+                    </div>
+
+                    <div class="prod-card chef-reveal">
+                        <div class="prod-card-img">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="images/vignoble-var-mobile.webp" width="320"
+                                    height="240" />
+                                <img src="images/vignoble-var-desktop.webp"
+                                    alt="Vigneron des Côtes de Provence — cave partenaire de La Table Méditerranéenne"
+                                    width="400" height="300" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="prod-card-body">
+                            <span class="prod-tag" data-i18n="chef.prod3.tag">Viticulture</span>
+                            <h3 data-i18n="chef.prod3.nom">Château Sainte-Roseline — Les Arcs</h3>
+                            <p data-i18n="chef.prod3.desc">Vins de Provence d'exception — rosés, blancs et rouges qui
+                                accompagnent notre carte depuis l'ouverture du restaurant.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ── CTA ── -->
+        <section class="chef-cta">
+            <div class="container chef-cta-inner">
+                <span class="section-label" data-i18n="chef.cta.label">Rencontrez le chef</span>
+                <h2 data-i18n="chef.cta.title">Vivez l'expérience <em>en salle</em></h2>
+                <p data-i18n="chef.cta.desc">Marc Villeneuve passe en salle chaque soir pour rencontrer ses convives.
+                    Réservez votre table et laissez-vous surprendre.</p>
+                <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
+                    class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
+                    WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer">
+                    <span class="logo-name">La Table Méditerranéenne</span>
+                </a>
+                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
+                    méditerranéenne, produits du terroir varois.</p>
+            </div>
+            <div class="footer-nav">
+                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
+                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
+                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <address>
+                    8 Place des Lices<br />
+                    83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">04 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
+                    &amp; Lundi : fermé</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
+                <ul>
+                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
+                            confidentialité</a></li>
+                </ul>
+                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
+                        target="_blank" rel="noopener">Sud Web Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chef.js"></script>
+    <script src="js/cookie-banner.js"></script>
+</body>
+
+</html>

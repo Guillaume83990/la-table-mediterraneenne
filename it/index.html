@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon-512.png" />
+    <meta name="description"
+        content="La Table Méditerranéenne — Ristorante gourmet a Saint-Tropez. Cucina mediterranea raffinata, prodotti locali, una cornice d'eccezione. Prenotate online." />
+    <meta name="keywords"
+        content="ristorante gourmet Saint-Tropez, cucina mediterranea, ristorante Var, ristorante gastronomico Costa Azzurra" />
+    <meta name="author" content="Sud Web Project" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="La Table Méditerranéenne — Ristorante Gourmet Saint-Tropez" />
+    <meta property="og:description"
+        content="Cucina mediterranea raffinata nel cuore di Saint-Tropez. Prodotti locali, abbinamenti cibo-vino, vista sul golfo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/it/" />
+    <meta property="og:image" content="../images/hero-desktop.webp" />
+
+    <!-- Schema.org Restaurant -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "La Table Méditerranéenne",
+    "description": "Ristorante gourmet che propone una cucina mediterranea raffinata a Saint-Tropez.",
+    "url": "https://la-table-mediterraneenne.fr",
+    "telephone": "+33494561234",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8 Place des Lices",
+      "addressLocality": "Saint-Tropez",
+      "postalCode": "83990",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 43.2727,
+      "longitude": 6.6407
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "19:00", "closes": "22:30" }
+    ],
+    "servesCuisine": "Mediterranean",
+    "priceRange": "€€€",
+    "hasMap": "https://maps.google.com/?q=Place+des+Lices+Saint-Tropez",
+    "inLanguage": "it"
+  }
+  </script>
+
+    <title>La Table Méditerranéenne — Ristorante Gourmet Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/it/" />
+    <link rel="alternate" hreflang="fr" href="https://la-table-mediterraneenne.fr/" />
+    <link rel="alternate" hreflang="en" href="https://la-table-mediterraneenne.fr/en/" />
+    <link rel="alternate" hreflang="it" href="https://la-table-mediterraneenne.fr/it/" />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="is-loading">
+
+    <!-- ═══════════════════════════════════════
+       PRELOADER — rapido (≤ 1s), effetto blur-to-clear
+  ═══════════════════════════════════════ -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <span class="preloader-word">La Table Méditerranéenne</span>
+    </div>
+
+    <a class="skip-link" href="#contenu-principal">Vai al contenuto</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGAZIONE
+  ═══════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Home">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0A%0AVorrei%20prenotare%20un%20tavolo%20a%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Data%3A%20%0A%F0%9F%95%90%20Ora%3A%20%0A%F0%9F%91%A5%20Numero%20di%20persone%3A%20%0A%F0%9F%91%A4%20Nome%3A%20%0A%0AGrazie!"
+                class="header-resa" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+
+            <!-- Selettore lingua — link statici verso le cartelle /en/ e /it/ -->
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">IT</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <a href="../index.html" class="lang-option" role="option">Français</a>
+                    <a href="../en/index.html" class="lang-option" role="option">English</a>
+                    <span class="lang-option active" role="option" aria-selected="true">Italiano</span>
+                </div>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"
+                aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interno
+  ═══════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Chiudi il menu"></button>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigazione mobile">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0A%0AVorrei%20prenotare%20un%20tavolo%20a%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Data%3A%20%0A%F0%9F%95%90%20Ora%3A%20%0A%F0%9F%91%A5%20Numero%20di%20persone%3A%20%0A%F0%9F%91%A4%20Nome%3A%20%0A%0AGrazie!"
+                            class="btn-resa" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Selettore lingua mobile -->
+            <div class="mobile-lang">
+                <a href="../index.html" class="mobile-lang-link">Français</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="../en/index.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <span class="mobile-lang-link active">Italiano</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="contenu-principal">
+
+        <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
+        <section class="hero" aria-label="Presentazione del ristorante">
+            <div class="hero-media">
+                <picture>
+                    <!-- Mobile: 768×960px, verticale, 73 KB -->
+                    <source media="(max-width: 768px)" srcset="../images/hero-mobile.webp" width="768" height="960" />
+                    <!-- Desktop: 1920×1080px, orizzontale, 216 KB -->
+                    <img src="../images/hero-desktop.webp"
+                        alt="Sala gourmet di La Table Méditerranéenne con vista sul golfo di Saint-Tropez"
+                        class="hero-img" fetchpriority="high" decoding="async" width="1920" height="1080" />
+                </picture>
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-content">
+                <p class="hero-eyebrow reveal">Ristorante Gourmet · Saint-Tropez</p>
+                <h1 class="hero-title reveal delay-1">L'essenza del <em>Mediterraneo</em> nel piatto</h1>
+                <p class="hero-desc reveal delay-2">
+                    Prodotti del territorio del Var, pesca locale del mattino,<br class="br-desktop" />
+                    abbinamenti cibo e vino d'eccezione — a due passi dal porto.
+                </p>
+                <div class="hero-ctas reveal delay-3">
+                    <a href="reservation.html" class="btn-primary">Prenota un tavolo</a>
+                    <a href="menu.html" class="btn-ghost">Scopri il menu</a>
+                </div>
+            </div>
+
+            <div class="hero-scroll" aria-hidden="true">
+                <span>Scorri</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         SIGNATURE — FILOSOFIA
+    ═══════════════════════════════════════ -->
+        <section class="section-signature">
+            <div class="container">
+                <div class="signature-grid">
+                    <div class="signature-text">
+                        <span class="section-label reveal">La nostra filosofia</span>
+                        <h2 class="reveal delay-1">Un ritorno all'<em>essenziale</em></h2>
+                        <p class="reveal delay-2">Da La Table Méditerranéenne, ogni piatto racconta una storia —
+                            quella dei pescatori di Cogolin che consegnano all'alba, dei coltivatori biologici del
+                            Var, dei vignaioli appassionati delle Côtes de Provence.</p>
+                        <p class="reveal delay-3">Il nostro chef compone una carta breve, rinnovata ogni
+                            settimana secondo gli arrivi, per offrirvi una cucina viva, onesta e profondamente
+                            radicata nel suo territorio.</p>
+                        <a href="menu.html" class="btn-link reveal delay-3">Guarda il menu del momento →</a>
+                    </div>
+
+                    <div class="signature-images">
+                        <div class="sig-img-main reveal delay-1">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/chef-mobile.webp" width="400"
+                                    height="500" />
+                                <img src="../images/chef-desktop.webp"
+                                    alt="Chef che prepara un piatto gourmet nella cucina di La Table Méditerranéenne"
+                                    width="600" height="750" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="sig-img-accent reveal delay-2">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/produits-mobile.webp" width="240"
+                                    height="285" />
+                                <img src="../images/produits-desktop.webp"
+                                    alt="Prodotti freschi locali: verdure del Var, erbe aromatiche e pesce di pesca locale"
+                                    width="320" height="380" loading="lazy" decoding="async" />
+                            </picture>
+                            <div class="accent-badge">
+                                <span class="badge-num">12</span>
+                                <span class="badge-txt">anni di eccellenza</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         PIATTI IN EVIDENZA
+    ═══════════════════════════════════════ -->
+        <section class="section-plats">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label reveal">La carta del momento</span>
+                    <h2 class="reveal delay-1">Alcune <em>specialità</em></h2>
+                </div>
+
+                <div class="plats-grid">
+
+                    <article class="plat-card reveal">
+                        <div class="plat-img-wrap">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/loup-mobile.webp" width="360"
+                                    height="270" />
+                                <img src="../images/loup-desktop.webp"
+                                    alt="Branzino in crosta di sale con verdure del Var arrostite al timo" width="480"
+                                    height="360" loading="lazy" decoding="async" />
+                            </picture>
+                            <span class="plat-tag">Pesce</span>
+                        </div>
+                        <div class="plat-body">
+                            <h3>Branzino in crosta di sale</h3>
+                            <p>Verdure del Var arrostite, beurre blanc alle erbe di Provenza, olio d'oliva
+                                dell'Estérel</p>
+                            <span class="plat-prix">38 €</span>
+                        </div>
+                    </article>
+
+                    <article class="plat-card reveal delay-1">
+                        <div class="plat-img-wrap">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/agneau-mobile.webp" />
+                                <img src="../images/agneau-desktop.webp"
+                                    alt="Agnello di Sisteron confit con salsa alle olive di Provenza e polenta cremosa"
+                                    width="480" height="360" loading="lazy" />
+                            </picture>
+                            <span class="plat-tag">Carne</span>
+                        </div>
+                        <div class="plat-body">
+                            <h3>Agnello di Sisteron confit</h3>
+                            <p>Salsa alle olive taggiasche, polenta cremosa al parmigiano, aglio confit e
+                                rosmarino</p>
+                            <span class="plat-prix">42 €</span>
+                        </div>
+                    </article>
+
+                    <article class="plat-card reveal delay-2">
+                        <div class="plat-img-wrap">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/tomate-burrata-mobile.webp" />
+                                <img src="../images/tomate-burrata-desktop.webp"
+                                    alt="Pomodori antichi del Var, burrata cremosa e basilico fresco" width="480"
+                                    height="360" loading="lazy" />
+                            </picture>
+                            <span class="plat-tag">Antipasto</span>
+                        </div>
+                        <div class="plat-body">
+                            <h3>Pomodori antichi &amp; burrata</h3>
+                            <p>Pomodori multicolori del mercato di Cogolin, burrata di bufala, pesto fatto in
+                                casa, fior di sale</p>
+                            <span class="plat-prix">22 €</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="plats-cta reveal">
+                    <a href="menu.html" class="btn-primary">Tutto il menu</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         NUMERI / ATMOSFERA
+    ═══════════════════════════════════════ -->
+        <section class="section-ambiance">
+            <div class="ambiance-bg">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/salle-mobile.webp" />
+                    <img src="../images/salle-desktop.webp"
+                        alt="Sala di La Table Méditerranéenne curata nei dettagli, luce soffusa e vista sul golfo"
+                        width="1920" height="900" loading="lazy" />
+                </picture>
+                <div class="ambiance-overlay"></div>
+            </div>
+
+            <div class="container ambiance-inner">
+                <div class="ambiance-stats">
+                    <div class="stat reveal">
+                        <span class="stat-num" data-target="12">0</span>
+                        <span class="stat-unit">anni</span>
+                        <span class="stat-label">di storia</span>
+                    </div>
+                    <div class="stat reveal delay-1">
+                        <span class="stat-num" data-target="95">0</span>
+                        <span class="stat-unit">%</span>
+                        <span class="stat-label">prodotti locali</span>
+                    </div>
+                    <div class="stat reveal delay-2">
+                        <span class="stat-num" data-target="4">0</span>
+                        <span class="stat-unit">/5</span>
+                        <span class="stat-label">valutazione Google</span>
+                    </div>
+                    <div class="stat reveal delay-3">
+                        <span class="stat-num" data-target="38">0</span>
+                        <span class="stat-unit"> coperti</span>
+                        <span class="stat-label">in sala e in terrazza</span>
+                    </div>
+                </div>
+
+                <div class="ambiance-quote reveal">
+                    <blockquote>«La cucina è un'arte che si assapora con tutti i sensi.»</blockquote>
+                    <cite>— Marc Villeneuve, Chef Esecutivo</cite>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         ANTEPRIMA GALLERIA
+    ═══════════════════════════════════════ -->
+        <section class="section-galerie-preview">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label reveal">Atmosfera</span>
+                    <h2 class="reveal delay-1">Una cornice <em>d'eccezione</em></h2>
+                </div>
+
+                <div class="galerie-grid">
+                    <div class="gal-item gal-large reveal">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="../images/gal1-mobile.webp" />
+                            <img src="../images/gal1-desktop.webp"
+                                alt="Terrazza del ristorante con vista panoramica sul golfo di Saint-Tropez al tramonto"
+                                width="780" height="520" loading="lazy" />
+                        </picture>
+                    </div>
+                    <div class="gal-item reveal delay-1">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="../images/dressage-assiete-mobile.webp" />
+                            <img src="../images/dressage-assiete-desktop.webp"
+                                alt="Impiattamento raffinato di un piatto gourmet da parte dello chef" width="380"
+                                height="255" loading="lazy" />
+                        </picture>
+                    </div>
+                    <div class="gal-item reveal delay-2">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="../images/selection-vins-mobile.webp" />
+                            <img src="../images/selection-vins-desktop.webp"
+                                alt="Selezione di vini della Provenza e delle Côtes du Rhône dalla cantina del ristorante"
+                                width="380" height="255" loading="lazy" />
+                        </picture>
+                    </div>
+                </div>
+
+                <div class="galerie-cta reveal">
+                    <a href="galerie.html" class="btn-link">Vedi tutta la galleria →</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         TESTIMONIANZE
+    ═══════════════════════════════════════ -->
+        <section class="section-avis">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label reveal">Testimonianze</span>
+                    <h2 class="reveal delay-1">Cosa dicono <em>i nostri ospiti</em></h2>
+                </div>
+
+                <div class="avis-grid">
+
+                    <article class="avis-card reveal">
+                        <div class="avis-stars" aria-label="5 stelle su 5">★★★★★</div>
+                        <blockquote>«Un'esperienza culinaria fuori dal comune. Il branzino in crosta di sale era
+                            di una freschezza assoluta, e il servizio di una discrezione perfetta.»</blockquote>
+                        <footer>
+                            <span class="avis-initiale">C</span>
+                            <div>
+                                <strong>Claire M.</strong>
+                                <span>Parigi — Via Google</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <article class="avis-card reveal delay-1">
+                        <div class="avis-stars" aria-label="5 stelle su 5">★★★★★</div>
+                        <blockquote>«La nostra tavola a Saint-Tropez da tre estati. La carta si evolve, la
+                            qualità resta impeccabile. La terrazza al tramonto è magica.»</blockquote>
+                        <footer>
+                            <span class="avis-initiale">J</span>
+                            <div>
+                                <strong>Jean-Paul R.</strong>
+                                <span>Lione — Via Google</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <article class="avis-card reveal delay-2">
+                        <div class="avis-stars" aria-label="5 stelle su 5">★★★★★</div>
+                        <blockquote>«Abbiamo festeggiato il nostro anniversario di matrimonio qui. Tutto era
+                            perfetto — dall'accoglienza alla mignardise. Un indirizzo da custodire
+                            gelosamente.»</blockquote>
+                        <footer>
+                            <span class="avis-initiale">S</span>
+                            <div>
+                                <strong>Sophie &amp; Marc T.</strong>
+                                <span>Monaco — Via TripAdvisor</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         CTA PRENOTAZIONE
+    ═══════════════════════════════════════ -->
+        <section class="section-cta-resa">
+            <div class="container">
+                <div class="cta-inner reveal">
+                    <span class="section-label">Prenotazione</span>
+                    <h2>Una serata indimenticabile vi aspetta</h2>
+                    <p>Prenotate il vostro tavolo online — risposta entro 24h.<br />Per i gruppi di più di 8
+                        persone, contattateci direttamente.</p>
+                    <div class="cta-btns">
+                        <a href="reservation.html" class="btn-primary">Prenota online</a>
+                        <a href="tel:+33494561234" class="btn-ghost">+33 4 94 56 12 34</a>
+                    </div>
+                    <p class="cta-horaires">Aperto dal martedì al sabato — Pranzo 12:00–14:30 · Cena
+                        19:00–22:30</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer" aria-label="La Table Méditerranéenne">
+                    <span class="logo-name">La Table Méditerranéenne</span>
+                </a>
+                <p>Ristorante gourmet nel cuore di Saint-Tropez.<br />Cucina mediterranea, prodotti del
+                    territorio del Var.</p>
+            </div>
+
+            <div class="footer-nav">
+                <h3>Navigazione</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Dove siamo</h3>
+                <address>
+                    8 Place des Lices<br />
+                    83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">+33 4 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires">Mar–Sab: 12–14:30 &amp; 19–22:30<br />Domenica &amp; Lunedì: chiuso</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — Tutti i diritti riservati</p>
+                <ul>
+                    <li><a href="mentions-legales.html">Note legali</a></li>
+                    <li><a href="politique-confidentialite.html">Informativa sulla privacy</a></li>
+                </ul>
+                <p><span>Realizzato da</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/cookie-banner.js"></script>
+</body>
+
+</html>

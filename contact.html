@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -63,70 +64,89 @@
 
 <body>
 
-    <!-- ── HEADER ── -->
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span><span class="lang-code">FR</span><span
-                        class="lang-arrow">▼</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">FR</span>
+                    <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/contact.html" class="lang-option" role="option">English</a>
+                    <a href="it/contact.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- ── MENU MOBILE ── -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" data-i18n="nav.reserver"
-                        target="_blank" rel="noopener">Réserver sur WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/contact.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/contact.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO BANDEAU ── -->
+        <!-- ═══════════════════════════════════════
+         HERO BANDEAU
+    ═══════════════════════════════════════ -->
         <section class="ct-hero">
             <div class="ct-hero-media">
                 <picture>
@@ -139,40 +159,40 @@
                 <div class="ct-hero-overlay"></div>
             </div>
             <div class="ct-hero-content">
-                <p class="ct-hero-label" data-i18n="ct.hero.label">Contact &amp; Accès</p>
-                <h1 class="ct-hero-title" data-i18n="ct.hero.title">Nous <em>trouver</em></h1>
-                <p class="ct-hero-sub" data-i18n="ct.hero.sub">8 Place des Lices · 83990 Saint-Tropez</p>
+                <p class="ct-hero-label">Contact &amp; Accès</p>
+                <h1 class="ct-hero-title">Nous <em>trouver</em></h1>
+                <p class="ct-hero-sub">8 Place des Lices · 83990 Saint-Tropez</p>
             </div>
         </section>
 
 
-        <!-- ── CONTACT PRINCIPAL ── -->
+        <!-- ═══════════════════════════════════════
+         CONTACT PRINCIPAL
+    ═══════════════════════════════════════ -->
         <section class="ct-main">
             <div class="container ct-main-grid">
 
                 <!-- Colonne infos -->
                 <div class="ct-infos">
 
-                    <!-- Adresse & accès -->
                     <div class="ct-bloc ct-reveal">
-                        <h2 class="ct-bloc-title" data-i18n="ct.adresse.title">Adresse &amp; accès</h2>
+                        <h2 class="ct-bloc-title">Adresse &amp; accès</h2>
                         <address class="ct-address">
                             <p>8 Place des Lices<br />83990 Saint-Tropez<br />Var, France</p>
                         </address>
-                        <p class="ct-access-note" data-i18n="ct.acces.note">À 5 minutes à pied du port de Saint-Tropez.
-                            Parking des Lices à 50 mètres.</p>
+                        <p class="ct-access-note">À 5 minutes à pied du port de Saint-Tropez. Parking des Lices à
+                            50 mètres.</p>
                         <a href="https://maps.google.com/?q=Place+des+Lices+Saint-Tropez" target="_blank" rel="noopener"
-                            class="ct-map-link" data-i18n="ct.acces.maps">Voir sur Google Maps →</a>
+                            class="ct-map-link">Voir sur Google Maps →</a>
                     </div>
 
-                    <!-- Téléphone & réservation -->
                     <div class="ct-bloc ct-reveal">
-                        <h2 class="ct-bloc-title" data-i18n="ct.contact.title">Nous contacter</h2>
+                        <h2 class="ct-bloc-title">Nous contacter</h2>
                         <div class="ct-contacts-list">
                             <a href="tel:+33494561234" class="ct-contact-item">
                                 <span class="ct-contact-icon">📞</span>
                                 <div>
-                                    <span class="ct-contact-label" data-i18n="ct.tel.label">Téléphone</span>
+                                    <span class="ct-contact-label">Téléphone</span>
                                     <span class="ct-contact-val">04 94 56 12 34</span>
                                 </div>
                             </a>
@@ -180,8 +200,8 @@
                                 target="_blank" rel="noopener" class="ct-contact-item ct-contact-wa">
                                 <span class="ct-contact-icon">💬</span>
                                 <div>
-                                    <span class="ct-contact-label" data-i18n="ct.wa.label">WhatsApp</span>
-                                    <span class="ct-contact-val" data-i18n="ct.wa.val">Réponse immédiate</span>
+                                    <span class="ct-contact-label">WhatsApp</span>
+                                    <span class="ct-contact-val">Réponse immédiate</span>
                                 </div>
                             </a>
                             <a href="mailto:contact@la-table-mediterraneenne.fr" class="ct-contact-item">
@@ -194,30 +214,29 @@
                         </div>
                     </div>
 
-                    <!-- Horaires -->
                     <div class="ct-bloc ct-reveal">
-                        <h2 class="ct-bloc-title" data-i18n="ct.horaires.title">Horaires d'ouverture</h2>
+                        <h2 class="ct-bloc-title">Horaires d'ouverture</h2>
                         <div class="ct-horaires">
                             <div class="ct-horaire-row">
-                                <span class="ct-horaire-jour" data-i18n="ct.hor.mardi">Mardi — Samedi</span>
-                                <span class="ct-horaire-badge open" data-i18n="ct.hor.ouvert">Ouvert</span>
+                                <span class="ct-horaire-jour">Mardi — Samedi</span>
+                                <span class="ct-horaire-badge open">Ouvert</span>
                             </div>
                             <div class="ct-horaire-slots">
                                 <div class="ct-slot">
-                                    <span data-i18n="ct.hor.dejeuner">Déjeuner</span>
+                                    <span>Déjeuner</span>
                                     <span>12h00 – 14h30</span>
                                 </div>
                                 <div class="ct-slot">
-                                    <span data-i18n="ct.hor.diner">Dîner</span>
+                                    <span>Dîner</span>
                                     <span>19h00 – 22h30</span>
                                 </div>
                             </div>
                             <div class="ct-horaire-row ct-horaire-closed">
-                                <span class="ct-horaire-jour" data-i18n="ct.hor.dimanche">Dimanche &amp; Lundi</span>
-                                <span class="ct-horaire-badge closed" data-i18n="ct.hor.ferme">Fermé</span>
+                                <span class="ct-horaire-jour">Dimanche &amp; Lundi</span>
+                                <span class="ct-horaire-badge closed">Fermé</span>
                             </div>
-                            <p class="ct-horaire-note" data-i18n="ct.hor.note">Ouverture 7j/7 en juillet et août ·
-                                Fermeture annuelle de novembre à mars</p>
+                            <p class="ct-horaire-note">Ouverture 7j/7 en juillet et août · Fermeture annuelle de
+                                novembre à mars</p>
                         </div>
                     </div>
 
@@ -225,14 +244,14 @@
 
                 <!-- Colonne formulaire -->
                 <div class="ct-form-wrap ct-reveal">
-                    <h2 class="ct-form-title" data-i18n="ct.form.title">Nous écrire</h2>
-                    <p class="ct-form-sub" data-i18n="ct.form.sub">Pour toute question, demande de réservation ou
-                        renseignement — réponse sous 24h.</p>
+                    <h2 class="ct-form-title">Nous écrire</h2>
+                    <p class="ct-form-sub">Pour toute question, demande de réservation ou renseignement — réponse
+                        sous 24h.</p>
 
                     <form class="ct-form" id="ct-form" novalidate>
                         <div class="ct-form-row">
                             <div class="ct-form-group">
-                                <label for="ct-nom" data-i18n="ct.form.nom">Nom &amp; Prénom *</label>
+                                <label for="ct-nom">Nom &amp; Prénom *</label>
                                 <input type="text" id="ct-nom" name="nom" required autocomplete="name" />
                             </div>
                             <div class="ct-form-group">
@@ -242,33 +261,32 @@
                         </div>
                         <div class="ct-form-row">
                             <div class="ct-form-group">
-                                <label for="ct-tel" data-i18n="ct.form.tel">Téléphone</label>
+                                <label for="ct-tel">Téléphone</label>
                                 <input type="tel" id="ct-tel" name="tel" autocomplete="tel" />
                             </div>
                             <div class="ct-form-group">
-                                <label for="ct-sujet" data-i18n="ct.form.sujet">Sujet *</label>
+                                <label for="ct-sujet">Sujet *</label>
                                 <select id="ct-sujet" name="sujet" required>
                                     <option value="" disabled selected>Choisir…</option>
-                                    <option value="reservation" data-i18n="ct.form.sujet.resa">Réservation</option>
-                                    <option value="evenement" data-i18n="ct.form.sujet.eve">Événement privé</option>
-                                    <option value="information" data-i18n="ct.form.sujet.info">Information générale
-                                    </option>
-                                    <option value="autre" data-i18n="ct.form.sujet.autre">Autre</option>
+                                    <option value="reservation">Réservation</option>
+                                    <option value="evenement">Événement privé</option>
+                                    <option value="information">Information générale</option>
+                                    <option value="autre">Autre</option>
                                 </select>
                             </div>
                         </div>
                         <div class="ct-form-group ct-form-full">
-                            <label for="ct-message" data-i18n="ct.form.message">Message *</label>
+                            <label for="ct-message">Message *</label>
                             <textarea id="ct-message" name="message" rows="5" required></textarea>
                         </div>
                         <div class="ct-form-footer">
-                            <p class="ct-form-legal" data-i18n="ct.form.legal">* Champs obligatoires · Données traitées
-                                uniquement pour répondre à votre demande.</p>
-                            <button type="submit" class="btn-primary" data-i18n="ct.form.submit">Envoyer</button>
+                            <p class="ct-form-legal">* Champs obligatoires · Données traitées uniquement pour
+                                répondre à votre demande.</p>
+                            <button type="submit" class="btn-primary">Envoyer</button>
                         </div>
                         <div class="ct-form-success" id="ct-form-success" aria-live="polite">
                             <span>✓</span>
-                            <p data-i18n="ct.form.success">Message envoyé ! Nous vous répondons sous 24h.</p>
+                            <p>Message envoyé ! Nous vous répondons sous 24h.</p>
                         </div>
                     </form>
                 </div>
@@ -277,12 +295,14 @@
         </section>
 
 
-        <!-- ── CARTE GOOGLE MAPS ── -->
+        <!-- ═══════════════════════════════════════
+         CARTE GOOGLE MAPS
+    ═══════════════════════════════════════ -->
         <section class="ct-map-section">
             <div class="ct-map-header">
                 <div class="container">
-                    <h2 data-i18n="ct.map.title">Nous <em>situer</em></h2>
-                    <p data-i18n="ct.map.sub">8 Place des Lices — au cœur de Saint-Tropez, à deux pas du port</p>
+                    <h2>Nous <em>situer</em></h2>
+                    <p>8 Place des Lices — au cœur de Saint-Tropez, à deux pas du port</p>
                 </div>
             </div>
             <div class="ct-map-embed">
@@ -295,48 +315,50 @@
         </section>
 
 
-        <!-- ── ACCÈS PRATIQUE ── -->
+        <!-- ═══════════════════════════════════════
+         ACCÈS PRATIQUE
+    ═══════════════════════════════════════ -->
         <section class="ct-acces">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label ct-reveal" data-i18n="ct.acces.label">Informations pratiques</span>
-                    <h2 class="ct-reveal" data-i18n="ct.acces.title">Comment <em>venir</em></h2>
+                    <span class="section-label ct-reveal">Informations pratiques</span>
+                    <h2 class="ct-reveal">Comment <em>venir</em></h2>
                 </div>
                 <div class="ct-acces-grid">
                     <div class="ct-acces-item ct-reveal">
                         <div class="ct-acces-icon">🚗</div>
-                        <h3 data-i18n="ct.acces1.titre">En voiture</h3>
-                        <p data-i18n="ct.acces1.desc">GPS : Place des Lices, Saint-Tropez. Parking des Lices à 50m
-                            (payant). Valet parking disponible sur réservation pour les groupes.</p>
+                        <h3>En voiture</h3>
+                        <p>GPS : Place des Lices, Saint-Tropez. Parking des Lices à 50m (payant). Valet parking
+                            disponible sur réservation pour les groupes.</p>
                     </div>
                     <div class="ct-acces-item ct-reveal">
                         <div class="ct-acces-icon">🚢</div>
-                        <h3 data-i18n="ct.acces2.titre">Par la mer</h3>
-                        <p data-i18n="ct.acces2.desc">Port de Saint-Tropez à 5 minutes à pied. Liaison maritime depuis
-                            Sainte-Maxime et Saint-Raphaël en saison.</p>
+                        <h3>Par la mer</h3>
+                        <p>Port de Saint-Tropez à 5 minutes à pied. Liaison maritime depuis Sainte-Maxime et
+                            Saint-Raphaël en saison.</p>
                     </div>
                     <div class="ct-acces-item ct-reveal">
                         <div class="ct-acces-icon">✈</div>
-                        <h3 data-i18n="ct.acces3.titre">En avion</h3>
-                        <p data-i18n="ct.acces3.desc">Aéroport de Toulon-Hyères (TLN) à 55km. Aéroport de Nice Côte
-                            d'Azur (NCE) à 100km. Transferts privés disponibles.</p>
+                        <h3>En avion</h3>
+                        <p>Aéroport de Toulon-Hyères (TLN) à 55km. Aéroport de Nice Côte d'Azur (NCE) à 100km.
+                            Transferts privés disponibles.</p>
                     </div>
                 </div>
             </div>
         </section>
 
 
-        <!-- ── CTA RÉSERVATION ── -->
+        <!-- ═══════════════════════════════════════
+         CTA RÉSERVATION
+    ═══════════════════════════════════════ -->
         <section class="ct-cta">
             <div class="container ct-cta-inner">
-                <span class="section-label" data-i18n="ct.cta.label">Prêt à réserver ?</span>
-                <h2 data-i18n="ct.cta.title">Une table vous <em>attend</em></h2>
-                <p data-i18n="ct.cta.desc">Réservez votre table en ligne ou contactez-nous directement — réponse
-                    garantie sous 24h.</p>
+                <span class="section-label">Prêt à réserver ?</span>
+                <h2>Une table vous <em>attend</em></h2>
+                <p>Réservez votre table en ligne ou contactez-nous directement — réponse garantie sous 24h.</p>
                 <div class="ct-cta-btns">
                     <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                        class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
-                        WhatsApp</a>
+                        class="btn-primary" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
                     <a href="tel:+33494561234" class="btn-secondary-outline">04 94 56 12 34</a>
                 </div>
             </div>
@@ -344,54 +366,53 @@
 
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer"><span class="logo-name">La Table
                         Méditerranéenne</span></a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/contact.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

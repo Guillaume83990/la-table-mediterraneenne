@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -61,7 +62,16 @@
     <link rel="stylesheet" href="css/style.css" />
 </head>
 
-<body>
+<body class="is-loading">
+
+    <!-- ═══════════════════════════════════════
+       PRELOADER — rapide (≤ 1s), effet blur-to-clear
+  ═══════════════════════════════════════ -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <span class="preloader-word">La Table Méditerranéenne</span>
+    </div>
+
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
 
     <!-- ═══════════════════════════════════════
        NAVIGATION
@@ -74,79 +84,74 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" class="active" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
 
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Date%20%3A%20%0A%F0%9F%95%90%20Heure%20%3A%20%0A%F0%9F%91%A5%20Nombre%20de%20personnes%20%3A%20%0A%F0%9F%91%A4%20Nom%20%3A%20%0A%0AMerci%20!"
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
 
-            <!-- Sélecteur de langue -->
-            <div class="lang-switcher" id="lang-switcher" aria-label="Changer de langue">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span>
+            <!-- Sélecteur de langue — liens statiques vers les futurs dossiers /en/ et /it/ -->
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
                     <span class="lang-code">FR</span>
                     <span class="lang-arrow">▼</span>
                 </button>
                 <div class="lang-dropdown" role="listbox" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr" role="option" aria-selected="true">
-                        <span class="lang-flag">🇫🇷</span> Français
-                    </a>
-                    <a href="#" data-lang="en" role="option">
-                        <span class="lang-flag">🇬🇧</span> English
-                    </a>
-                    <a href="#" data-lang="it" role="option">
-                        <span class="lang-flag">🇮🇹</span> Italiano
-                    </a>
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/index.html" class="lang-option" role="option">English</a>
+                    <a href="it/index.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
 
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- Menu mobile -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav aria-label="Navigation mobile">
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Date%20%3A%20%0A%F0%9F%95%90%20Heure%20%3A%20%0A%F0%9F%91%A5%20Nombre%20de%20personnes%20%3A%20%0A%F0%9F%91%A4%20Nom%20%3A%20%0A%0AMerci%20!"
-                        class="btn-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur
-                        WhatsApp</a></li>
-            </ul>
-        </nav>
-        <!-- Sélecteur de langue dans le menu mobile -->
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr">
-                <span>🇫🇷</span> Français
-            </a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en">
-                <span>🇬🇧</span> English
-            </a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it">
-                <span>🇮🇹</span> Italiano
-            </a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Date%20%3A%20%0A%F0%9F%95%90%20Heure%20%3A%20%0A%F0%9F%91%A5%20Nombre%20de%20personnes%20%3A%20%0A%F0%9F%91%A4%20Nom%20%3A%20%0A%0AMerci%20!"
+                            class="btn-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Sélecteur de langue mobile -->
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/index.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/index.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
         <!-- ═══════════════════════════════════════
          HERO
@@ -165,21 +170,20 @@
             </div>
 
             <div class="hero-content">
-                <p class="hero-eyebrow reveal" data-i18n="hero.eyebrow">Restaurant Gastronomique · Saint-Tropez</p>
-                <h1 class="hero-title reveal delay-1" data-i18n="hero.title">L'essence de la <em>Méditerranée</em> dans
-                    l'assiette</h1>
+                <p class="hero-eyebrow reveal">Restaurant Gastronomique · Saint-Tropez</p>
+                <h1 class="hero-title reveal delay-1">L'essence de la <em>Méditerranée</em> dans l'assiette</h1>
                 <p class="hero-desc reveal delay-2">
                     Produits du terroir varois, pêche locale du matin,<br class="br-desktop" />
                     accords mets &amp; vins d'exception — à deux pas du port.
                 </p>
                 <div class="hero-ctas reveal delay-3">
-                    <a href="reservation.html" class="btn-primary" data-i18n="hero.cta.resa">Réserver une table</a>
-                    <a href="menu.html" class="btn-ghost" data-i18n="hero.cta.carte">Découvrir la carte</a>
+                    <a href="reservation.html" class="btn-primary">Réserver une table</a>
+                    <a href="menu.html" class="btn-ghost">Découvrir la carte</a>
                 </div>
             </div>
 
             <div class="hero-scroll" aria-hidden="true">
-                <span data-i18n="hero.scroll">Défiler</span>
+                <span>Défiler</span>
                 <div class="scroll-line"></div>
             </div>
         </section>
@@ -192,16 +196,15 @@
             <div class="container">
                 <div class="signature-grid">
                     <div class="signature-text">
-                        <span class="section-label reveal" data-i18n="philo.label">Notre philosophie</span>
-                        <h2 class="reveal delay-1" data-i18n="philo.title">Un retour à l'<em>essentiel</em></h2>
-                        <p class="reveal delay-2" data-i18n="philo.p1">Chez La Table Méditerranéenne, chaque assiette
-                            raconte une histoire — celle des pêcheurs de Cogolin qui livrent à l\'aube, des maraîchers
-                            bio du Var, des vignerons passionnés des Côtes de Provence.</p>
-                        <p class="reveal delay-3" data-i18n="philo.p2">Notre chef compose une carte courte, renouvelée
-                            chaque semaine selon les arrivages, pour vous offrir une cuisine vivante, honnête et
-                            profondément ancrée dans son territoire.</p>
-                        <a href="menu.html" class="btn-link reveal delay-3" data-i18n="philo.link">Voir la carte du
-                            moment →</a>
+                        <span class="section-label reveal">Notre philosophie</span>
+                        <h2 class="reveal delay-1">Un retour à l'<em>essentiel</em></h2>
+                        <p class="reveal delay-2">Chez La Table Méditerranéenne, chaque assiette raconte une
+                            histoire — celle des pêcheurs de Cogolin qui livrent à l'aube, des maraîchers bio du Var,
+                            des vignerons passionnés des Côtes de Provence.</p>
+                        <p class="reveal delay-3">Notre chef compose une carte courte, renouvelée chaque semaine
+                            selon les arrivages, pour vous offrir une cuisine vivante, honnête et profondément
+                            ancrée dans son territoire.</p>
+                        <a href="menu.html" class="btn-link reveal delay-3">Voir la carte du moment →</a>
                     </div>
 
                     <div class="signature-images">
@@ -224,7 +227,7 @@
                             </picture>
                             <div class="accent-badge">
                                 <span class="badge-num">12</span>
-                                <span class="badge-txt" data-i18n="philo.badge">ans d'excellence</span>
+                                <span class="badge-txt">ans d'excellence</span>
                             </div>
                         </div>
                     </div>
@@ -239,8 +242,8 @@
         <section class="section-plats">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label reveal" data-i18n="plats.label">La carte du moment</span>
-                    <h2 class="reveal delay-1" data-i18n="plats.title">Quelques <em>signatures</em></h2>
+                    <span class="section-label reveal">La carte du moment</span>
+                    <h2 class="reveal delay-1">Quelques <em>signatures</em></h2>
                 </div>
 
                 <div class="plats-grid">
@@ -254,12 +257,12 @@
                                     alt="Loup de mer en croûte de sel et légumes du Var rôtis au thym" width="480"
                                     height="360" loading="lazy" decoding="async" />
                             </picture>
-                            <span class="plat-tag" data-i18n="plat1.tag">Poisson</span>
+                            <span class="plat-tag">Poisson</span>
                         </div>
                         <div class="plat-body">
-                            <h3 data-i18n="plat1.nom">Loup en croûte de sel</h3>
-                            <p data-i18n="plat1.desc">Légumes du Var rôtis, beurre blanc aux herbes de Provence, huile
-                                d'olive de l'Estérel</p>
+                            <h3>Loup en croûte de sel</h3>
+                            <p>Légumes du Var rôtis, beurre blanc aux herbes de Provence, huile d'olive de
+                                l'Estérel</p>
                             <span class="plat-prix">38 €</span>
                         </div>
                     </article>
@@ -272,12 +275,11 @@
                                     alt="Agneau de Sisteron confit, jus aux olives de Provence et polenta crémeuse"
                                     width="480" height="360" loading="lazy" />
                             </picture>
-                            <span class="plat-tag" data-i18n="plat2.tag">Viande</span>
+                            <span class="plat-tag">Viande</span>
                         </div>
                         <div class="plat-body">
-                            <h3 data-i18n="plat2.nom">Agneau de Sisteron confit</h3>
-                            <p data-i18n="plat2.desc">Jus aux olives taggiasche, polenta crémeuse au parmesan, ail
-                                confit et romarin</p>
+                            <h3>Agneau de Sisteron confit</h3>
+                            <p>Jus aux olives taggiasche, polenta crémeuse au parmesan, ail confit et romarin</p>
                             <span class="plat-prix">42 €</span>
                         </div>
                     </article>
@@ -290,12 +292,12 @@
                                     alt="Déclinaison de tomates anciennes du Var, burrata crémeuse et basilic frais"
                                     width="480" height="360" loading="lazy" />
                             </picture>
-                            <span class="plat-tag" data-i18n="plat3.tag">Entrée</span>
+                            <span class="plat-tag">Entrée</span>
                         </div>
                         <div class="plat-body">
-                            <h3 data-i18n="plat3.nom">Tomates anciennes &amp; burrata</h3>
-                            <p data-i18n="plat3.desc">Tomates multicolores du marché de Cogolin, burrata de bufflonne,
-                                pistou maison, fleur de sel</p>
+                            <h3>Tomates anciennes &amp; burrata</h3>
+                            <p>Tomates multicolores du marché de Cogolin, burrata de bufflonne, pistou maison,
+                                fleur de sel</p>
                             <span class="plat-prix">22 €</span>
                         </div>
                     </article>
@@ -303,7 +305,7 @@
                 </div>
 
                 <div class="plats-cta reveal">
-                    <a href="menu.html" class="btn-primary" data-i18n="plats.cta">Toute la carte</a>
+                    <a href="menu.html" class="btn-primary">Toute la carte</a>
                 </div>
             </div>
         </section>
@@ -328,17 +330,17 @@
                     <div class="stat reveal">
                         <span class="stat-num" data-target="12">0</span>
                         <span class="stat-unit">ans</span>
-                        <span class="stat-label" data-i18n="stat1.label">d'histoire</span>
+                        <span class="stat-label">d'histoire</span>
                     </div>
                     <div class="stat reveal delay-1">
                         <span class="stat-num" data-target="95">0</span>
                         <span class="stat-unit">%</span>
-                        <span class="stat-label" data-i18n="stat2.label">produits locaux</span>
+                        <span class="stat-label">produits locaux</span>
                     </div>
                     <div class="stat reveal delay-2">
                         <span class="stat-num" data-target="4">0</span>
                         <span class="stat-unit">/5</span>
-                        <span class="stat-label" data-i18n="stat3.label">étoiles Google</span>
+                        <span class="stat-label">étoiles Google</span>
                     </div>
                     <div class="stat reveal delay-3">
                         <span class="stat-num" data-target="38">0</span>
@@ -348,9 +350,8 @@
                 </div>
 
                 <div class="ambiance-quote reveal">
-                    <blockquote data-i18n="ambiance.quote">« La cuisine est un art qui se déguste avec tous les sens. »
-                    </blockquote>
-                    <cite data-i18n="ambiance.cite">— Marc Villeneuve, Chef exécutif</cite>
+                    <blockquote>« La cuisine est un art qui se déguste avec tous les sens. »</blockquote>
+                    <cite>— Marc Villeneuve, Chef exécutif</cite>
                 </div>
             </div>
         </section>
@@ -362,8 +363,8 @@
         <section class="section-galerie-preview">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label reveal" data-i18n="gal.label">Atmosphère</span>
-                    <h2 class="reveal delay-1" data-i18n="gal.title">Un cadre <em>d'exception</em></h2>
+                    <span class="section-label reveal">Atmosphère</span>
+                    <h2 class="reveal delay-1">Un cadre <em>d'exception</em></h2>
                 </div>
 
                 <div class="galerie-grid">
@@ -394,7 +395,7 @@
                 </div>
 
                 <div class="galerie-cta reveal">
-                    <a href="galerie.html" class="btn-link" data-i18n="gal.cta">Voir toute la galerie →</a>
+                    <a href="galerie.html" class="btn-link">Voir toute la galerie →</a>
                 </div>
             </div>
         </section>
@@ -406,50 +407,47 @@
         <section class="section-avis">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label reveal" data-i18n="avis.label">Témoignages</span>
-                    <h2 class="reveal delay-1" data-i18n="avis.title">Ce que disent <em>nos convives</em></h2>
+                    <span class="section-label reveal">Témoignages</span>
+                    <h2 class="reveal delay-1">Ce que disent <em>nos convives</em></h2>
                 </div>
 
                 <div class="avis-grid">
 
                     <article class="avis-card reveal">
                         <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                        <blockquote data-i18n="avis1.txt">« Une expérience culinaire hors du commun. Le loup en croûte
-                            de sel était
+                        <blockquote>« Une expérience culinaire hors du commun. Le loup en croûte de sel était
                             d'une fraîcheur absolue, et le service d'une discrétion parfaite. »</blockquote>
                         <footer>
                             <span class="avis-initiale">C</span>
                             <div>
-                                <strong data-i18n="avis1.nom">Claire M.</strong>
-                                <span data-i18n="avis1.lieu">Paris — Via Google</span>
+                                <strong>Claire M.</strong>
+                                <span>Paris — Via Google</span>
                             </div>
                         </footer>
                     </article>
 
                     <article class="avis-card reveal delay-1">
                         <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                        <blockquote data-i18n="avis2.txt">« Notre table de Saint-Tropez depuis trois étés. La carte
-                            évolue, la qualité
+                        <blockquote>« Notre table de Saint-Tropez depuis trois étés. La carte évolue, la qualité
                             reste irréprochable. La terrasse au coucher du soleil est magique. »</blockquote>
                         <footer>
                             <span class="avis-initiale">J</span>
                             <div>
-                                <strong data-i18n="avis2.nom">Jean-Paul R.</strong>
-                                <span data-i18n="avis2.lieu">Lyon — Via Google</span>
+                                <strong>Jean-Paul R.</strong>
+                                <span>Lyon — Via Google</span>
                             </div>
                         </footer>
                     </article>
 
                     <article class="avis-card reveal delay-2">
                         <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                        <blockquote data-i18n="avis3.txt">« Nous avons fêté notre anniversaire de mariage ici. Tout
-                            était parfait —
+                        <blockquote>« Nous avons fêté notre anniversaire de mariage ici. Tout était parfait —
                             de l'accueil à la mignardise. Une adresse à conserver précieusement. »</blockquote>
                         <footer>
                             <span class="avis-initiale">S</span>
                             <div>
-                                <strong data-i18n="avis3.nom">Sophie &amp; Marc T.</strong>
-                                <span data-i18n="avis3.lieu">Monaco — Via TripAdvisor</span>
+                                <strong>Sophie &amp; Marc T.</strong>
+                                <span>Monaco — Via TripAdvisor</span>
                             </div>
                         </footer>
                     </article>
@@ -465,16 +463,15 @@
         <section class="section-cta-resa">
             <div class="container">
                 <div class="cta-inner reveal">
-                    <span class="section-label" data-i18n="cta.label">Réservation</span>
-                    <h2 data-i18n="cta.title">Une soirée inoubliable vous attend</h2>
-                    <p data-i18n="cta.desc">Réservez votre table en ligne — réponse sous 24h.<br />Pour les groupes de
-                        plus de 8 personnes, contactez-nous directement.</p>
+                    <span class="section-label">Réservation</span>
+                    <h2>Une soirée inoubliable vous attend</h2>
+                    <p>Réservez votre table en ligne — réponse sous 24h.<br />Pour les groupes de plus de 8
+                        personnes, contactez-nous directement.</p>
                     <div class="cta-btns">
-                        <a href="reservation.html" class="btn-primary" data-i18n="cta.btn.online">Réserver en ligne</a>
+                        <a href="reservation.html" class="btn-primary">Réserver en ligne</a>
                         <a href="tel:+33494561234" class="btn-ghost">04 94 56 12 34</a>
                     </div>
-                    <p class="cta-horaires" data-i18n="cta.horaires">Ouvert du mardi au samedi — Déjeuner 12h–14h30 ·
-                        Dîner 19h–22h30</p>
+                    <p class="cta-horaires">Ouvert du mardi au samedi — Déjeuner 12h–14h30 · Dîner 19h–22h30</p>
                 </div>
             </div>
         </section>
@@ -492,33 +489,32 @@
                 <a href="index.html" class="logo logo-footer" aria-label="La Table Méditerranéenne">
                     <span class="logo-name">La Table Méditerranéenne</span>
                 </a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
 
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
 
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />
                     83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
 
         </div>
@@ -527,18 +523,16 @@
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>
 

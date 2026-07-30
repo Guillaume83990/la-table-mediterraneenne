@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon-512.png" />
+    <meta name="description"
+        content="Galleria fotografica di La Table Méditerranéenne — scoprite la sala, la terrazza, i piatti gourmet e l'atmosfera del nostro ristorante a Saint-Tropez." />
+    <meta name="keywords"
+        content="galleria ristorante Saint-Tropez, foto ristorante gourmet Var, terrazza vista mare Saint-Tropez" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="Galleria — La Table Méditerranéenne · Saint-Tropez" />
+    <meta property="og:description"
+        content="Scoprite in immagini la sala, la terrazza e i piatti gourmet di La Table Méditerranéenne a Saint-Tropez." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/it/galerie.html" />
+
+    <title>Galleria — La Table Méditerranéenne · Ristorante Gourmet Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/it/galerie.html" />
+    <link rel="alternate" hreflang="fr" href="https://la-table-mediterraneenne.fr/galerie.html" />
+    <link rel="alternate" hreflang="en" href="https://la-table-mediterraneenne.fr/en/galerie.html" />
+    <link rel="alternate" hreflang="it" href="https://la-table-mediterraneenne.fr/it/galerie.html" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/galerie.css" />
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenu-principal">Vai al contenuto</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGAZIONE
+  ═══════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Home">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html" class="active">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0AVorrei%20prenotare%20un%20tavolo."
+                class="header-resa" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">IT</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <a href="../galerie.html" class="lang-option" role="option">Français</a>
+                    <a href="../en/galerie.html" class="lang-option" role="option">English</a>
+                    <span class="lang-option active" role="option" aria-selected="true">Italiano</span>
+                </div>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"
+                aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interno
+  ═══════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Chiudi il menu"></button>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigazione mobile">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html" class="active">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Prenota su WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <a href="../galerie.html" class="mobile-lang-link">Français</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="../en/galerie.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <span class="mobile-lang-link active">Italiano</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="contenu-principal">
+
+        <!-- ═══════════════════════════════════════
+         HERO GALLERIA
+    ═══════════════════════════════════════ -->
+        <section class="gal-hero">
+            <div class="gal-hero-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/hero-galerie-mobile.webp" width="768"
+                        height="500" />
+                    <img src="../images/hero-galerie-desktop.webp"
+                        alt="La Table Méditerranéenne — atmosfera gourmet a Saint-Tropez" class="gal-hero-img"
+                        fetchpriority="high" decoding="async" width="1920" height="600" />
+                </picture>
+                <div class="gal-hero-overlay"></div>
+            </div>
+            <div class="gal-hero-content">
+                <p class="gal-hero-label">Galleria</p>
+                <h1 class="gal-hero-title">Il nostro <em>mondo</em> in immagini</h1>
+                <p class="gal-hero-sub">Sala · Terrazza · Piatti · Cantina · Eventi</p>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         FILTRI
+    ═══════════════════════════════════════ -->
+        <nav class="gal-filters" id="gal-filters" aria-label="Filtra la galleria">
+            <div class="gal-filters-inner">
+                <button class="gal-filter-btn active" data-filter="all">Tutti</button>
+                <button class="gal-filter-btn" data-filter="salle">Sala</button>
+                <button class="gal-filter-btn" data-filter="terrasse">Terrazza</button>
+                <button class="gal-filter-btn" data-filter="plats">Piatti</button>
+                <button class="gal-filter-btn" data-filter="cave">Cantina</button>
+                <button class="gal-filter-btn" data-filter="cuisine">Cucina</button>
+            </div>
+
+            <!-- Selettore a tendina — sostituisce i filtri su mobile, dove
+                 6 categorie non possono stare correttamente. -->
+            <div class="gal-filter-select" id="gal-filter-select">
+                <button class="gal-select-toggle" id="gal-select-toggle" aria-haspopup="listbox" aria-expanded="false"
+                    aria-controls="gal-select-options">
+                    <span class="gal-select-label">Filtra</span>
+                    <span class="gal-select-current" id="gal-select-current">Tutti</span>
+                    <svg class="gal-select-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                        <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <ul class="gal-select-options" id="gal-select-options" role="listbox" aria-label="Filtra la galleria">
+                    <li role="option" aria-selected="true" tabindex="0" class="active" data-filter="all">Tutti
+                    </li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="salle">Sala</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="terrasse">Terrazza</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="plats">Piatti</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="cave">Cantina</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="cuisine">Cucina</li>
+                </ul>
+            </div>
+        </nav>
+
+
+        <!-- ═══════════════════════════════════════
+         GRIGLIA MASONRY
+    ═══════════════════════════════════════ -->
+        <section class="gal-grid-section">
+            <div class="gal-grid" id="gal-grid">
+
+                <div class="gal-item gal-tall" data-cat="salle" data-index="0">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/restaurant-salle-mobile.webp" width="400"
+                            height="533" />
+                        <img src="../images/restaurant-salle-desktop.webp"
+                            alt="Sala gourmet di La Table Méditerranéenne — tavoli apparecchiati con vista sul golfo"
+                            width="600" height="800" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">La Sala</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="plats" data-index="1">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/loup-en-croute-mobile.webp" width="400"
+                            height="267" />
+                        <img src="../images/loup-en-croute-desktop.webp"
+                            alt="Branzino in crosta di sale — piatto signature di La Table Méditerranéenne" width="600"
+                            height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">I Piatti</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="terrasse" data-index="2">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/restaurant-terrasse-mobile.webp"
+                            width="400" height="267" />
+                        <img src="../images/restaurant-terrasse-desktop.webp"
+                            alt="Terrazza del ristorante con vista panoramica sul golfo di Saint-Tropez al tramonto"
+                            width="600" height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">Terrazza</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item gal-wide" data-cat="salle" data-index="3">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/restaurant-gastronomique-salle-mobile.webp"
+                            width="400" height="225" />
+                        <img src="../images/restaurant-gastronomique-salle-desktop.webp"
+                            alt="Dettaglio dell'arredamento interno — l'arte della tavola a La Table Méditerranéenne"
+                            width="800" height="450" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">La Sala</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="plats" data-index="4">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/agneau-plat-mobile.webp" width="400"
+                            height="267" />
+                        <img src="../images/agneau-plat-desktop.webp"
+                            alt="Agnello di Sisteron confit — piatto signature di La Table Méditerranéenne" width="600"
+                            height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">I Piatti</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item gal-tall" data-cat="cuisine" data-index="5">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/chef-cuisinier-mobile.webp" width="400"
+                            height="533" />
+                        <img src="../images/chef-cuisiner-desktop.webp"
+                            alt="Lo chef Marc Villeneuve al lavoro in cucina — impiattamento di un piatto gourmet"
+                            width="600" height="800" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">In Cucina</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="cave" data-index="6">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/lacave-durestaurant-mobile.webp"
+                            width="400" height="267" />
+                        <img src="../images/lacave-durestaurant-desktop.webp"
+                            alt="La cantina di La Table Méditerranéenne — una selezione di grandi annate" width="600"
+                            height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">La Cantina</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="terrasse" data-index="7">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/galerie-terrasse-mobile.webp" width="400"
+                            height="267" />
+                        <img src="../images/galerie-terrasse-desktop.webp"
+                            alt="Tavolo in terrazza al tramonto — La Table Méditerranéenne Saint-Tropez" width="600"
+                            height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">Terrazza</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item gal-wide" data-cat="plats" data-index="8">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/galerie-plat-dressage-mobile.webp"
+                            width="400" height="225" />
+                        <img src="../images/galerie-plat-dressage-desktop.webp"
+                            alt="Impiattamento raffinato di un piatto — La Table Méditerranéenne Saint-Tropez"
+                            width="800" height="450" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">I Piatti</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="salle" data-index="9">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/galerie-salle-tamisee-mobile.webp"
+                            width="400" height="267" />
+                        <img src="../images/galerie-salle-tamisee-desktop.webp"
+                            alt="Atmosfera soffusa in sala — La Table Méditerranéenne" width="600" height="400"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">La Sala</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item" data-cat="cuisine" data-index="10">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/galerie-cuisine-preparation-mobile.webp"
+                            width="400" height="267" />
+                        <img src="../images/galerie-cuisine-preparation-desktop.webp"
+                            alt="Preparazione dei piatti in cucina — La Table Méditerranéenne Saint-Tropez" width="600"
+                            height="400" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">In Cucina</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+                <div class="gal-item gal-tall" data-cat="cave" data-index="11">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/galerie-selection-vins-mobile.webp"
+                            width="400" height="533" />
+                        <img src="../images/galerie-selection-vins-desktop.webp"
+                            alt="Selezione di vini della Provenza — la cantina di La Table Méditerranéenne" width="600"
+                            height="800" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="gal-item-overlay">
+                        <span class="gal-item-cat">La Cantina</span>
+                        <span class="gal-item-zoom" aria-hidden="true">⊕</span>
+                    </div>
+                </div>
+
+            </div><!-- /gal-grid -->
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         LIGHTBOX
+    ═══════════════════════════════════════ -->
+        <div class="gal-lightbox" id="gal-lightbox" aria-hidden="true" role="dialog" aria-label="Visualizzatore foto">
+            <button class="gal-lb-close" id="gal-lb-close" aria-label="Chiudi">✕</button>
+            <button class="gal-lb-prev" id="gal-lb-prev" aria-label="Foto precedente">‹</button>
+            <button class="gal-lb-next" id="gal-lb-next" aria-label="Foto successiva">›</button>
+            <div class="gal-lb-inner">
+                <img src="" alt="" class="gal-lb-img" id="gal-lb-img" />
+                <p class="gal-lb-caption" id="gal-lb-caption"></p>
+            </div>
+            <div class="gal-lb-counter" id="gal-lb-counter">1 / 12</div>
+        </div>
+
+
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
+        <section class="gal-cta">
+            <div class="container gal-cta-inner">
+                <span class="section-label">Prenotate il vostro tavolo</span>
+                <h2>Venite a <em>vivere</em> l'esperienza</h2>
+                <p>Queste immagini sono solo un assaggio. Venite a scoprire di persona la sala, la terrazza e i
+                    piatti di La Table Méditerranéenne.</p>
+                <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0AVorrei%20prenotare%20un%20tavolo."
+                    class="btn-primary" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer">
+                    <span class="logo-name">La Table Méditerranéenne</span>
+                </a>
+                <p>Ristorante gourmet nel cuore di Saint-Tropez.<br />Cucina mediterranea, prodotti del
+                    territorio del Var.</p>
+            </div>
+            <div class="footer-nav">
+                <h3>Navigazione</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Dove siamo</h3>
+                <address>
+                    8 Place des Lices<br />
+                    83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">+33 4 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires">Mar–Sab: 12–14:30 &amp; 19–22:30<br />Domenica &amp; Lunedì: chiuso</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — Tutti i diritti riservati</p>
+                <ul>
+                    <li><a href="mentions-legales.html">Note legali</a></li>
+                    <li><a href="politique-confidentialite.html">Informativa sulla privacy</a></li>
+                </ul>
+                <p><span>Realizzato da</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/galerie.js"></script>
+    <script src="../js/cookie-banner.js"></script>
+</body>
+
+</html>

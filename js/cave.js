@@ -6,7 +6,8 @@
 'use strict';
 
 /* ── NAVIGATION RÉGIONS ──────────────────────────────────────
-   Même principe que menu.js mais avec styles cave
+   Onglets sur desktop, sélecteur déroulant sur mobile — les deux
+   restent synchronisés quel que soit celui utilisé.
    ─────────────────────────────────────────────────────────── */
 (function () {
     const nav = document.getElementById('cave-nav');
@@ -14,9 +15,15 @@
     const btns = document.querySelectorAll('.cave-nav-btn');
     const sections = document.querySelectorAll('.cave-section');
 
-    if (!nav || !line || !btns.length) return;
+    const selectWrap = document.getElementById('cave-nav-select');
+    const selectToggle = document.getElementById('cave-select-toggle');
+    const selectCurrent = document.getElementById('cave-select-current');
+    const selectOptions = document.querySelectorAll('#cave-select-options li');
+
+    if (!nav || !sections.length) return;
 
     function moveLine(btn) {
+        if (!line || !btn) return;
         line.style.left = btn.offsetLeft + 'px';
         line.style.width = btn.offsetWidth + 'px';
     }
@@ -30,29 +37,50 @@
         }
     }
 
-    function activateBtn(btn) {
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        moveLine(btn);
+    function closeSelect() {
+        if (!selectWrap) return;
+        selectWrap.classList.remove('open');
+        selectToggle?.setAttribute('aria-expanded', 'false');
+    }
+
+    /* Source de vérité unique : met à jour onglets + sélecteur + section,
+       quel que soit le contrôle qui a déclenché le changement. */
+    function selectRegion(targetId) {
+        btns.forEach(b => {
+            const isActive = b.dataset.target === targetId;
+            b.classList.toggle('active', isActive);
+            if (isActive) moveLine(b);
+        });
+
+        selectOptions.forEach(li => {
+            const isActive = li.dataset.target === targetId;
+            li.classList.toggle('active', isActive);
+            li.setAttribute('aria-selected', String(isActive));
+            if (isActive && selectCurrent) selectCurrent.textContent = li.textContent.trim();
+        });
+
+        showSection(targetId);
+        closeSelect();
     }
 
     /* Init */
-    const activeBtn = document.querySelector('.cave-nav-btn.active') || btns[0];
-    if (activeBtn) {
+    const initialTarget = document.querySelector('.cave-nav-btn.active')?.dataset.target
+        || btns[0]?.dataset.target
+        || 'provence';
+
+    requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                moveLine(activeBtn);
-                showSection(activeBtn.dataset.target);
-            });
+            const activeBtn = document.querySelector('.cave-nav-btn.active');
+            if (activeBtn) moveLine(activeBtn);
+            showSection(initialTarget);
         });
-    }
+    });
 
-    btns.forEach(btn => {
+    /* Onglets desktop */
+    btns.forEach((btn, index) => {
         btn.addEventListener('click', () => {
-            activateBtn(btn);
-            showSection(btn.dataset.target);
+            selectRegion(btn.dataset.target);
 
-            /* Centrer le bouton actif dans la nav sur mobile */
             const navW = nav.offsetWidth;
             const btnL = btn.offsetLeft;
             const btnW = btn.offsetWidth;
@@ -61,13 +89,49 @@
                 inner.scrollTo({ left: btnL - navW / 2 + btnW / 2, behavior: 'smooth' });
             }
 
-            /* Scroll vers le haut de la section si en dessous */
             const navBottom = nav.getBoundingClientRect().bottom;
             if (navBottom < 0) {
                 nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
+
+        btn.addEventListener('keydown', e => {
+            let next = null;
+            if (e.key === 'ArrowRight') next = btns[(index + 1) % btns.length];
+            if (e.key === 'ArrowLeft') next = btns[(index - 1 + btns.length) % btns.length];
+            if (next) {
+                e.preventDefault();
+                next.focus();
+                selectRegion(next.dataset.target);
+            }
+        });
     });
+
+    /* Sélecteur déroulant mobile */
+    if (selectWrap && selectToggle) {
+        selectToggle.addEventListener('click', () => {
+            const willOpen = !selectWrap.classList.contains('open');
+            selectWrap.classList.toggle('open', willOpen);
+            selectToggle.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        selectOptions.forEach(li => {
+            li.addEventListener('click', () => selectRegion(li.dataset.target));
+            li.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectRegion(li.dataset.target);
+                }
+            });
+        });
+
+        document.addEventListener('click', e => {
+            if (!selectWrap.contains(e.target)) closeSelect();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeSelect();
+        });
+    }
 
     window.addEventListener('resize', () => {
         const current = document.querySelector('.cave-nav-btn.active');
@@ -112,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!elements.length) return;
 
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
                 observer.unobserve(entry.target);
@@ -123,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
         rootMargin: '0px 0px -30px 0px'
     });
 
-    /* Délai par section */
     document.querySelectorAll('section').forEach(section => {
         section.querySelectorAll('.cave-reveal').forEach((el, i) => {
             if (!el.style.transitionDelay) {
@@ -136,7 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-/* ── TOP NAV : ajuster selon hauteur header ──────────────────*/
+/* ── TOP NAV : ajuster selon hauteur header ──────────────────
+   Le header est fluide (clamp) et rétrécit au scroll.
+   ─────────────────────────────────────────────────────────── */
 (function () {
     const caveNav = document.getElementById('cave-nav');
     if (!caveNav) return;

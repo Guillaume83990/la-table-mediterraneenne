@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -31,71 +32,89 @@
 
 <body>
 
-    <!-- ── HEADER ── -->
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" class="active" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html" class="active">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
                     <span class="lang-code">FR</span>
                     <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/galerie.html" class="lang-option" role="option">English</a>
+                    <a href="it/galerie.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- ── MENU MOBILE ── -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" class="active" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" data-i18n="nav.reserver"
-                        target="_blank" rel="noopener">Réserver sur WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html" class="active">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/galerie.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/galerie.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO GALERIE ── -->
+        <!-- ═══════════════════════════════════════
+         HERO GALERIE
+    ═══════════════════════════════════════ -->
         <section class="gal-hero">
             <div class="gal-hero-media">
                 <picture>
@@ -108,29 +127,53 @@
                 <div class="gal-hero-overlay"></div>
             </div>
             <div class="gal-hero-content">
-                <p class="gal-hero-label" data-i18n="gal.hero.label">Galerie</p>
-                <h1 class="gal-hero-title" data-i18n="gal.hero.title">L'<em>univers</em> en images</h1>
-                <p class="gal-hero-sub" data-i18n="gal.hero.sub">Salle · Terrasse · Plats · Cave · Événements</p>
+                <p class="gal-hero-label">Galerie</p>
+                <h1 class="gal-hero-title">L'<em>univers</em> en images</h1>
+                <p class="gal-hero-sub">Salle · Terrasse · Plats · Cave · Événements</p>
             </div>
         </section>
 
 
-        <!-- ── FILTRES ── -->
+        <!-- ═══════════════════════════════════════
+         FILTRES
+    ═══════════════════════════════════════ -->
         <nav class="gal-filters" id="gal-filters" aria-label="Filtrer la galerie">
             <div class="gal-filters-inner">
-                <button class="gal-filter-btn active" data-filter="all" data-i18n="gal.filter.all.short">Tous</button>
-                <button class="gal-filter-btn" data-filter="salle" data-i18n="gal.filter.salle.short">Salle</button>
-                <button class="gal-filter-btn" data-filter="terrasse"
-                    data-i18n="gal.filter.terrasse.short">Terrasse</button>
-                <button class="gal-filter-btn" data-filter="plats" data-i18n="gal.filter.plats.short">Plats</button>
-                <button class="gal-filter-btn" data-filter="cave" data-i18n="gal.filter.cave.short">Cave</button>
-                <button class="gal-filter-btn" data-filter="cuisine"
-                    data-i18n="gal.filter.cuisine.short">Cuisine</button>
+                <button class="gal-filter-btn active" data-filter="all">Tous</button>
+                <button class="gal-filter-btn" data-filter="salle">Salle</button>
+                <button class="gal-filter-btn" data-filter="terrasse">Terrasse</button>
+                <button class="gal-filter-btn" data-filter="plats">Plats</button>
+                <button class="gal-filter-btn" data-filter="cave">Cave</button>
+                <button class="gal-filter-btn" data-filter="cuisine">Cuisine</button>
+            </div>
+
+            <!-- Sélecteur déroulant — remplace les filtres sur mobile,
+                 où 6 catégories ne peuvent pas tenir proprement. -->
+            <div class="gal-filter-select" id="gal-filter-select">
+                <button class="gal-select-toggle" id="gal-select-toggle" aria-haspopup="listbox" aria-expanded="false"
+                    aria-controls="gal-select-options">
+                    <span class="gal-select-label">Filtrer</span>
+                    <span class="gal-select-current" id="gal-select-current">Tous</span>
+                    <svg class="gal-select-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                        <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <ul class="gal-select-options" id="gal-select-options" role="listbox" aria-label="Filtrer la galerie">
+                    <li role="option" aria-selected="true" tabindex="0" class="active" data-filter="all">Tous</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="salle">Salle</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="terrasse">Terrasse</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="plats">Plats</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="cave">Cave</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-filter="cuisine">Cuisine</li>
+                </ul>
             </div>
         </nav>
 
 
-        <!-- ── GRILLE MASONRY ── -->
+        <!-- ═══════════════════════════════════════
+         GRILLE MASONRY
+    ═══════════════════════════════════════ -->
         <section class="gal-grid-section">
             <div class="gal-grid" id="gal-grid">
 
@@ -143,7 +186,7 @@
                             width="600" height="800" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.salle">La Salle</span>
+                        <span class="gal-item-cat">La Salle</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -157,7 +200,7 @@
                             height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.plats">Les Plats</span>
+                        <span class="gal-item-cat">Les Plats</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -171,7 +214,7 @@
                             width="600" height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.terrasse">Terrasse</span>
+                        <span class="gal-item-cat">Terrasse</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -185,7 +228,7 @@
                             width="800" height="450" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.salle">La Salle</span>
+                        <span class="gal-item-cat">La Salle</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -199,7 +242,7 @@
                             height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.plats">Les Plats</span>
+                        <span class="gal-item-cat">Les Plats</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -213,7 +256,7 @@
                             width="600" height="800" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.cuisine">En Cuisine</span>
+                        <span class="gal-item-cat">En Cuisine</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -227,7 +270,7 @@
                             height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.cave">La Cave</span>
+                        <span class="gal-item-cat">La Cave</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -241,7 +284,7 @@
                             width="600" height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.terrasse">Terrasse</span>
+                        <span class="gal-item-cat">Terrasse</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -255,7 +298,7 @@
                             height="450" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.plats">Les Plats</span>
+                        <span class="gal-item-cat">Les Plats</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -269,7 +312,7 @@
                             loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.salle">La Salle</span>
+                        <span class="gal-item-cat">La Salle</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -283,7 +326,7 @@
                             height="400" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.cuisine">En Cuisine</span>
+                        <span class="gal-item-cat">En Cuisine</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -297,7 +340,7 @@
                             height="800" loading="lazy" decoding="async" />
                     </picture>
                     <div class="gal-item-overlay">
-                        <span class="gal-item-cat" data-i18n="gal.filter.cave">La Cave</span>
+                        <span class="gal-item-cat">La Cave</span>
                         <span class="gal-item-zoom" aria-hidden="true">⊕</span>
                     </div>
                 </div>
@@ -306,7 +349,9 @@
         </section>
 
 
-        <!-- ── LIGHTBOX ── -->
+        <!-- ═══════════════════════════════════════
+         LIGHTBOX
+    ═══════════════════════════════════════ -->
         <div class="gal-lightbox" id="gal-lightbox" aria-hidden="true" role="dialog" aria-label="Visionneuse photo">
             <button class="gal-lb-close" id="gal-lb-close" aria-label="Fermer">✕</button>
             <button class="gal-lb-prev" id="gal-lb-prev" aria-label="Photo précédente">‹</button>
@@ -319,71 +364,71 @@
         </div>
 
 
-        <!-- ── CTA ── -->
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
         <section class="gal-cta">
             <div class="container gal-cta-inner">
-                <span class="section-label" data-i18n="gal.cta.label">Réserver votre table</span>
-                <h2 data-i18n="gal.cta.title">Venez <em>vivre</em> l'expérience</h2>
-                <p data-i18n="gal.cta.desc">Ces images ne sont qu'un avant-goût. Venez découvrir en personne la salle,
-                    la terrasse et les plats de La Table Méditerranéenne.</p>
+                <span class="section-label">Réserver votre table</span>
+                <h2>Venez <em>vivre</em> l'expérience</h2>
+                <p>Ces images ne sont qu'un avant-goût. Venez découvrir en personne la salle, la terrasse et les
+                    plats de La Table Méditerranéenne.</p>
                 <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                    class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
-                    WhatsApp</a>
+                    class="btn-primary" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
             </div>
         </section>
 
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer">
                     <span class="logo-name">La Table Méditerranéenne</span>
                 </a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />
                     83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/galerie.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

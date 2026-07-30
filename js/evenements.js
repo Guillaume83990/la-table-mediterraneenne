@@ -5,10 +5,17 @@
 
 'use strict';
 
+const EVE_REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ── EVE-REVEAL (depuis la droite) ──────────────────────────*/
 (function () {
     const elements = document.querySelectorAll('.eve-reveal');
     if (!elements.length) return;
+
+    if (EVE_REDUCED_MOTION) {
+        elements.forEach(el => el.classList.add('visible'));
+        return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -19,7 +26,6 @@
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-    /* Délai décalé par groupe dans chaque section */
     document.querySelectorAll('section').forEach(section => {
         section.querySelectorAll('.eve-reveal').forEach((el, i) => {
             el.style.transitionDelay = `${i * 0.08}s`;
@@ -46,7 +52,6 @@
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        /* Validation basique */
         let valid = true;
         form.querySelectorAll('[required]').forEach(field => {
             if (!field.value.trim()) {
@@ -59,7 +64,6 @@
 
         if (!valid) return;
 
-        /* Simuler l'envoi (remplacer par fetch réel si backend) */
         const btn = form.querySelector('.eve-form-submit');
         btn.disabled = true;
         btn.style.opacity = '.6';
@@ -79,7 +83,6 @@
         ──────────────────────────────────────────────────────────── */
     });
 
-    /* Réinitialiser la bordure rouge au focus */
     form.querySelectorAll('input, select, textarea').forEach(field => {
         field.addEventListener('focus', () => {
             field.style.borderColor = '';
@@ -97,7 +100,7 @@
             if (!target) return;
             const headerH = document.getElementById('site-header')?.offsetHeight || 70;
             const y = target.getBoundingClientRect().top + window.scrollY - headerH - 20;
-            window.scrollTo({ top: y, behavior: 'smooth' });
+            window.scrollTo({ top: y, behavior: EVE_REDUCED_MOTION ? 'auto' : 'smooth' });
         });
     });
 })();

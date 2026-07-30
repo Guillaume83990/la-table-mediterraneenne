@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon-512.png" />
+    <meta name="description"
+        content="Private hire and events at La Table Méditerranéenne Saint-Tropez — birthdays, corporate events, gala dinners. Up to 80 covers across the dining room and terrace." />
+    <meta name="keywords"
+        content="private hire restaurant Saint-Tropez, private event Var, corporate event Côte d'Azur, birthday restaurant Saint-Tropez" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Events &amp; Private Hire — La Table Méditerranéenne · Saint-Tropez" />
+    <meta property="og:description"
+        content="Host your private event in an exceptional fine dining setting in Saint-Tropez." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/en/evenements.html" />
+    <title>Events &amp; Private Hire — La Table Méditerranéenne · Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/en/evenements.html" />
+    <link rel="alternate" hreflang="fr" href="https://la-table-mediterraneenne.fr/evenements.html" />
+    <link rel="alternate" hreflang="en" href="https://la-table-mediterraneenne.fr/en/evenements.html" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/evenements.css" />
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenu-principal">Skip to content</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Home">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html" class="active">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20would%20like%20to%20organise%20a%20private%20event."
+                class="header-resa" target="_blank" rel="noopener">Book on WhatsApp</a>
+
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">EN</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <a href="../evenements.html" class="lang-option" role="option">Français</a>
+                    <span class="lang-option active" role="option" aria-selected="true">English</span>
+                    <a href="../it/evenements.html" class="lang-option" role="option">Italiano</a>
+                </div>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+       MOBILE MENU — 100dvh overlay + internal scroll
+  ═══════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"></button>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Mobile navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html" class="active">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Book on WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <a href="../evenements.html" class="mobile-lang-link">Français</a>
+                <span class="mobile-lang-sep">·</span>
+                <span class="mobile-lang-link active">English</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="../it/evenements.html" class="mobile-lang-link">Italiano</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="contenu-principal">
+
+        <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
+        <section class="eve-hero">
+            <div class="eve-hero-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/hero-evenements-mobile.webp" width="768"
+                        height="960" />
+                    <img src="../images/hero-evenements-desktop.webp"
+                        alt="Private events and exclusive hire at La Table Méditerranéenne Saint-Tropez"
+                        class="eve-hero-img" fetchpriority="high" decoding="async" width="1920" height="1080" />
+                </picture>
+                <div class="eve-hero-overlay"></div>
+            </div>
+            <div class="eve-hero-content">
+                <p class="eve-hero-label">Events &amp; Private Hire</p>
+                <h1 class="eve-hero-title">Your <em>exceptional</em> moment<br />in Saint-Tropez</h1>
+                <div class="eve-hero-line"></div>
+                <p class="eve-hero-sub">Private Hire · Birthdays · Corporate Events · Gala Dinners</p>
+                <a href="#devis" class="btn-primary eve-hero-cta">Request a quote</a>
+            </div>
+            <div class="eve-hero-scroll" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="eve-scroll-line"></div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         INTRO + STATS
+    ═══════════════════════════════════════ -->
+        <section class="eve-intro">
+            <div class="container eve-intro-inner">
+                <div class="eve-intro-text">
+                    <span class="section-label eve-reveal">Our commitment</span>
+                    <h2 class="eve-reveal">A <em>unique</em> setting for your precious moments</h2>
+                    <p class="eve-reveal">La Table Méditerranéenne puts its culinary know-how, elegant dining
+                        room and terrace overlooking the gulf at your disposal, to make your event an
+                        unforgettable memory.</p>
+                    <p class="eve-reveal">Our dedicated team supports you from the very first contact through to
+                        dessert — menu customisation, wine selection, floral decoration: every detail is thought
+                        through for you.</p>
+                </div>
+                <div class="eve-intro-stats">
+                    <div class="eve-stat eve-reveal">
+                        <span class="eve-stat-num">80</span>
+                        <span class="eve-stat-label">maximum covers</span>
+                    </div>
+                    <div class="eve-stat eve-reveal">
+                        <span class="eve-stat-num">2</span>
+                        <span class="eve-stat-label">available spaces</span>
+                    </div>
+                    <div class="eve-stat eve-reveal">
+                        <span class="eve-stat-num">12</span>
+                        <span class="eve-stat-label">years of experience</span>
+                    </div>
+                    <div class="eve-stat eve-reveal">
+                        <span class="eve-stat-num">100%</span>
+                        <span class="eve-stat-label">tailor-made</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         PACKAGES
+    ═══════════════════════════════════════ -->
+        <section class="eve-offres">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label eve-reveal">Our packages</span>
+                    <h2 class="eve-reveal">A setting for <em>every occasion</em></h2>
+                </div>
+                <div class="eve-offres-grid">
+
+                    <div class="eve-offre eve-reveal">
+                        <div class="eve-offre-media">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/eve-privatisation-mobile.webp"
+                                    width="480" height="320" />
+                                <img src="../images/eve-privatisation-desktop.webp"
+                                    alt="Private hire of La Table Méditerranéenne for a private event in Saint-Tropez"
+                                    width="600" height="400" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="eve-offre-body">
+                            <span class="eve-offre-tag">Full private hire</span>
+                            <h3>The restaurant, exclusively yours</h3>
+                            <p>Dining room and terrace fully privatised for your event. Up to 80 covers.
+                                Bespoke menu composed by Marc Villeneuve, wine selection by Sophie Marchand.</p>
+                            <ul class="eve-offre-list">
+                                <li>Up to 80 covers</li>
+                                <li>Bespoke gastronomic menu</li>
+                                <li>Personalised wine selection</li>
+                                <li>Floral decoration available</li>
+                                <li>Discreet sound system included</li>
+                            </ul>
+                            <a href="#devis" class="eve-offre-cta">Request a quote</a>
+                        </div>
+                    </div>
+
+                    <div class="eve-offre eve-reveal">
+                        <div class="eve-offre-media">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/eve-anniversaire-mobile.webp"
+                                    width="480" height="320" />
+                                <img src="../images/eve-anniversaire-desktop.webp"
+                                    alt="Fine dining birthday celebration at La Table Méditerranéenne Saint-Tropez"
+                                    width="600" height="400" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="eve-offre-body">
+                            <span class="eve-offre-tag">Celebrations</span>
+                            <h3>Birthdays &amp; special occasions</h3>
+                            <p>Birthdays, weddings, engagements, civil partnerships… Celebrate your most
+                                precious moments in an exceptional fine dining setting overlooking the gulf.</p>
+                            <ul class="eve-offre-list">
+                                <li>Minimum 15 guests</li>
+                                <li>Personalised birthday cake</li>
+                                <li>Champagne menu available</li>
+                                <li>Private or reserved space</li>
+                                <li>Keepsake photos on request</li>
+                            </ul>
+                            <a href="#devis" class="eve-offre-cta">Request a quote</a>
+                        </div>
+                    </div>
+
+                    <div class="eve-offre eve-reveal">
+                        <div class="eve-offre-media">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="../images/eve-seminaire-mobile.webp"
+                                    width="480" height="320" />
+                                <img src="../images/eve-seminaire-desktop.webp"
+                                    alt="Corporate event and fine dining team building in Saint-Tropez" width="600"
+                                    height="400" loading="lazy" decoding="async" />
+                            </picture>
+                        </div>
+                        <div class="eve-offre-body">
+                            <span class="eve-offre-tag">Corporate</span>
+                            <h3>Corporate events &amp; team building</h3>
+                            <p>Business meals, gala dinners, fine dining team building… La Table Méditerranéenne
+                                welcomes your corporate events with the same care as its evening table.</p>
+                            <ul class="eve-offre-list">
+                                <li>Bespoke quote within 48h</li>
+                                <li>Corporate invoicing available</li>
+                                <li>Cooking workshop with the chef</li>
+                                <li>Lunch or gala dinner</li>
+                                <li>Local hotel partners</li>
+                            </ul>
+                            <a href="#devis" class="eve-offre-cta">Request a quote</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         AMBIANCE
+    ═══════════════════════════════════════ -->
+        <section class="eve-ambiance">
+            <div class="eve-ambiance-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/eve-ambiance-mobile.webp" width="768"
+                        height="500" />
+                    <img src="../images/eve-ambiance-desktop.webp"
+                        alt="Ambiance of a private event at La Table Méditerranéenne — dining room lit for a gala evening"
+                        width="1920" height="650" loading="lazy" decoding="async" />
+                </picture>
+                <div class="eve-ambiance-overlay"></div>
+            </div>
+            <div class="container eve-ambiance-inner">
+                <blockquote class="eve-ambiance-quote eve-reveal">
+                    <p>"Every event is a blank page. We write it together."</p>
+                    <cite>— Marc Villeneuve, Chef &amp; Founder</cite>
+                </blockquote>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         WHAT'S INCLUDED
+    ═══════════════════════════════════════ -->
+        <section class="eve-inclus">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label eve-reveal">What's included</span>
+                    <h2 class="eve-reveal">A <em>turnkey</em> service</h2>
+                </div>
+                <div class="eve-inclus-grid">
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Bespoke menu</h3>
+                        <p>Chef Marc Villeneuve composes a unique menu for your event, based on the season and
+                            your preferences.</p>
+                    </div>
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Wine pairing</h3>
+                        <p>Sophie Marchand selects the wines to accompany each dish. By the glass or bottle,
+                            according to your budget.</p>
+                    </div>
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Dedicated service</h3>
+                        <p>A team entirely dedicated to your group, coordinated by our maître d'hôtel.</p>
+                    </div>
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Event coordination</h3>
+                        <p>A single point of contact from first enquiry to the end of the evening. 24h response
+                            guaranteed.</p>
+                    </div>
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Decoration</h3>
+                        <p>Flowers, candles, table styling — our partner florist creates the atmosphere you're
+                            looking for.</p>
+                    </div>
+                    <div class="eve-inclus-item eve-reveal">
+                        <div class="eve-inclus-icon">✦</div>
+                        <h3>Flexible scheduling</h3>
+                        <p>Lunch, dinner, cocktail reception or Sunday brunch — we adapt to your calendar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         TESTIMONIALS
+    ═══════════════════════════════════════ -->
+        <section class="eve-temoignages">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="section-label eve-reveal">Trusted by our guests</span>
+                    <h2 class="eve-reveal">What they <em>say</em></h2>
+                </div>
+                <div class="eve-temoignages-grid">
+                    <div class="eve-temoignage eve-reveal">
+                        <div class="eve-temoignage-stars">★★★★★</div>
+                        <blockquote>"We hired the restaurant privately for my husband's 60th birthday. From the
+                            first contact to dessert, everything was perfect."</blockquote>
+                        <div class="eve-temoignage-author">
+                            <span class="eve-temoignage-nom">Isabelle V.</span>
+                            <span class="eve-temoignage-lieu">Paris · Private hire, 45 guests</span>
+                        </div>
+                    </div>
+                    <div class="eve-temoignage eve-reveal">
+                        <div class="eve-temoignage-stars">★★★★★</div>
+                        <blockquote>"Our annual corporate event at La Table Méditerranéenne was a complete
+                            success. Already booked for next year."</blockquote>
+                        <div class="eve-temoignage-author">
+                            <span class="eve-temoignage-nom">Thomas B.</span>
+                            <span class="eve-temoignage-lieu">Lyon · Corporate event, 30 guests</span>
+                        </div>
+                    </div>
+                    <div class="eve-temoignage eve-reveal">
+                        <div class="eve-temoignage-stars">★★★★★</div>
+                        <blockquote>"Our engagement dinner was absolutely perfect. A view over the gulf, Krug
+                            champagne, a menu signed by Marc Villeneuve just for us."</blockquote>
+                        <div class="eve-temoignage-author">
+                            <span class="eve-temoignage-nom">Léa &amp; Antoine M.</span>
+                            <span class="eve-temoignage-lieu">Monaco · Engagement dinner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         QUOTE REQUEST FORM
+    ═══════════════════════════════════════ -->
+        <section class="eve-devis" id="devis">
+            <div class="container eve-devis-inner">
+                <div class="eve-devis-text">
+                    <span class="section-label">Request a quote</span>
+                    <h2>Let's talk about <em>your</em> event</h2>
+                    <p>Fill in this form and our team will get back to you within 24 hours with a personalised
+                        proposal.</p>
+                    <div class="eve-devis-contact">
+                        <a href="tel:+33494561234" class="eve-devis-tel">
+                            <span class="eve-devis-tel-icon">📞</span>
+                            <span>+33 4 94 56 12 34</span>
+                        </a>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20would%20like%20to%20organise%20a%20private%20event."
+                            target="_blank" rel="noopener" class="eve-devis-wa">
+                            <span>💬</span>
+                            <span>WhatsApp direct</span>
+                        </a>
+                    </div>
+                </div>
+                <form class="eve-devis-form" id="eve-form" novalidate>
+                    <div class="eve-form-row">
+                        <div class="eve-form-group">
+                            <label for="eve-nom">Full name *</label>
+                            <input type="text" id="eve-nom" name="nom" required autocomplete="name" />
+                        </div>
+                        <div class="eve-form-group">
+                            <label for="eve-email">Email *</label>
+                            <input type="email" id="eve-email" name="email" required autocomplete="email" />
+                        </div>
+                    </div>
+                    <div class="eve-form-row">
+                        <div class="eve-form-group">
+                            <label for="eve-tel">Phone</label>
+                            <input type="tel" id="eve-tel" name="tel" autocomplete="tel" />
+                        </div>
+                        <div class="eve-form-group">
+                            <label for="eve-date">Preferred date *</label>
+                            <input type="date" id="eve-date" name="date" required />
+                        </div>
+                    </div>
+                    <div class="eve-form-row">
+                        <div class="eve-form-group">
+                            <label for="eve-type">Event type *</label>
+                            <select id="eve-type" name="type" required>
+                                <option value="" disabled selected>Choose…</option>
+                                <option value="privatisation">Full private hire</option>
+                                <option value="anniversaire">Birthday / Celebration</option>
+                                <option value="seminaire">Corporate event</option>
+                                <option value="mariage">Wedding dinner</option>
+                                <option value="autre">Other event</option>
+                            </select>
+                        </div>
+                        <div class="eve-form-group">
+                            <label for="eve-personnes">Number of guests *</label>
+                            <input type="number" id="eve-personnes" name="personnes" min="10" max="80" required />
+                        </div>
+                    </div>
+                    <div class="eve-form-group eve-form-full">
+                        <label for="eve-message">Your project (optional)</label>
+                        <textarea id="eve-message" name="message" rows="4"></textarea>
+                    </div>
+                    <div class="eve-form-footer">
+                        <p class="eve-form-legal">* Required fields · Your data is only used to respond to your
+                            request.</p>
+                        <button type="submit" class="btn-primary eve-form-submit">Send my request</button>
+                    </div>
+                    <div class="eve-form-success" id="eve-form-success" aria-live="polite">
+                        <span>✓</span>
+                        <p>Your request has been sent! We'll get back to you within 24 hours.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
+        <section class="eve-cta">
+            <div class="container eve-cta-inner">
+                <span class="section-label">Ready to get started?</span>
+                <h2>Your event <em>starts here</em></h2>
+                <p>Contact us today — availability for our spaces is limited, especially during peak season.</p>
+                <div class="eve-cta-btns">
+                    <a href="#devis" class="btn-primary">Request a free quote</a>
+                    <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-secondary-light"
+                        target="_blank" rel="noopener">Message us on WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer"><span class="logo-name">La Table
+                        Méditerranéenne</span></a>
+                <p>A fine dining restaurant in the heart of Saint-Tropez.<br />Mediterranean cuisine, local Var
+                    produce.</p>
+            </div>
+            <div class="footer-nav">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Find us</h3>
+                <address>
+                    8 Place des Lices<br />83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">+33 4 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires">Tue–Sat: 12–2:30pm &amp; 7–10:30pm<br />Sunday &amp; Monday: closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — All rights reserved</p>
+                <ul>
+                    <li><a href="mentions-legales.html">Legal Notice</a></li>
+                    <li><a href="politique-confidentialite.html">Privacy Policy</a></li>
+                </ul>
+                <p><span>Made by</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud
+                        Web Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/evenements.js"></script>
+    <script src="../js/cookie-banner.js"></script>
+</body>
+
+</html>

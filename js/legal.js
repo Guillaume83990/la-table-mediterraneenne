@@ -5,20 +5,22 @@
 
 'use strict';
 
-/* ── BOUTON RESET COOKIES (page cookies.html uniquement) ─── */
+/* ── BOUTON RESET COOKIES (page cookies.html uniquement) ─────
+   Nettoie les clés effectivement utilisées par le site :
+   - ltm-cookies-accepted (localStorage, bannière cookies)
+   - wa-popup-dismissed (sessionStorage, popup WhatsApp)
+   ─────────────────────────────────────────────────────────── */
 (function () {
     const btn = document.getElementById('btn-reset-cookies');
-    const confirm = document.getElementById('reset-confirm');
+    const confirmMsg = document.getElementById('reset-confirm');
     if (!btn) return;
 
     btn.addEventListener('click', () => {
-        /* Supprimer toutes les données LTM */
-        localStorage.removeItem('ltm-lang');
-        sessionStorage.removeItem('ltm-intro-seen');
-        sessionStorage.removeItem('ltm-wa-dismissed');
+        localStorage.removeItem('ltm-cookies-accepted');
+        sessionStorage.removeItem('wa-popup-dismissed');
 
         btn.style.display = 'none';
-        if (confirm) confirm.style.display = 'block';
+        if (confirmMsg) confirmMsg.style.display = 'block';
     });
 })();
 
@@ -32,7 +34,10 @@
             if (!el) return;
             e.preventDefault();
             const headerH = document.getElementById('site-header')?.offsetHeight || 70;
-            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH - 20, behavior: 'smooth' });
+            window.scrollTo({
+                top: el.getBoundingClientRect().top + window.scrollY - headerH - 20,
+                behavior: 'smooth'
+            });
         });
     });
 })();

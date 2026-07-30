@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -50,72 +51,89 @@
 
 <body>
 
-    <!-- ── HEADER ── -->
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" class="active" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html" class="active">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
                     <span class="lang-code">FR</span>
                     <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/chef.html" class="lang-option" role="option">English</a>
+                    <a href="it/chef.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- ── MENU MOBILE ── -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" class="active" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                        class="btn-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur
-                        WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html" class="active">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
+                            class="btn-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/chef.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/chef.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO ── -->
+        <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
         <section class="chef-hero">
             <div class="chef-hero-media">
                 <picture>
@@ -128,57 +146,60 @@
             </div>
             <div class="chef-hero-content">
                 <div class="chef-hero-inner">
-                    <p class="chef-hero-label" data-i18n="chef.hero.label">Chef Exécutif</p>
-                    <h1 class="chef-hero-name" data-i18n="chef.hero.name">Marc<br /><em>Villeneuve</em></h1>
+                    <p class="chef-hero-label">Chef Exécutif</p>
+                    <h1 class="chef-hero-name">Marc<br /><em>Villeneuve</em></h1>
                     <div class="chef-hero-line"></div>
-                    <blockquote class="chef-hero-quote" data-i18n="chef.hero.quote">
-                        « La cuisine méditerranéenne n'est pas une recette — c'est une mémoire, une lumière, une façon
-                        d'être au monde. »
+                    <blockquote class="chef-hero-quote">
+                        « La cuisine méditerranéenne n'est pas une recette — c'est une mémoire, une lumière, une
+                        façon d'être au monde. »
                     </blockquote>
                 </div>
             </div>
             <div class="chef-hero-scroll" aria-hidden="true">
-                <span data-i18n="hero.scroll">Défiler</span>
+                <span>Défiler</span>
                 <div class="chef-scroll-line"></div>
             </div>
         </section>
 
 
-        <!-- ── BIOGRAPHIE ── -->
+        <!-- ═══════════════════════════════════════
+         BIOGRAPHIE
+    ═══════════════════════════════════════ -->
         <section class="chef-bio">
             <div class="container chef-bio-grid">
 
                 <div class="chef-bio-text">
-                    <span class="section-label chef-reveal" data-i18n="chef.bio.label">Biographie</span>
-                    <h2 class="chef-reveal" data-i18n="chef.bio.title">Une vie au service<br />de la
-                        <em>Méditerranée</em>
-                    </h2>
-                    <p class="chef-reveal" data-i18n="chef.bio.p1">
+                    <span class="section-label chef-reveal">Biographie</span>
+                    <h2 class="chef-reveal">Une vie au service<br />de la <em>Méditerranée</em></h2>
+                    <p class="chef-reveal">
                         Né à Toulon en 1978 dans une famille de pêcheurs, Marc Villeneuve grandit avec la mer comme
-                        horizon et les filets comme premier terrain de jeu. Dès l'adolescence, il passe ses après-midis
-                        dans la cuisine de sa grand-mère, apprenant que chaque plat raconte l'histoire d'un territoire.
+                        horizon et les filets comme premier terrain de jeu. Dès l'adolescence, il passe ses
+                        après-midis dans la cuisine de sa grand-mère, apprenant que chaque plat raconte l'histoire
+                        d'un territoire.
                     </p>
-                    <p class="chef-reveal" data-i18n="chef.bio.p2">
-                        Après sa formation à l'École Hôtelière de Marseille, il fait ses armes dans les grandes maisons
-                        — Paris, Lyon, puis la Côte d'Azur — avant de rejoindre des cuisines étoilées à Monaco et Nice.
-                        Mais c'est à Saint-Tropez qu'il trouve enfin son ancrage, sa lumière, son identité.
+                    <p class="chef-reveal">
+                        Après sa formation à l'École Hôtelière de Marseille, il fait ses armes dans les grandes
+                        maisons — Paris, Lyon, puis la Côte d'Azur — avant de rejoindre des cuisines étoilées à
+                        Monaco et Nice. Mais c'est à Saint-Tropez qu'il trouve enfin son ancrage, sa lumière, son
+                        identité.
                     </p>
-                    <p class="chef-reveal" data-i18n="chef.bio.p3">
-                        En 2012, il fonde La Table Méditerranéenne avec une conviction simple : la grande cuisine ne
-                        vient pas de Paris. Elle vient de la mer à l'aube, des marchés de Cogolin, des collines du Var.
+                    <p class="chef-reveal">
+                        En 2012, il fonde La Table Méditerranéenne avec une conviction simple : la grande cuisine
+                        ne vient pas de Paris. Elle vient de la mer à l'aube, des marchés de Cogolin, des collines
+                        du Var.
                     </p>
                     <div class="chef-bio-distinctions chef-reveal">
                         <div class="distinction">
                             <span class="distinction-icon">✦</span>
-                            <span data-i18n="chef.dist1">Gault &amp; Millau — Jeune Talent 2014</span>
+                            <span>Gault &amp; Millau — Jeune Talent 2014</span>
                         </div>
                         <div class="distinction">
                             <span class="distinction-icon">✦</span>
-                            <span data-i18n="chef.dist2">Toques Blanches Méditerranée — Membre depuis 2016</span>
+                            <span>Toques Blanches Méditerranée — Membre depuis 2016</span>
                         </div>
                         <div class="distinction">
                             <span class="distinction-icon">✦</span>
-                            <span data-i18n="chef.dist3">Maître Restaurateur — Label d'État 2018</span>
+                            <span>Maître Restaurateur — Label d'État 2018</span>
                         </div>
                     </div>
                 </div>
@@ -192,9 +213,9 @@
                                 alt="Portrait de Marc Villeneuve, chef gastronomique à Saint-Tropez" width="520"
                                 height="650" loading="lazy" decoding="async" />
                         </picture>
-                        <div class="chef-bio-badge chef-reveal">
+                        <div class="chef-bio-badge">
                             <span class="badge-year">2012</span>
-                            <span class="badge-txt" data-i18n="chef.badge">Fondateur</span>
+                            <span class="badge-txt">Fondateur</span>
                         </div>
                     </div>
                 </div>
@@ -203,7 +224,9 @@
         </section>
 
 
-        <!-- ── PHILOSOPHIE ── -->
+        <!-- ═══════════════════════════════════════
+         PHILOSOPHIE
+    ═══════════════════════════════════════ -->
         <section class="chef-philo">
             <div class="chef-philo-media">
                 <picture>
@@ -216,32 +239,32 @@
                 <div class="chef-philo-overlay"></div>
             </div>
             <div class="container chef-philo-inner">
-                <span class="section-label chef-reveal" data-i18n="chef.philo.label">Philosophie</span>
-                <h2 class="chef-philo-title chef-reveal" data-i18n="chef.philo.title">
-                    « Cuisiner, c'est<br /><em>écouter</em> la saison. »
-                </h2>
+                <span class="section-label chef-reveal">Philosophie</span>
+                <h2 class="chef-philo-title chef-reveal">« Cuisiner, c'est<br /><em>écouter</em> la saison. »</h2>
                 <div class="chef-philo-cols">
-                    <p class="chef-reveal" data-i18n="chef.philo.p1">
-                        Pour Marc Villeneuve, la grande cuisine commence avant les fourneaux — elle commence au marché à
-                        6h du matin, dans la conversation avec le pêcheur, dans la confiance accordée au maraîcher bio
-                        de Ramatuelle qui cultive les meilleures courgettes du Var.
+                    <p class="chef-reveal">
+                        Pour Marc Villeneuve, la grande cuisine commence avant les fourneaux — elle commence au
+                        marché à 6h du matin, dans la conversation avec le pêcheur, dans la confiance accordée au
+                        maraîcher bio de Ramatuelle qui cultive les meilleures courgettes du Var.
                     </p>
-                    <p class="chef-reveal" data-i18n="chef.philo.p2">
-                        Sa carte, renouvelée chaque semaine, refuse l'immobilisme des grands restaurants. Pas de plats
-                        signature immuables, pas de menu figé depuis dix ans. Seulement ce que la saison propose,
-                        interprété avec les techniques acquises dans les meilleures cuisines d'Europe.
+                    <p class="chef-reveal">
+                        Sa carte, renouvelée chaque semaine, refuse l'immobilisme des grands restaurants. Pas de
+                        plats signature immuables, pas de menu figé depuis dix ans. Seulement ce que la saison
+                        propose, interprété avec les techniques acquises dans les meilleures cuisines d'Europe.
                     </p>
                 </div>
             </div>
         </section>
 
 
-        <!-- ── PARCOURS / TIMELINE ── -->
+        <!-- ═══════════════════════════════════════
+         PARCOURS / TIMELINE
+    ═══════════════════════════════════════ -->
         <section class="chef-parcours">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label chef-reveal" data-i18n="chef.parcours.label">Parcours</span>
-                    <h2 class="chef-reveal" data-i18n="chef.parcours.title">Les étapes d'un <em>destin</em></h2>
+                    <span class="section-label chef-reveal">Parcours</span>
+                    <h2 class="chef-reveal">Les étapes d'un <em>destin</em></h2>
                 </div>
 
                 <div class="chef-timeline">
@@ -250,9 +273,9 @@
                         <div class="timeline-year">1996</div>
                         <div class="timeline-dot"></div>
                         <div class="timeline-content">
-                            <h3 data-i18n="chef.t1.titre">École Hôtelière de Marseille</h3>
-                            <p data-i18n="chef.t1.desc">Formation en cuisine classique française. Prix d'excellence —
-                                meilleur apprenti de la promotion 1998.</p>
+                            <h3>École Hôtelière de Marseille</h3>
+                            <p>Formation en cuisine classique française. Prix d'excellence — meilleur apprenti de
+                                la promotion 1998.</p>
                         </div>
                     </div>
 
@@ -260,9 +283,9 @@
                         <div class="timeline-year">1999</div>
                         <div class="timeline-dot"></div>
                         <div class="timeline-content">
-                            <h3 data-i18n="chef.t2.titre">Paris — Restaurant Ledoyen</h3>
-                            <p data-i18n="chef.t2.desc">Commis puis demi-chef de partie. Première rencontre avec
-                                l'exigence des maisons étoilées — rigueur et précision.</p>
+                            <h3>Paris — Restaurant Ledoyen</h3>
+                            <p>Commis puis demi-chef de partie. Première rencontre avec l'exigence des maisons
+                                étoilées — rigueur et précision.</p>
                         </div>
                     </div>
 
@@ -270,9 +293,9 @@
                         <div class="timeline-year">2003</div>
                         <div class="timeline-dot"></div>
                         <div class="timeline-content">
-                            <h3 data-i18n="chef.t3.titre">Lyon — Bocuse</h3>
-                            <p data-i18n="chef.t3.desc">Trois années fondatrices aux côtés des équipes de Paul Bocuse.
-                                Maîtrise des sauces classiques, des fonds, de la technique française au sommet.</p>
+                            <h3>Lyon — Bocuse</h3>
+                            <p>Trois années fondatrices aux côtés des équipes de Paul Bocuse. Maîtrise des sauces
+                                classiques, des fonds, de la technique française au sommet.</p>
                         </div>
                     </div>
 
@@ -280,9 +303,9 @@
                         <div class="timeline-year">2006</div>
                         <div class="timeline-dot"></div>
                         <div class="timeline-content">
-                            <h3 data-i18n="chef.t4.titre">Monaco — Hôtel de Paris</h3>
-                            <p data-i18n="chef.t4.desc">Chef de partie puis sous-chef. Découverte des produits
-                                méditerranéens d'exception — poissons nobles, truffes, agrumes de la Riviera.</p>
+                            <h3>Monaco — Hôtel de Paris</h3>
+                            <p>Chef de partie puis sous-chef. Découverte des produits méditerranéens d'exception —
+                                poissons nobles, truffes, agrumes de la Riviera.</p>
                         </div>
                     </div>
 
@@ -290,9 +313,9 @@
                         <div class="timeline-year">2009</div>
                         <div class="timeline-dot"></div>
                         <div class="timeline-content">
-                            <h3 data-i18n="chef.t5.titre">Nice — Chef Exécutif</h3>
-                            <p data-i18n="chef.t5.desc">Premier poste de chef exécutif. Développement d'une cuisine
-                                personnelle, ancrée dans les produits de la région PACA.</p>
+                            <h3>Nice — Chef Exécutif</h3>
+                            <p>Premier poste de chef exécutif. Développement d'une cuisine personnelle, ancrée
+                                dans les produits de la région PACA.</p>
                         </div>
                     </div>
 
@@ -300,10 +323,9 @@
                         <div class="timeline-year">2012</div>
                         <div class="timeline-dot timeline-dot--gold"></div>
                         <div class="timeline-content timeline-content--highlight">
-                            <h3 data-i18n="chef.t6.titre">La Table Méditerranéenne — Saint-Tropez</h3>
-                            <p data-i18n="chef.t6.desc">Fondation du restaurant avec une vision claire : une cuisine
-                                gastronomique enracinée dans le terroir varois, à mi-chemin entre tradition et création.
-                            </p>
+                            <h3>La Table Méditerranéenne — Saint-Tropez</h3>
+                            <p>Fondation du restaurant avec une vision claire : une cuisine gastronomique
+                                enracinée dans le terroir varois, à mi-chemin entre tradition et création.</p>
                         </div>
                     </div>
 
@@ -312,13 +334,15 @@
         </section>
 
 
-        <!-- ── PRODUCTEURS ── -->
+        <!-- ═══════════════════════════════════════
+         PRODUCTEURS
+    ═══════════════════════════════════════ -->
         <section class="chef-producteurs">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label chef-reveal" data-i18n="chef.prod.label">Nos partenaires</span>
-                    <h2 class="chef-reveal" data-i18n="chef.prod.title">Les <em>artisans</em> du goût</h2>
-                    <p class="chef-prod-intro chef-reveal" data-i18n="chef.prod.intro">
+                    <span class="section-label chef-reveal">Nos partenaires</span>
+                    <h2 class="chef-reveal">Les <em>artisans</em> du goût</h2>
+                    <p class="chef-prod-intro chef-reveal">
                         Derrière chaque assiette, des hommes et des femmes qui cultivent, pêchent et élèvent avec
                         passion dans le Var et la Provence.
                     </p>
@@ -337,10 +361,10 @@
                             </picture>
                         </div>
                         <div class="prod-card-body">
-                            <span class="prod-tag" data-i18n="chef.prod1.tag">Pêche</span>
-                            <h3 data-i18n="chef.prod1.nom">Les Pêcheurs de Cogolin</h3>
-                            <p data-i18n="chef.prod1.desc">Pêche artisanale en Méditerranée — loup, daurade,
-                                saint-pierre livrés à l'aube chaque matin. Partenariat depuis 2012.</p>
+                            <span class="prod-tag">Pêche</span>
+                            <h3>Les Pêcheurs de Cogolin</h3>
+                            <p>Pêche artisanale en Méditerranée — loup, daurade, saint-pierre livrés à l'aube
+                                chaque matin. Partenariat depuis 2012.</p>
                         </div>
                     </div>
 
@@ -355,10 +379,10 @@
                             </picture>
                         </div>
                         <div class="prod-card-body">
-                            <span class="prod-tag" data-i18n="chef.prod2.tag">Maraîchage</span>
-                            <h3 data-i18n="chef.prod2.nom">Ferme des Collines — Ramatuelle</h3>
-                            <p data-i18n="chef.prod2.desc">Culture biologique de légumes anciens, herbes aromatiques et
-                                fleurs comestibles sur les hauteurs de Ramatuelle.</p>
+                            <span class="prod-tag">Maraîchage</span>
+                            <h3>Ferme des Collines — Ramatuelle</h3>
+                            <p>Culture biologique de légumes anciens, herbes aromatiques et fleurs comestibles sur
+                                les hauteurs de Ramatuelle.</p>
                         </div>
                     </div>
 
@@ -373,10 +397,10 @@
                             </picture>
                         </div>
                         <div class="prod-card-body">
-                            <span class="prod-tag" data-i18n="chef.prod3.tag">Viticulture</span>
-                            <h3 data-i18n="chef.prod3.nom">Château Sainte-Roseline — Les Arcs</h3>
-                            <p data-i18n="chef.prod3.desc">Vins de Provence d'exception — rosés, blancs et rouges qui
-                                accompagnent notre carte depuis l'ouverture du restaurant.</p>
+                            <span class="prod-tag">Viticulture</span>
+                            <h3>Château Sainte-Roseline — Les Arcs</h3>
+                            <p>Vins de Provence d'exception — rosés, blancs et rouges qui accompagnent notre carte
+                                depuis l'ouverture du restaurant.</p>
                         </div>
                     </div>
 
@@ -385,71 +409,71 @@
         </section>
 
 
-        <!-- ── CTA ── -->
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
         <section class="chef-cta">
             <div class="container chef-cta-inner">
-                <span class="section-label" data-i18n="chef.cta.label">Rencontrez le chef</span>
-                <h2 data-i18n="chef.cta.title">Vivez l'expérience <em>en salle</em></h2>
-                <p data-i18n="chef.cta.desc">Marc Villeneuve passe en salle chaque soir pour rencontrer ses convives.
-                    Réservez votre table et laissez-vous surprendre.</p>
+                <span class="section-label">Rencontrez le chef</span>
+                <h2>Vivez l'expérience <em>en salle</em></h2>
+                <p>Marc Villeneuve passe en salle chaque soir pour rencontrer ses convives. Réservez votre table
+                    et laissez-vous surprendre.</p>
                 <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                    class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
-                    WhatsApp</a>
+                    class="btn-primary" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
             </div>
         </section>
 
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer">
                     <span class="logo-name">La Table Méditerranéenne</span>
                 </a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />
                     83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/chef.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0A06" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon-512.png" />
+    <meta name="description"
+        content="La Cantina di La Table Méditerranéenne — una selezione di vini di Provenza, Bordeaux, Borgogna, Valle del Rodano e Champagne. Abbinamenti cibo-vino a cura del nostro sommelier a Saint-Tropez." />
+    <meta name="keywords"
+        content="carta dei vini Saint-Tropez, cantina ristorante gourmet, vini Provenza Var, sommelier Saint-Tropez" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="La Cantina — La Table Méditerranéenne · Vini e Abbinamenti" />
+    <meta property="og:description"
+        content="Una selezione di vini d'eccezione — Provenza, Bordeaux, Borgogna, Valle del Rodano e Champagne. Abbinamenti cibo-vino a cura del nostro sommelier." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/it/cave.html" />
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "La Cantina — La Table Méditerranéenne",
+    "description": "Carta dei vini del ristorante gourmet La Table Méditerranéenne a Saint-Tropez",
+    "url": "https://la-table-mediterraneenne.fr/it/cave.html",
+    "inLanguage": "it"
+  }
+  </script>
+
+    <title>La Cantina — Vini e Abbinamenti · La Table Méditerranéenne Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/it/cave.html" />
+    <link rel="alternate" hreflang="fr" href="https://la-table-mediterraneenne.fr/cave.html" />
+    <link rel="alternate" hreflang="en" href="https://la-table-mediterraneenne.fr/en/cave.html" />
+    <link rel="alternate" hreflang="it" href="https://la-table-mediterraneenne.fr/it/cave.html" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/cave.css" />
+</head>
+
+<body class="cave-page">
+
+    <a class="skip-link" href="#contenu-principal">Vai al contenuto</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGAZIONE
+  ═══════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Home">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html" class="active">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0AVorrei%20prenotare%20un%20tavolo."
+                class="header-resa" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">IT</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <a href="../cave.html" class="lang-option" role="option">Français</a>
+                    <a href="../en/cave.html" class="lang-option" role="option">English</a>
+                    <span class="lang-option active" role="option" aria-selected="true">Italiano</span>
+                </div>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"
+                aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interno
+  ═══════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Chiudi il menu"></button>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigazione mobile">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html" class="active">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Prenota su WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <a href="../cave.html" class="mobile-lang-link">Français</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="../en/cave.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <span class="mobile-lang-link active">Italiano</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="contenu-principal">
+
+        <!-- ═══════════════════════════════════════
+         HERO CANTINA
+    ═══════════════════════════════════════ -->
+        <section class="cave-hero">
+            <div class="cave-hero-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/hero-cave-mobile.webp" width="768"
+                        height="960" />
+                    <img src="../images/hero-cave-desktop.webp"
+                        alt="La cantina di La Table Méditerranéenne — una selezione dei migliori vini francesi"
+                        class="cave-hero-img" fetchpriority="high" decoding="async" width="1920" height="1080" />
+                </picture>
+                <div class="cave-hero-overlay"></div>
+            </div>
+            <div class="cave-hero-content">
+                <p class="cave-hero-label">La Cantina</p>
+                <h1 class="cave-hero-title">L'arte dell'<em>abbinamento</em><br />perfetto</h1>
+                <div class="cave-hero-line"></div>
+                <p class="cave-hero-sub">Oltre 200 etichette — Provenza, Bordeaux, Borgogna, Valle del Rodano,
+                    Champagne</p>
+            </div>
+            <div class="cave-hero-stats">
+                <div class="cave-stat">
+                    <span class="cave-stat-num">200+</span>
+                    <span class="cave-stat-label">etichette</span>
+                </div>
+                <div class="cave-stat-sep"></div>
+                <div class="cave-stat">
+                    <span class="cave-stat-num">5</span>
+                    <span class="cave-stat-label">regioni</span>
+                </div>
+                <div class="cave-stat-sep"></div>
+                <div class="cave-stat">
+                    <span class="cave-stat-num">12</span>
+                    <span class="cave-stat-label">anni di selezione</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         INTRODUZIONE SOMMELIER
+    ═══════════════════════════════════════ -->
+        <section class="cave-intro">
+            <div class="container cave-intro-grid">
+                <div class="cave-intro-text">
+                    <span class="section-label cave-reveal">La nostra sommelier</span>
+                    <h2 class="cave-reveal">Sophie <em>Marchand</em></h2>
+                    <p class="cave-reveal">
+                        Sommelier da quindici anni, Sophie Marchand ha affinato il proprio palato nelle più
+                        grandi case francesi prima di entrare a far parte de La Table Méditerranéenne nel 2015. La
+                        sua filosofia: un vino non si sceglie — si trova, all'incrocio tra un terroir, un'annata e
+                        un piatto.
+                    </p>
+                    <p class="cave-reveal">
+                        La sua cantina privilegia i vignaioli indipendenti e le denominazioni meno conosciute
+                        della Provenza e del Var, senza mai trascurare i grandi classici che i nostri ospiti amano
+                        ritrovare.
+                    </p>
+                    <blockquote class="cave-intro-quote cave-reveal">
+                        «Il miglior abbinamento è quello che rende il piatto migliore e il vino più grande.»
+                    </blockquote>
+                </div>
+                <div class="cave-intro-visual cave-reveal">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/sommelier-restaurant-mobile.webp"
+                            width="480" height="560" />
+                        <img src="../images/sommelier-restaurant-desktop.webp"
+                            alt="Sophie Marchand, sommelier de La Table Méditerranéenne a Saint-Tropez" width="520"
+                            height="600" loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         NAVIGAZIONE REGIONI
+    ═══════════════════════════════════════ -->
+        <nav class="cave-nav" id="cave-nav" aria-label="Regioni vinicole">
+            <div class="cave-nav-inner">
+                <button class="cave-nav-btn active" data-target="provence">Provenza</button>
+                <button class="cave-nav-btn" data-target="bordeaux">Bordeaux</button>
+                <button class="cave-nav-btn" data-target="bourgogne">Borgogna</button>
+                <button class="cave-nav-btn" data-target="rhone">Valle del Rodano</button>
+                <button class="cave-nav-btn" data-target="champagne">Champagne</button>
+                <div class="cave-nav-line" id="cave-nav-line"></div>
+            </div>
+
+            <!-- Selettore a tendina — sostituisce le schede su mobile, dove
+                 5 schede non possono stare correttamente senza essere tagliate. -->
+            <div class="cave-nav-select" id="cave-nav-select">
+                <button class="cave-select-toggle" id="cave-select-toggle" aria-haspopup="listbox" aria-expanded="false"
+                    aria-controls="cave-select-options">
+                    <span class="cave-select-label">Regione</span>
+                    <span class="cave-select-current" id="cave-select-current">Provenza</span>
+                    <svg class="cave-select-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                        <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <ul class="cave-select-options" id="cave-select-options" role="listbox" aria-label="Scegli una regione">
+                    <li role="option" aria-selected="true" tabindex="0" class="active" data-target="provence">
+                        Provenza</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="bordeaux">Bordeaux</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="bourgogne">Borgogna</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="rhone">Valle del Rodano
+                    </li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="champagne">Champagne</li>
+                </ul>
+            </div>
+        </nav>
+
+
+        <!-- ═══════════════════════════════════════
+         SEZIONI REGIONI
+    ═══════════════════════════════════════ -->
+        <div class="cave-sections">
+
+            <!-- ══ PROVENZA ══ -->
+            <section class="cave-section active" id="provence">
+                <div class="cave-region-hero">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/region-provence-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/region-provence-desktop.webp"
+                            alt="Vigneti della Provenza — Côtes de Provence, Bandol, Cassis" width="1920" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cave-region-overlay">
+                        <div class="cave-region-label-wrap">
+                            <span class="cave-region-name">Provenza</span>
+                            <span class="cave-region-sub">Côtes de Provence · Bandol · Cassis · Les Baux</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container cave-vins-grid">
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rose"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Sainte-Roseline — Cuvée Prestige</h3>
+                                <span class="vin-millesime">2022</span>
+                            </div>
+                            <p class="vin-appellation">Côtes de Provence Rosé</p>
+                            <p class="vin-cepage">Grenache, Cinsault, Mourvèdre</p>
+                            <p class="vin-desc">Note di fragola, pompelmo e fiori bianchi. Palato fresco e
+                                setoso, con un lungo finale minerale.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">16 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">68 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-blanc"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Clos Sainte-Magdeleine — Blanc</h3>
+                                <span class="vin-millesime">2021</span>
+                            </div>
+                            <p class="vin-appellation">Cassis Blanc</p>
+                            <p class="vin-cepage">Marsanne, Clairette, Ugni Blanc</p>
+                            <p class="vin-desc">Naso di agrumi e fiori bianchi, con una caratteristica sapidità.
+                                Perfetto con il pesce di scoglio.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">18 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">78 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Domaine Tempier — La Tourtine</h3>
+                                <span class="vin-millesime">2020</span>
+                            </div>
+                            <p class="vin-appellation">Bandol Rouge</p>
+                            <p class="vin-cepage">Mourvèdre 80%, Grenache, Cinsault</p>
+                            <p class="vin-desc">Un grande Bandol da invecchiamento — frutti neri, spezie,
+                                garrigue. Struttura tannica elegante, finale lungo e complesso.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">22 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">95 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Romanin — Les Baux</h3>
+                                <span class="vin-millesime">2019</span>
+                            </div>
+                            <p class="vin-appellation">Les Baux-de-Provence Rouge</p>
+                            <p class="vin-cepage">Grenache, Syrah, Cabernet Sauvignon</p>
+                            <p class="vin-desc">Agricoltura biodinamica rigorosa — ciliegia nera, lavanda, pepe.
+                                Tannini vellutati, legno integrato con finezza.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">110 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ══ BORDEAUX ══ -->
+            <section class="cave-section" id="bordeaux">
+                <div class="cave-region-hero">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/region-bordeaux-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/region-bordeaux-desktop.webp"
+                            alt="Vigneti di Bordeaux — Saint-Émilion, Pauillac, Pomerol" width="1920" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cave-region-overlay">
+                        <div class="cave-region-label-wrap">
+                            <span class="cave-region-name">Bordeaux</span>
+                            <span class="cave-region-sub">Saint-Émilion · Pauillac · Pomerol · Pessac-Léognan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container cave-vins-grid">
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Léoville-Barton</h3>
+                                <span class="vin-millesime">2018</span>
+                            </div>
+                            <p class="vin-appellation">Saint-Julien 2ème Grand Cru Classé</p>
+                            <p class="vin-cepage">Cabernet Sauvignon 72%, Merlot 20%, Cabernet Franc 8%</p>
+                            <p class="vin-desc">Ribes nero, cedro, tabacco biondo. Grande struttura, tannini
+                                fini, eccezionale potenziale di invecchiamento.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">195 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Pavie Macquin</h3>
+                                <span class="vin-millesime">2019</span>
+                            </div>
+                            <p class="vin-appellation">Saint-Émilion Grand Cru Classé B</p>
+                            <p class="vin-cepage">Merlot 90%, Cabernet Franc 10%</p>
+                            <p class="vin-desc">Frutti rossi maturi, tartufo, note floreali. Struttura cremosa,
+                                finale di grande eleganza.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">165 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-blanc"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Domaine de Chevalier — Blanc</h3>
+                                <span class="vin-millesime">2020</span>
+                            </div>
+                            <p class="vin-appellation">Pessac-Léognan Blanc</p>
+                            <p class="vin-cepage">Sauvignon Blanc 70%, Sémillon 30%</p>
+                            <p class="vin-desc">Uno dei più grandi bianchi di Bordeaux — agrumi canditi, miele
+                                d'acacia, mineralità affumicata.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">145 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ══ BORGOGNA ══ -->
+            <section class="cave-section" id="bourgogne">
+                <div class="cave-region-hero">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/region-bourgogne-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/region-bourgogne-desktop.webp"
+                            alt="Vigneti della Borgogna — Côte de Nuits, Côte de Beaune, Chablis" width="1920"
+                            height="500" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cave-region-overlay">
+                        <div class="cave-region-label-wrap">
+                            <span class="cave-region-name">Borgogna</span>
+                            <span class="cave-region-sub">Côte de Nuits · Côte de Beaune · Chablis · Mâconnais</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container cave-vins-grid">
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-blanc"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Domaine Leflaive — Puligny-Montrachet</h3>
+                                <span class="vin-millesime">2021</span>
+                            </div>
+                            <p class="vin-appellation">Puligny-Montrachet 1er Cru</p>
+                            <p class="vin-cepage">Chardonnay 100%</p>
+                            <p class="vin-desc">La quintessenza dello Chardonnay borgognone — nocciola tostata,
+                                burro fresco, limone candito. Finale di notevole lunghezza.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">220 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Domaine Mugneret-Gibourg</h3>
+                                <span class="vin-millesime">2019</span>
+                            </div>
+                            <p class="vin-appellation">Vosne-Romanée</p>
+                            <p class="vin-cepage">Pinot Noir 100%</p>
+                            <p class="vin-desc">Ciliegia amarena, violetta, sottobosco. Tannini di seta, palato
+                                di finezza e purezza eccezionali.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">185 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-blanc"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">William Fèvre — Chablis Grand Cru</h3>
+                                <span class="vin-millesime">2022</span>
+                            </div>
+                            <p class="vin-appellation">Chablis Grand Cru «Les Clos»</p>
+                            <p class="vin-cepage">Chardonnay 100%</p>
+                            <p class="vin-desc">Iodio, pietra focaia, limone bianco. Mineralità tagliente,
+                                rettitudine assoluta — l'abbinamento perfetto con le ostriche e il pesce San
+                                Pietro.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">28 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">135 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ══ VALLE DEL RODANO ══ -->
+            <section class="cave-section" id="rhone">
+                <div class="cave-region-hero">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/region-rhone-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/region-rhone-desktop.webp"
+                            alt="Vigneti della Valle del Rodano — Châteauneuf-du-Pape, Côte-Rôtie, Condrieu"
+                            width="1920" height="500" loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cave-region-overlay">
+                        <div class="cave-region-label-wrap">
+                            <span class="cave-region-name">Valle del Rodano</span>
+                            <span class="cave-region-sub">Châteauneuf-du-Pape · Côte-Rôtie · Condrieu ·
+                                Gigondas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container cave-vins-grid">
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Rayas — Châteauneuf</h3>
+                                <span class="vin-millesime">2018</span>
+                            </div>
+                            <p class="vin-appellation">Châteauneuf-du-Pape Rouge</p>
+                            <p class="vin-cepage">Grenache 100%</p>
+                            <p class="vin-desc">Il leggendario Rayas — lampone, ciliegia, note di sandalo.
+                                Eleganza e profondità fuori dal comune per questo vitigno.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">280 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-blanc"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Guigal — Condrieu «La Doriane»</h3>
+                                <span class="vin-millesime">2022</span>
+                            </div>
+                            <p class="vin-appellation">Condrieu Blanc</p>
+                            <p class="vin-cepage">Viognier 100%</p>
+                            <p class="vin-desc">Albicocca, pesca bianca, fiori d'acacia. Struttura opulenta,
+                                notevole ricchezza — un abbinamento eccezionale con i gamberoni.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">24 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">115 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rouge"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Château Rayas — Gigondas</h3>
+                                <span class="vin-millesime">2020</span>
+                            </div>
+                            <p class="vin-appellation">Gigondas Rouge</p>
+                            <p class="vin-cepage">Grenache 70%, Syrah 20%, Mourvèdre 10%</p>
+                            <p class="vin-desc">Mora, liquirizia, garrigue provenzale. Potenza controllata, bella
+                                persistenza aromatica.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">20 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">88 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ══ CHAMPAGNE ══ -->
+            <section class="cave-section" id="champagne">
+                <div class="cave-region-hero">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/region-champagne-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/region-champagne-desktop.webp"
+                            alt="Vigneti della Champagne — Reims, Épernay, Valle della Marna" width="1920" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                    <div class="cave-region-overlay">
+                        <div class="cave-region-label-wrap">
+                            <span class="cave-region-name">Champagne</span>
+                            <span class="cave-region-sub">Grandes Maisons · Vignaioli indipendenti · Blanc de
+                                Blancs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container cave-vins-grid">
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-champagne"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Krug — Grande Cuvée</h3>
+                                <span class="vin-millesime">SA</span>
+                            </div>
+                            <p class="vin-appellation">Champagne Brut</p>
+                            <p class="vin-cepage">Pinot Noir, Chardonnay, Pinot Meunier</p>
+                            <p class="vin-desc">L'apice dello Champagne — brioche, nocciola, frutta secca,
+                                agrumi canditi. Complessità e profondità fuori dal comune.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">45 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">245 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-champagne"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Salon — Blanc de Blancs</h3>
+                                <span class="vin-millesime">2013</span>
+                            </div>
+                            <p class="vin-appellation">Champagne Blanc de Blancs Millesimato</p>
+                            <p class="vin-cepage">Chardonnay 100% — Le Mesnil-sur-Oger</p>
+                            <p class="vin-desc">Un mito vivente — gesso, lime, mela Granny Smith. Tensione
+                                elettrica, lunghezza infinita. Millesimato solo nelle grandi annate.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">—</span>
+                                <span class="vin-bouteille">480 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-rose"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Billecart-Salmon — Rosé</h3>
+                                <span class="vin-millesime">SA</span>
+                            </div>
+                            <p class="vin-appellation">Champagne Rosé Brut</p>
+                            <p class="vin-cepage">Pinot Noir, Chardonnay, Pinot Meunier</p>
+                            <p class="vin-desc">Fragolina di bosco, ribes rosso, petali di rosa. Finezza e
+                                delicatezza — uno dei più bei rosé di Champagne.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">28 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">145 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vin-card cave-reveal">
+                        <div class="vin-color vin-champagne"></div>
+                        <div class="vin-body">
+                            <div class="vin-header">
+                                <h3 class="vin-nom">Pierre Péters — Cuvée de Réserve</h3>
+                                <span class="vin-millesime">SA</span>
+                            </div>
+                            <p class="vin-appellation">Champagne Extra-Brut Blanc de Blancs</p>
+                            <p class="vin-cepage">Chardonnay 100% — Côte des Blancs</p>
+                            <p class="vin-desc">Un vignaiolo indipendente d'eccezione — yuzu, gesso, fiori
+                                bianchi. Purezza cristallina, dosaggio minimo.</p>
+                            <div class="vin-prix">
+                                <span class="vin-verre">22 € <small>/ calice</small></span>
+                                <span class="vin-bouteille">95 € <small>/ bottiglia</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /cave-sections -->
+
+
+        <!-- ═══════════════════════════════════════
+         ABBINAMENTI CIBO-VINO
+    ═══════════════════════════════════════ -->
+        <section class="cave-accords">
+            <div class="container cave-accords-inner">
+                <div class="cave-accords-text">
+                    <span class="section-label cave-reveal">Abbinamenti Cibo-Vino</span>
+                    <h2 class="cave-reveal">Sophie sceglie per <em>voi</em></h2>
+                    <p class="cave-reveal">
+                        Per ogni tavolo, Sophie Marchand propone un abbinamento personalizzato in base al vostro
+                        menu e alle vostre preferenze. Il menu degustazione in 7 portate è accompagnato da una
+                        selezione di 5 calici a 68 €.
+                    </p>
+                    <div class="cave-accords-items">
+                        <div class="accord-item cave-reveal">
+                            <span class="accord-plat">Branzino in crosta di sale</span>
+                            <div class="accord-dot-line"></div>
+                            <span class="accord-vin">Cassis Blanc — Clos Sainte-Magdeleine</span>
+                        </div>
+                        <div class="accord-item cave-reveal">
+                            <span class="accord-plat">Agnello di Sisteron</span>
+                            <div class="accord-dot-line"></div>
+                            <span class="accord-vin">Bandol Rouge — Domaine Tempier</span>
+                        </div>
+                        <div class="accord-item cave-reveal">
+                            <span class="accord-plat">Foie gras semi-cotto</span>
+                            <div class="accord-dot-line"></div>
+                            <span class="accord-vin">Sauternes — Château Suduiraut</span>
+                        </div>
+                        <div class="accord-item cave-reveal">
+                            <span class="accord-plat">Gamberoni flambé</span>
+                            <div class="accord-dot-line"></div>
+                            <span class="accord-vin">Condrieu — Guigal «La Doriane»</span>
+                        </div>
+                    </div>
+                    <a href="menu.html" class="btn-primary cave-reveal">Vedi il menu</a>
+                </div>
+                <div class="cave-accords-visual cave-reveal">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/accord-mets-vins-mobile.webp" width="480"
+                            height="560" />
+                        <img src="../images/accord-mets-vins-desktop.webp"
+                            alt="Abbinamento cibo-vino — La Table Méditerranéenne Saint-Tropez" width="520" height="600"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
+        <section class="cave-cta">
+            <div class="container cave-cta-inner">
+                <span class="section-label">La Cantina vi aspetta</span>
+                <h2>Un consiglio, una <em>bottiglia</em>, una serata</h2>
+                <p>Sophie Marchand è disponibile per consigliarvi al momento della prenotazione o direttamente in
+                    sala.</p>
+                <a href="https://api.whatsapp.com/send?phone=33612345678&text=Buongiorno%2C%0AVorrei%20prenotare%20un%20tavolo%20e%20avere%20un%20consiglio%20sui%20vini."
+                    class="btn-primary" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer">
+                    <span class="logo-name">La Table Méditerranéenne</span>
+                </a>
+                <p>Ristorante gourmet nel cuore di Saint-Tropez.<br />Cucina mediterranea, prodotti del
+                    territorio del Var.</p>
+            </div>
+            <div class="footer-nav">
+                <h3>Navigazione</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Il Menu</a></li>
+                    <li><a href="chef.html">Lo Chef</a></li>
+                    <li><a href="cave.html">La Cantina</a></li>
+                    <li><a href="galerie.html">Galleria</a></li>
+                    <li><a href="evenements.html">Eventi</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Dove siamo</h3>
+                <address>
+                    8 Place des Lices<br />
+                    83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">+33 4 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires">Mar–Sab: 12–14:30 &amp; 19–22:30<br />Domenica &amp; Lunedì: chiuso</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — Tutti i diritti riservati</p>
+                <ul>
+                    <li><a href="mentions-legales.html">Note legali</a></li>
+                    <li><a href="politique-confidentialite.html">Informativa sulla privacy</a></li>
+                </ul>
+                <p><span>Realizzato da</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/cave.js"></script>
+    <script src="../js/cookie-banner.js"></script>
+</body>
+
+</html>

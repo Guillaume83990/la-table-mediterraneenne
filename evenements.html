@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -29,68 +30,89 @@
 
 <body>
 
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" class="active" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html" class="active">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20organiser%20un%20%C3%A9v%C3%A9nement%20priv%C3%A9."
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span><span class="lang-code">FR</span><span
-                        class="lang-arrow">▼</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">FR</span>
+                    <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/evenements.html" class="lang-option" role="option">English</a>
+                    <a href="it/evenements.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" class="active" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" data-i18n="nav.reserver"
-                        target="_blank" rel="noopener">Réserver sur WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html" class="active">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/evenements.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/evenements.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO ── -->
+        <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
         <section class="eve-hero">
             <div class="eve-hero-media">
                 <picture>
@@ -103,63 +125,64 @@
                 <div class="eve-hero-overlay"></div>
             </div>
             <div class="eve-hero-content">
-                <p class="eve-hero-label" data-i18n="eve.hero.label">Événements &amp; Privatisation</p>
-                <h1 class="eve-hero-title" data-i18n="eve.hero.title">Votre moment <em>d'exception</em><br />à
-                    Saint-Tropez</h1>
+                <p class="eve-hero-label">Événements &amp; Privatisation</p>
+                <h1 class="eve-hero-title">Votre moment <em>d'exception</em><br />à Saint-Tropez</h1>
                 <div class="eve-hero-line"></div>
-                <p class="eve-hero-sub" data-i18n="eve.hero.sub">Privatisation · Anniversaires · Séminaires · Dîners de
-                    Gala</p>
-                <a href="#devis" class="btn-primary eve-hero-cta" data-i18n="eve.hero.cta">Demander un devis</a>
+                <p class="eve-hero-sub">Privatisation · Anniversaires · Séminaires · Dîners de Gala</p>
+                <a href="#devis" class="btn-primary eve-hero-cta">Demander un devis</a>
             </div>
             <div class="eve-hero-scroll" aria-hidden="true">
-                <span data-i18n="hero.scroll">Défiler</span>
+                <span>Défiler</span>
                 <div class="eve-scroll-line"></div>
             </div>
         </section>
 
 
-        <!-- ── INTRO + STATS ── -->
+        <!-- ═══════════════════════════════════════
+         INTRO + STATS
+    ═══════════════════════════════════════ -->
         <section class="eve-intro">
             <div class="container eve-intro-inner">
                 <div class="eve-intro-text">
-                    <span class="section-label eve-reveal" data-i18n="eve.intro.label">Notre engagement</span>
-                    <h2 class="eve-reveal" data-i18n="eve.intro.title">Un cadre <em>unique</em> pour vos moments
-                        précieux</h2>
-                    <p class="eve-reveal" data-i18n="eve.intro.p1">La Table Méditerranéenne met à votre disposition son
-                        savoir-faire gastronomique, sa salle élégante et sa terrasse avec vue sur le golfe pour faire de
-                        votre événement un souvenir inoubliable.</p>
-                    <p class="eve-reveal" data-i18n="eve.intro.p2">Notre équipe dédiée vous accompagne de la première
-                        prise de contact jusqu'au dessert — personnalisation du menu, sélection des vins, décoration
-                        florale, chaque détail est pensé pour vous.</p>
+                    <span class="section-label eve-reveal">Notre engagement</span>
+                    <h2 class="eve-reveal">Un cadre <em>unique</em> pour vos moments précieux</h2>
+                    <p class="eve-reveal">La Table Méditerranéenne met à votre disposition son savoir-faire
+                        gastronomique, sa salle élégante et sa terrasse avec vue sur le golfe pour faire de votre
+                        événement un souvenir inoubliable.</p>
+                    <p class="eve-reveal">Notre équipe dédiée vous accompagne de la première prise de contact
+                        jusqu'au dessert — personnalisation du menu, sélection des vins, décoration florale, chaque
+                        détail est pensé pour vous.</p>
                 </div>
                 <div class="eve-intro-stats">
                     <div class="eve-stat eve-reveal">
                         <span class="eve-stat-num">80</span>
-                        <span class="eve-stat-label" data-i18n="eve.stat1">couverts maximum</span>
+                        <span class="eve-stat-label">couverts maximum</span>
                     </div>
                     <div class="eve-stat eve-reveal">
                         <span class="eve-stat-num">2</span>
-                        <span class="eve-stat-label" data-i18n="eve.stat2">espaces disponibles</span>
+                        <span class="eve-stat-label">espaces disponibles</span>
                     </div>
                     <div class="eve-stat eve-reveal">
                         <span class="eve-stat-num">12</span>
-                        <span class="eve-stat-label" data-i18n="eve.stat3">ans d'expérience</span>
+                        <span class="eve-stat-label">ans d'expérience</span>
                     </div>
                     <div class="eve-stat eve-reveal">
                         <span class="eve-stat-num">100%</span>
-                        <span class="eve-stat-label" data-i18n="eve.stat4">sur-mesure</span>
+                        <span class="eve-stat-label">sur-mesure</span>
                     </div>
                 </div>
             </div>
         </section>
 
 
-        <!-- ── OFFRES ── -->
+        <!-- ═══════════════════════════════════════
+         OFFRES
+    ═══════════════════════════════════════ -->
         <section class="eve-offres">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label eve-reveal" data-i18n="eve.offres.label">Nos formules</span>
-                    <h2 class="eve-reveal" data-i18n="eve.offres.title">À chaque occasion <em>son cadre</em></h2>
+                    <span class="section-label eve-reveal">Nos formules</span>
+                    <h2 class="eve-reveal">À chaque occasion <em>son cadre</em></h2>
                 </div>
                 <div class="eve-offres-grid">
 
@@ -174,19 +197,19 @@
                             </picture>
                         </div>
                         <div class="eve-offre-body">
-                            <span class="eve-offre-tag" data-i18n="eve.offre1.tag">Privatisation complète</span>
-                            <h3 data-i18n="eve.offre1.titre">Le restaurant en exclusivité</h3>
-                            <p data-i18n="eve.offre1.desc">Salle + terrasse entièrement privatisées pour votre
-                                événement. Jusqu'à 80 couverts. Menu sur-mesure composé par Marc Villeneuve, sélection
-                                de vins par Sophie Marchand.</p>
+                            <span class="eve-offre-tag">Privatisation complète</span>
+                            <h3>Le restaurant en exclusivité</h3>
+                            <p>Salle + terrasse entièrement privatisées pour votre événement. Jusqu'à 80 couverts.
+                                Menu sur-mesure composé par Marc Villeneuve, sélection de vins par Sophie Marchand.
+                            </p>
                             <ul class="eve-offre-list">
-                                <li data-i18n="eve.offre1.l1">Jusqu'à 80 couverts</li>
-                                <li data-i18n="eve.offre1.l2">Menu gastronomique sur-mesure</li>
-                                <li data-i18n="eve.offre1.l3">Sélection vins personnalisée</li>
-                                <li data-i18n="eve.offre1.l4">Décoration florale disponible</li>
-                                <li data-i18n="eve.offre1.l5">Sonorisation discrète incluse</li>
+                                <li>Jusqu'à 80 couverts</li>
+                                <li>Menu gastronomique sur-mesure</li>
+                                <li>Sélection vins personnalisée</li>
+                                <li>Décoration florale disponible</li>
+                                <li>Sonorisation discrète incluse</li>
                             </ul>
-                            <a href="#devis" class="eve-offre-cta" data-i18n="eve.cta.devis">Demander un devis</a>
+                            <a href="#devis" class="eve-offre-cta">Demander un devis</a>
                         </div>
                     </div>
 
@@ -201,19 +224,18 @@
                             </picture>
                         </div>
                         <div class="eve-offre-body">
-                            <span class="eve-offre-tag" data-i18n="eve.offre2.tag">Célébrations</span>
-                            <h3 data-i18n="eve.offre2.titre">Anniversaires &amp; moments forts</h3>
-                            <p data-i18n="eve.offre2.desc">Anniversaires, mariages, fiançailles, PACS… Célébrez vos
-                                moments les plus précieux dans un cadre gastronomique d'exception avec vue sur le golfe.
-                            </p>
+                            <span class="eve-offre-tag">Célébrations</span>
+                            <h3>Anniversaires &amp; moments forts</h3>
+                            <p>Anniversaires, mariages, fiançailles, PACS… Célébrez vos moments les plus précieux
+                                dans un cadre gastronomique d'exception avec vue sur le golfe.</p>
                             <ul class="eve-offre-list">
-                                <li data-i18n="eve.offre2.l1">Minimum 15 personnes</li>
-                                <li data-i18n="eve.offre2.l2">Gâteau d'anniversaire personnalisé</li>
-                                <li data-i18n="eve.offre2.l3">Menu champagne disponible</li>
-                                <li data-i18n="eve.offre2.l4">Espace privatisé ou réservé</li>
-                                <li data-i18n="eve.offre2.l5">Photos souvenir sur demande</li>
+                                <li>Minimum 15 personnes</li>
+                                <li>Gâteau d'anniversaire personnalisé</li>
+                                <li>Menu champagne disponible</li>
+                                <li>Espace privatisé ou réservé</li>
+                                <li>Photos souvenir sur demande</li>
                             </ul>
-                            <a href="#devis" class="eve-offre-cta" data-i18n="eve.cta.devis">Demander un devis</a>
+                            <a href="#devis" class="eve-offre-cta">Demander un devis</a>
                         </div>
                     </div>
 
@@ -228,19 +250,19 @@
                             </picture>
                         </div>
                         <div class="eve-offre-body">
-                            <span class="eve-offre-tag" data-i18n="eve.offre3.tag">Entreprises</span>
-                            <h3 data-i18n="eve.offre3.titre">Séminaires &amp; team building</h3>
-                            <p data-i18n="eve.offre3.desc">Repas d'affaires, dîners de gala, team building
-                                gastronomique… La Table Méditerranéenne accueille vos événements d'entreprise avec le
-                                même soin que sa table du soir.</p>
+                            <span class="eve-offre-tag">Entreprises</span>
+                            <h3>Séminaires &amp; team building</h3>
+                            <p>Repas d'affaires, dîners de gala, team building gastronomique… La Table
+                                Méditerranéenne accueille vos événements d'entreprise avec le même soin que sa
+                                table du soir.</p>
                             <ul class="eve-offre-list">
-                                <li data-i18n="eve.offre3.l1">Devis sur-mesure sous 48h</li>
-                                <li data-i18n="eve.offre3.l2">Facturation entreprise possible</li>
-                                <li data-i18n="eve.offre3.l3">Atelier cuisine avec le chef</li>
-                                <li data-i18n="eve.offre3.l4">Déjeuner ou dîner de gala</li>
-                                <li data-i18n="eve.offre3.l5">Partenaires hôteliers locaux</li>
+                                <li>Devis sur-mesure sous 48h</li>
+                                <li>Facturation entreprise possible</li>
+                                <li>Atelier cuisine avec le chef</li>
+                                <li>Déjeuner ou dîner de gala</li>
+                                <li>Partenaires hôteliers locaux</li>
                             </ul>
-                            <a href="#devis" class="eve-offre-cta" data-i18n="eve.cta.devis">Demander un devis</a>
+                            <a href="#devis" class="eve-offre-cta">Demander un devis</a>
                         </div>
                     </div>
 
@@ -249,7 +271,9 @@
         </section>
 
 
-        <!-- ── AMBIANCE ── -->
+        <!-- ═══════════════════════════════════════
+         AMBIANCE
+    ═══════════════════════════════════════ -->
         <section class="eve-ambiance">
             <div class="eve-ambiance-media">
                 <picture>
@@ -263,101 +287,98 @@
             </div>
             <div class="container eve-ambiance-inner">
                 <blockquote class="eve-ambiance-quote eve-reveal">
-                    <p data-i18n="eve.ambiance.quote">« Chaque événement est une page blanche. Nous l'écrivons ensemble.
-                        »</p>
-                    <cite data-i18n="eve.ambiance.cite">— Marc Villeneuve, Chef &amp; Fondateur</cite>
+                    <p>« Chaque événement est une page blanche. Nous l'écrivons ensemble. »</p>
+                    <cite>— Marc Villeneuve, Chef &amp; Fondateur</cite>
                 </blockquote>
             </div>
         </section>
 
 
-        <!-- ── INCLUS ── -->
+        <!-- ═══════════════════════════════════════
+         INCLUS
+    ═══════════════════════════════════════ -->
         <section class="eve-inclus">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label eve-reveal" data-i18n="eve.inclus.label">Ce qui est inclus</span>
-                    <h2 class="eve-reveal" data-i18n="eve.inclus.title">Un service <em>clé en main</em></h2>
+                    <span class="section-label eve-reveal">Ce qui est inclus</span>
+                    <h2 class="eve-reveal">Un service <em>clé en main</em></h2>
                 </div>
                 <div class="eve-inclus-grid">
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus1.titre">Menu sur-mesure</h3>
-                        <p data-i18n="eve.inclus1.desc">Le chef Marc Villeneuve compose un menu unique pour votre
-                            événement selon la saison et vos préférences.</p>
+                        <h3>Menu sur-mesure</h3>
+                        <p>Le chef Marc Villeneuve compose un menu unique pour votre événement selon la saison et
+                            vos préférences.</p>
                     </div>
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus2.titre">Accord vins</h3>
-                        <p data-i18n="eve.inclus2.desc">Sophie Marchand sélectionne les vins pour accompagner chaque
-                            plat. Formule au verre ou bouteille selon votre budget.</p>
+                        <h3>Accord vins</h3>
+                        <p>Sophie Marchand sélectionne les vins pour accompagner chaque plat. Formule au verre ou
+                            bouteille selon votre budget.</p>
                     </div>
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus3.titre">Service dédié</h3>
-                        <p data-i18n="eve.inclus3.desc">Une équipe entièrement dédiée à votre groupe, coordonnée par
-                            notre maître d'hôtel.</p>
+                        <h3>Service dédié</h3>
+                        <p>Une équipe entièrement dédiée à votre groupe, coordonnée par notre maître d'hôtel.</p>
                     </div>
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus4.titre">Coordination événement</h3>
-                        <p data-i18n="eve.inclus4.desc">Un interlocuteur unique de la prise de contact à la fin de
-                            soirée. Réponse sous 24h garantie.</p>
+                        <h3>Coordination événement</h3>
+                        <p>Un interlocuteur unique de la prise de contact à la fin de soirée. Réponse sous 24h
+                            garantie.</p>
                     </div>
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus5.titre">Décoration</h3>
-                        <p data-i18n="eve.inclus5.desc">Fleurs, bougies, mise en scène de table — notre partenaire
-                            fleuriste crée l'atmosphère souhaitée.</p>
+                        <h3>Décoration</h3>
+                        <p>Fleurs, bougies, mise en scène de table — notre partenaire fleuriste crée l'atmosphère
+                            souhaitée.</p>
                     </div>
                     <div class="eve-inclus-item eve-reveal">
                         <div class="eve-inclus-icon">✦</div>
-                        <h3 data-i18n="eve.inclus6.titre">Flexibilité horaires</h3>
-                        <p data-i18n="eve.inclus6.desc">Déjeuner, dîner, cocktail dinatoire ou brunch dominical — nous
-                            nous adaptons à votre calendrier.</p>
+                        <h3>Flexibilité horaires</h3>
+                        <p>Déjeuner, dîner, cocktail dinatoire ou brunch dominical — nous nous adaptons à votre
+                            calendrier.</p>
                     </div>
                 </div>
             </div>
         </section>
 
 
-        <!-- ── TÉMOIGNAGES ── -->
+        <!-- ═══════════════════════════════════════
+         TÉMOIGNAGES
+    ═══════════════════════════════════════ -->
         <section class="eve-temoignages">
             <div class="container">
                 <div class="section-head center">
-                    <span class="section-label eve-reveal" data-i18n="eve.temoignages.label">Ils nous ont fait
-                        confiance</span>
-                    <h2 class="eve-reveal" data-i18n="eve.temoignages.title">Ce qu'ils <em>en disent</em></h2>
+                    <span class="section-label eve-reveal">Ils nous ont fait confiance</span>
+                    <h2 class="eve-reveal">Ce qu'ils <em>en disent</em></h2>
                 </div>
                 <div class="eve-temoignages-grid">
                     <div class="eve-temoignage eve-reveal">
                         <div class="eve-temoignage-stars">★★★★★</div>
-                        <blockquote data-i18n="eve.temo1.txt">« Nous avons privatisé le restaurant pour les 60 ans de
-                            mon mari. Du premier contact au dessert, tout était parfait. »</blockquote>
+                        <blockquote>« Nous avons privatisé le restaurant pour les 60 ans de mon mari. Du premier
+                            contact au dessert, tout était parfait. »</blockquote>
                         <div class="eve-temoignage-author">
-                            <span class="eve-temoignage-nom" data-i18n="eve.temo1.nom">Isabelle V.</span>
-                            <span class="eve-temoignage-lieu" data-i18n="eve.temo1.lieu">Paris · Privatisation 45
-                                personnes</span>
+                            <span class="eve-temoignage-nom">Isabelle V.</span>
+                            <span class="eve-temoignage-lieu">Paris · Privatisation 45 personnes</span>
                         </div>
                     </div>
                     <div class="eve-temoignage eve-reveal">
                         <div class="eve-temoignage-stars">★★★★★</div>
-                        <blockquote data-i18n="eve.temo2.txt">« Notre séminaire annuel chez La Table Méditerranéenne a
-                            été un succès total. Déjà réservé pour l'an prochain. »</blockquote>
+                        <blockquote>« Notre séminaire annuel chez La Table Méditerranéenne a été un succès total.
+                            Déjà réservé pour l'an prochain. »</blockquote>
                         <div class="eve-temoignage-author">
-                            <span class="eve-temoignage-nom" data-i18n="eve.temo2.nom">Thomas B.</span>
-                            <span class="eve-temoignage-lieu" data-i18n="eve.temo2.lieu">Lyon · Séminaire 30
-                                personnes</span>
+                            <span class="eve-temoignage-nom">Thomas B.</span>
+                            <span class="eve-temoignage-lieu">Lyon · Séminaire 30 personnes</span>
                         </div>
                     </div>
                     <div class="eve-temoignage eve-reveal">
                         <div class="eve-temoignage-stars">★★★★★</div>
-                        <blockquote data-i18n="eve.temo3.txt">« Notre dîner de fiançailles était absolument parfait. Vue
-                            sur le golfe, champagne Krug, un menu signé Marc Villeneuve rien que pour nous. »
-                        </blockquote>
+                        <blockquote>« Notre dîner de fiançailles était absolument parfait. Vue sur le golfe,
+                            champagne Krug, un menu signé Marc Villeneuve rien que pour nous. »</blockquote>
                         <div class="eve-temoignage-author">
-                            <span class="eve-temoignage-nom" data-i18n="eve.temo3.nom">Léa &amp; Antoine M.</span>
-                            <span class="eve-temoignage-lieu" data-i18n="eve.temo3.lieu">Monaco · Dîner de
-                                fiançailles</span>
+                            <span class="eve-temoignage-nom">Léa &amp; Antoine M.</span>
+                            <span class="eve-temoignage-lieu">Monaco · Dîner de fiançailles</span>
                         </div>
                     </div>
                 </div>
@@ -365,14 +386,16 @@
         </section>
 
 
-        <!-- ── FORMULAIRE DEVIS ── -->
+        <!-- ═══════════════════════════════════════
+         FORMULAIRE DEVIS
+    ═══════════════════════════════════════ -->
         <section class="eve-devis" id="devis">
             <div class="container eve-devis-inner">
                 <div class="eve-devis-text">
-                    <span class="section-label" data-i18n="eve.devis.label">Demande de devis</span>
-                    <h2 data-i18n="eve.devis.title">Parlons de <em>votre</em> événement</h2>
-                    <p data-i18n="eve.devis.desc">Remplissez ce formulaire et notre équipe vous répond sous 24h avec une
-                        proposition personnalisée.</p>
+                    <span class="section-label">Demande de devis</span>
+                    <h2>Parlons de <em>votre</em> événement</h2>
+                    <p>Remplissez ce formulaire et notre équipe vous répond sous 24h avec une proposition
+                        personnalisée.</p>
                     <div class="eve-devis-contact">
                         <a href="tel:+33494561234" class="eve-devis-tel">
                             <span class="eve-devis-tel-icon">📞</span>
@@ -381,135 +404,132 @@
                         <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20organiser%20un%20%C3%A9v%C3%A9nement%20priv%C3%A9."
                             target="_blank" rel="noopener" class="eve-devis-wa">
                             <span>💬</span>
-                            <span data-i18n="eve.devis.whatsapp">WhatsApp direct</span>
+                            <span>WhatsApp direct</span>
                         </a>
                     </div>
                 </div>
                 <form class="eve-devis-form" id="eve-form" novalidate>
                     <div class="eve-form-row">
                         <div class="eve-form-group">
-                            <label for="eve-nom" data-i18n="eve.form.nom">Nom &amp; Prénom *</label>
+                            <label for="eve-nom">Nom &amp; Prénom *</label>
                             <input type="text" id="eve-nom" name="nom" required autocomplete="name" />
                         </div>
                         <div class="eve-form-group">
-                            <label for="eve-email" data-i18n="eve.form.email">Email *</label>
+                            <label for="eve-email">Email *</label>
                             <input type="email" id="eve-email" name="email" required autocomplete="email" />
                         </div>
                     </div>
                     <div class="eve-form-row">
                         <div class="eve-form-group">
-                            <label for="eve-tel" data-i18n="eve.form.tel">Téléphone</label>
+                            <label for="eve-tel">Téléphone</label>
                             <input type="tel" id="eve-tel" name="tel" autocomplete="tel" />
                         </div>
                         <div class="eve-form-group">
-                            <label for="eve-date" data-i18n="eve.form.date">Date envisagée *</label>
+                            <label for="eve-date">Date envisagée *</label>
                             <input type="date" id="eve-date" name="date" required />
                         </div>
                     </div>
                     <div class="eve-form-row">
                         <div class="eve-form-group">
-                            <label for="eve-type" data-i18n="eve.form.type">Type d'événement *</label>
+                            <label for="eve-type">Type d'événement *</label>
                             <select id="eve-type" name="type" required>
                                 <option value="" disabled selected>Choisir…</option>
-                                <option value="privatisation" data-i18n="eve.form.type.privatisation">Privatisation
-                                    complète</option>
-                                <option value="anniversaire" data-i18n="eve.form.type.anniversaire">Anniversaire /
-                                    Célébration</option>
-                                <option value="seminaire" data-i18n="eve.form.type.seminaire">Séminaire / Entreprise
-                                </option>
-                                <option value="mariage" data-i18n="eve.form.type.mariage">Dîner de mariage</option>
-                                <option value="autre" data-i18n="eve.form.type.autre">Autre événement</option>
+                                <option value="privatisation">Privatisation complète</option>
+                                <option value="anniversaire">Anniversaire / Célébration</option>
+                                <option value="seminaire">Séminaire / Entreprise</option>
+                                <option value="mariage">Dîner de mariage</option>
+                                <option value="autre">Autre événement</option>
                             </select>
                         </div>
                         <div class="eve-form-group">
-                            <label for="eve-personnes" data-i18n="eve.form.personnes">Nombre de personnes *</label>
+                            <label for="eve-personnes">Nombre de personnes *</label>
                             <input type="number" id="eve-personnes" name="personnes" min="10" max="80" required />
                         </div>
                     </div>
                     <div class="eve-form-group eve-form-full">
-                        <label for="eve-message" data-i18n="eve.form.message">Votre projet (optionnel)</label>
+                        <label for="eve-message">Votre projet (optionnel)</label>
                         <textarea id="eve-message" name="message" rows="4"></textarea>
                     </div>
                     <div class="eve-form-footer">
-                        <p class="eve-form-legal" data-i18n="eve.form.legal">* Champs obligatoires · Vos données ne sont
-                            utilisées que pour répondre à votre demande.</p>
-                        <button type="submit" class="btn-primary eve-form-submit" data-i18n="eve.form.submit">Envoyer ma
-                            demande</button>
+                        <p class="eve-form-legal">* Champs obligatoires · Vos données ne sont utilisées que pour
+                            répondre à votre demande.</p>
+                        <button type="submit" class="btn-primary eve-form-submit">Envoyer ma demande</button>
                     </div>
                     <div class="eve-form-success" id="eve-form-success" aria-live="polite">
                         <span>✓</span>
-                        <p data-i18n="eve.form.success">Votre demande a bien été envoyée ! Nous vous répondons sous 24h.
-                        </p>
+                        <p>Votre demande a bien été envoyée ! Nous vous répondons sous 24h.</p>
                     </div>
                 </form>
             </div>
         </section>
 
 
-        <!-- ── CTA ── -->
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
         <section class="eve-cta">
             <div class="container eve-cta-inner">
-                <span class="section-label" data-i18n="eve.cta.label">Prêt à commencer ?</span>
-                <h2 data-i18n="eve.cta.title">Votre événement <em>commence ici</em></h2>
-                <p data-i18n="eve.cta.desc">Contactez-nous dès aujourd'hui — la disponibilité de nos espaces est
-                    limitée, surtout en haute saison.</p>
+                <span class="section-label">Prêt à commencer ?</span>
+                <h2>Votre événement <em>commence ici</em></h2>
+                <p>Contactez-nous dès aujourd'hui — la disponibilité de nos espaces est limitée, surtout en haute
+                    saison.</p>
                 <div class="eve-cta-btns">
-                    <a href="#devis" class="btn-primary" data-i18n="eve.cta.devis2">Demander un devis gratuit</a>
+                    <a href="#devis" class="btn-primary">Demander un devis gratuit</a>
                     <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-secondary-light"
-                        target="_blank" rel="noopener" data-i18n="eve.cta.wa">Écrire sur WhatsApp</a>
+                        target="_blank" rel="noopener">Écrire sur WhatsApp</a>
                 </div>
             </div>
         </section>
 
     </main>
 
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer"><span class="logo-name">La Table
                         Méditerranéenne</span></a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/evenements.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

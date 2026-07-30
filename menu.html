@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -48,72 +49,90 @@
 
 <body>
 
-    <!-- ── HEADER ── -->
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" class="active" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html" class="active">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Date%20%3A%20%0A%F0%9F%95%90%20Heure%20%3A%20%0A%F0%9F%91%A5%20Nombre%20de%20personnes%20%3A%20%0A%F0%9F%91%A4%20Nom%20%3A%20%0A%0AMerci%20!"
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
+            <!-- Sélecteur de langue — liens statiques vers les futurs dossiers /en/ et /it/ -->
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
                     <span class="lang-code">FR</span>
                     <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/menu.html" class="lang-option" role="option">English</a>
+                    <a href="it/menu.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- ── MENU MOBILE ── -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" class="active" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                        class="btn-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur
-                        WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html" class="active">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20La%20Table%20M%C3%A9diterran%C3%A9enne.%0A%0A%F0%9F%93%85%20Date%20%3A%20%0A%F0%9F%95%90%20Heure%20%3A%20%0A%F0%9F%91%A5%20Nombre%20de%20personnes%20%3A%20%0A%F0%9F%91%A4%20Nom%20%3A%20%0A%0AMerci%20!"
+                            class="btn-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/menu.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/menu.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO CARTE ── -->
+        <!-- ═══════════════════════════════════════
+         HERO CARTE
+    ═══════════════════════════════════════ -->
         <section class="menu-hero">
             <div class="menu-hero-media">
                 <picture>
@@ -125,40 +144,42 @@
                 <div class="menu-hero-overlay"></div>
             </div>
             <div class="menu-hero-inner">
-                <p class="menu-hero-label" data-i18n="menu.hero.label">Saison Été 2025</p>
-                <h1 class="menu-hero-title" data-i18n="menu.hero.title">La <em>Carte</em></h1>
-                <p class="menu-hero-sub" data-i18n="menu.hero.sub">
+                <p class="menu-hero-label">Saison Été 2025</p>
+                <h1 class="menu-hero-title">La <em>Carte</em></h1>
+                <p class="menu-hero-sub">
                     Renouvelée chaque semaine selon les arrivages — produits du terroir varois, pêche locale du matin
                 </p>
                 <div class="menu-hero-line"></div>
-                <p class="menu-hero-note" data-i18n="menu.hero.note">
+                <p class="menu-hero-note">
                     Toutes nos viandes sont issues d'élevages raisonnés · Allergènes disponibles sur demande
                 </p>
             </div>
         </section>
 
-        <!-- ── NAVIGATION CATÉGORIES ── -->
+        <!-- ═══════════════════════════════════════
+         NAVIGATION CATÉGORIES
+    ═══════════════════════════════════════ -->
         <nav class="menu-nav" id="menu-nav" aria-label="Catégories de la carte">
             <div class="menu-nav-inner">
-                <button class="menu-nav-btn active" data-target="entrees" data-i18n="menu.cat.entrees">Entrées</button>
-                <button class="menu-nav-btn" data-target="poissons" data-i18n="menu.cat.poissons">Poissons</button>
-                <button class="menu-nav-btn" data-target="viandes" data-i18n="menu.cat.viandes">Viandes</button>
-                <button class="menu-nav-btn" data-target="desserts" data-i18n="menu.cat.desserts">Desserts</button>
-                <button class="menu-nav-btn" data-target="degustation"
-                    data-i18n="menu.cat.degustation">Dégustation</button>
+                <button class="menu-nav-btn active" data-target="entrees">Entrées</button>
+                <button class="menu-nav-btn" data-target="poissons">Poissons</button>
+                <button class="menu-nav-btn" data-target="viandes">Viandes</button>
+                <button class="menu-nav-btn" data-target="desserts">Desserts</button>
+                <button class="menu-nav-btn" data-target="degustation">Dégustation</button>
                 <div class="menu-nav-line" id="menu-nav-line"></div>
             </div>
         </nav>
 
-        <!-- ── SECTIONS PLATS ── -->
+        <!-- ═══════════════════════════════════════
+         SECTIONS PLATS
+    ═══════════════════════════════════════ -->
         <div class="menu-sections container">
 
             <!-- ENTRÉES -->
             <section class="menu-section active" id="entrees" aria-label="Entrées">
                 <div class="menu-section-head">
-                    <span class="menu-cat-label" data-i18n="menu.cat.entrees">Entrées</span>
-                    <p class="menu-cat-desc" data-i18n="menu.entrees.desc">Fraîcheur et légèreté — les premières notes
-                        de notre cuisine</p>
+                    <span class="menu-cat-label">Entrées</span>
+                    <p class="menu-cat-desc">Fraîcheur et légèreté — les premières notes de notre cuisine</p>
                 </div>
 
                 <div class="menu-cat-banner">
@@ -174,65 +195,63 @@
                 <div class="menu-list">
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.e1.nom">Tomates anciennes &amp; burrata</h2>
-                            <p class="menu-item-desc" data-i18n="menu.e1.desc">Tomates multicolores du marché de
-                                Cogolin, burrata de bufflonne, pistou maison, fleur de sel de Camargue</p>
-                            <span class="menu-item-tag" data-i18n="menu.tag.vegeta">Végétarien</span>
+                            <h2 class="menu-item-name">Tomates anciennes &amp; burrata</h2>
+                            <p class="menu-item-desc">Tomates multicolores du marché de Cogolin, burrata de
+                                bufflonne, pistou maison, fleur de sel de Camargue</p>
+                            <span class="menu-item-tag">Végétarien</span>
                         </div>
                         <span class="menu-item-prix">22 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.e2.nom">Carpaccio de saint-jacques</h2>
-                            <p class="menu-item-desc" data-i18n="menu.e2.desc">Saint-jacques de plongée, huile de truffe
-                                blanche, citron caviar, râpée de bottarga, herbes fraîches</p>
+                            <h2 class="menu-item-name">Carpaccio de saint-jacques</h2>
+                            <p class="menu-item-desc">Saint-jacques de plongée, huile de truffe blanche, citron
+                                caviar, râpée de bottarga, herbes fraîches</p>
                         </div>
                         <span class="menu-item-prix">28 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.e3.nom">Velouté de courgettes truffé</h2>
-                            <p class="menu-item-desc" data-i18n="menu.e3.desc">Courgettes rondes du Var, crème légère à
-                                la truffe d'été, noisettes torréfiées, huile d'olive AOP</p>
-                            <span class="menu-item-tag" data-i18n="menu.tag.vegeta">Végétarien</span>
+                            <h2 class="menu-item-name">Velouté de courgettes truffé</h2>
+                            <p class="menu-item-desc">Courgettes rondes du Var, crème légère à la truffe d'été,
+                                noisettes torréfiées, huile d'olive AOP</p>
+                            <span class="menu-item-tag">Végétarien</span>
                         </div>
                         <span class="menu-item-prix">24 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.e4.nom">Foie gras de canard mi-cuit</h2>
-                            <p class="menu-item-desc" data-i18n="menu.e4.desc">Mi-cuit maison, chutney de figues de
-                                Solliès, brioche toastée, fleur de sel et poivre de Timut</p>
+                            <h2 class="menu-item-name">Foie gras de canard mi-cuit</h2>
+                            <p class="menu-item-desc">Mi-cuit maison, chutney de figues de Solliès, brioche toastée,
+                                fleur de sel et poivre de Timut</p>
                         </div>
                         <span class="menu-item-prix">32 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.e5.nom">Gambas flambées à la plancha</h2>
-                            <p class="menu-item-desc" data-i18n="menu.e5.desc">Gambas de Méditerranée, beurre de corail,
-                                légumes croquants, sauce vierge aux herbes de Provence</p>
+                            <h2 class="menu-item-name">Gambas flambées à la plancha</h2>
+                            <p class="menu-item-desc">Gambas de Méditerranée, beurre de corail, légumes croquants,
+                                sauce vierge aux herbes de Provence</p>
                         </div>
                         <span class="menu-item-prix">34 €</span>
                     </article>
                 </div>
 
                 <div class="menu-accord">
-                    <span class="menu-accord-label" data-i18n="menu.accord.label">Accord suggéré</span>
-                    <p data-i18n="menu.accord.entrees">Bandol blanc — Domaine Tempier · Côtes de Provence rosé — Château
-                        Sainte-Roseline</p>
+                    <span class="menu-accord-label">Accord suggéré</span>
+                    <p>Bandol blanc — Domaine Tempier · Côtes de Provence rosé — Château Sainte-Roseline</p>
                 </div>
             </section>
 
             <!-- POISSONS -->
             <section class="menu-section" id="poissons" aria-label="Poissons">
                 <div class="menu-section-head">
-                    <span class="menu-cat-label" data-i18n="menu.cat.poissons">Poissons</span>
-                    <p class="menu-cat-desc" data-i18n="menu.poissons.desc">Pêche locale du matin — livrée à l'aube par
-                        les pêcheurs de Cogolin</p>
+                    <span class="menu-cat-label">Poissons</span>
+                    <p class="menu-cat-desc">Pêche locale du matin — livrée à l'aube par les pêcheurs de Cogolin</p>
                 </div>
 
                 <div class="menu-cat-banner">
@@ -248,58 +267,55 @@
                 <div class="menu-list">
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.p1.nom">Loup de mer en croûte de sel</h2>
-                            <p class="menu-item-desc" data-i18n="menu.p1.desc">Loup entier cuit en croûte de sel de
-                                Camargue, beurre blanc aux herbes de Provence, légumes du Var rôtis, huile d'olive de
-                                l'Estérel</p>
-                            <span class="menu-item-tag menu-item-tag--signature"
-                                data-i18n="menu.tag.sign">Signature</span>
+                            <h2 class="menu-item-name">Loup de mer en croûte de sel</h2>
+                            <p class="menu-item-desc">Loup entier cuit en croûte de sel de Camargue, beurre blanc
+                                aux herbes de Provence, légumes du Var rôtis, huile d'olive de l'Estérel</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
                         </div>
                         <span class="menu-item-prix">38 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.p2.nom">Daurade royale à la plancha</h2>
-                            <p class="menu-item-desc" data-i18n="menu.p2.desc">Filet de daurade, risotto à l'encre de
-                                seiche, vierge aux agrumes, câpres de Pantelleria, roquette sauvage</p>
+                            <h2 class="menu-item-name">Daurade royale à la plancha</h2>
+                            <p class="menu-item-desc">Filet de daurade, risotto à l'encre de seiche, vierge aux
+                                agrumes, câpres de Pantelleria, roquette sauvage</p>
                         </div>
                         <span class="menu-item-prix">36 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.p3.nom">Saint-pierre en papillote</h2>
-                            <p class="menu-item-desc" data-i18n="menu.p3.desc">Saint-pierre du Golfe, fenouil confit,
-                                tomates cerises rôties, olives taggiasche, vierge citronnée</p>
+                            <h2 class="menu-item-name">Saint-pierre en papillote</h2>
+                            <p class="menu-item-desc">Saint-pierre du Golfe, fenouil confit, tomates cerises rôties,
+                                olives taggiasche, vierge citronnée</p>
                         </div>
                         <span class="menu-item-prix">42 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.p4.nom">Bouillabaisse tradition</h2>
-                            <p class="menu-item-desc" data-i18n="menu.p4.desc">Pour deux personnes · Rascasse, grondin,
-                                vive, saint-pierre, rouille maison, pain grillé à l'huile d'olive</p>
-                            <span class="menu-item-tag" data-i18n="menu.tag.deux">Pour 2 personnes</span>
+                            <h2 class="menu-item-name">Bouillabaisse tradition</h2>
+                            <p class="menu-item-desc">Pour deux personnes · Rascasse, grondin, vive, saint-pierre,
+                                rouille maison, pain grillé à l'huile d'olive</p>
+                            <span class="menu-item-tag">Pour 2 personnes</span>
                         </div>
                         <span class="menu-item-prix">98 €</span>
                     </article>
                 </div>
 
                 <div class="menu-accord">
-                    <span class="menu-accord-label" data-i18n="menu.accord.label">Accord suggéré</span>
-                    <p data-i18n="menu.accord.poissons">Cassis blanc — Clos Sainte-Magdeleine · Bellet blanc — Domaine
-                        de la Source</p>
+                    <span class="menu-accord-label">Accord suggéré</span>
+                    <p>Cassis blanc — Clos Sainte-Magdeleine · Bellet blanc — Domaine de la Source</p>
                 </div>
             </section>
 
             <!-- VIANDES -->
             <section class="menu-section" id="viandes" aria-label="Viandes">
                 <div class="menu-section-head">
-                    <span class="menu-cat-label" data-i18n="menu.cat.viandes">Viandes</span>
-                    <p class="menu-cat-desc" data-i18n="menu.viandes.desc">Élevages raisonnés — sélectionnés par notre
-                        chef auprès des producteurs locaux</p>
+                    <span class="menu-cat-label">Viandes</span>
+                    <p class="menu-cat-desc">Élevages raisonnés — sélectionnés par notre chef auprès des producteurs
+                        locaux</p>
                 </div>
 
                 <div class="menu-cat-banner">
@@ -315,56 +331,53 @@
                 <div class="menu-list">
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.v1.nom">Agneau de Sisteron confit</h2>
-                            <p class="menu-item-desc" data-i18n="menu.v1.desc">Épaule confite 12h, jus aux olives
-                                taggiasche, polenta crémeuse au parmesan 24 mois, ail confit et romarin frais</p>
-                            <span class="menu-item-tag menu-item-tag--signature"
-                                data-i18n="menu.tag.sign">Signature</span>
+                            <h2 class="menu-item-name">Agneau de Sisteron confit</h2>
+                            <p class="menu-item-desc">Épaule confite 12h, jus aux olives taggiasche, polenta
+                                crémeuse au parmesan 24 mois, ail confit et romarin frais</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
                         </div>
                         <span class="menu-item-prix">42 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.v2.nom">Côte de veau de lait rôtie</h2>
-                            <p class="menu-item-desc" data-i18n="menu.v2.desc">Veau de lait du Var, morilles sautées au
-                                beurre, gnocchi maison à la ricotta, jus corsé au vin blanc</p>
+                            <h2 class="menu-item-name">Côte de veau de lait rôtie</h2>
+                            <p class="menu-item-desc">Veau de lait du Var, morilles sautées au beurre, gnocchi
+                                maison à la ricotta, jus corsé au vin blanc</p>
                         </div>
                         <span class="menu-item-prix">46 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.v3.nom">Pigeon de Bresse en deux cuissons</h2>
-                            <p class="menu-item-desc" data-i18n="menu.v3.desc">Suprême rôti et cuisse confite,
-                                betteraves multicolores, sauce au foie gras, tuile de parmesan</p>
+                            <h2 class="menu-item-name">Pigeon de Bresse en deux cuissons</h2>
+                            <p class="menu-item-desc">Suprême rôti et cuisse confite, betteraves multicolores,
+                                sauce au foie gras, tuile de parmesan</p>
                         </div>
                         <span class="menu-item-prix">52 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.v4.nom">Filet de bœuf Rossini</h2>
-                            <p class="menu-item-desc" data-i18n="menu.v4.desc">Filet de bœuf Simmental, escalope de foie
-                                gras poêlée, truffe noire du Périgord, sauce Périgueux</p>
+                            <h2 class="menu-item-name">Filet de bœuf Rossini</h2>
+                            <p class="menu-item-desc">Filet de bœuf Simmental, escalope de foie gras poêlée, truffe
+                                noire du Périgord, sauce Périgueux</p>
                         </div>
                         <span class="menu-item-prix">62 €</span>
                     </article>
                 </div>
 
                 <div class="menu-accord">
-                    <span class="menu-accord-label" data-i18n="menu.accord.label">Accord suggéré</span>
-                    <p data-i18n="menu.accord.viandes">Bandol rouge — Domaine Ott · Les Baux-de-Provence — Château
-                        Romanin</p>
+                    <span class="menu-accord-label">Accord suggéré</span>
+                    <p>Bandol rouge — Domaine Ott · Les Baux-de-Provence — Château Romanin</p>
                 </div>
             </section>
 
             <!-- DESSERTS -->
             <section class="menu-section" id="desserts" aria-label="Desserts">
                 <div class="menu-section-head">
-                    <span class="menu-cat-label" data-i18n="menu.cat.desserts">Desserts</span>
-                    <p class="menu-cat-desc" data-i18n="menu.desserts.desc">Créations de notre pâtissier — douceurs
-                        provençales revisitées</p>
+                    <span class="menu-cat-label">Desserts</span>
+                    <p class="menu-cat-desc">Créations de notre pâtissier — douceurs provençales revisitées</p>
                 </div>
 
                 <div class="menu-cat-banner">
@@ -380,47 +393,46 @@
                 <div class="menu-list">
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.d1.nom">Tarte au citron de Menton</h2>
-                            <p class="menu-item-desc" data-i18n="menu.d1.desc">Crème onctueuse citron IGP de Menton,
-                                meringue italienne dorée à la flamme, sablé breton, sorbet basilic</p>
+                            <h2 class="menu-item-name">Tarte au citron de Menton</h2>
+                            <p class="menu-item-desc">Crème onctueuse citron IGP de Menton, meringue italienne
+                                dorée à la flamme, sablé breton, sorbet basilic</p>
                         </div>
                         <span class="menu-item-prix">18 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.d2.nom">Millefeuille à la vanille Bourbon</h2>
-                            <p class="menu-item-desc" data-i18n="menu.d2.desc">Feuilletage caramélisé maison, crème
-                                diplomate à la vanille de Bourbon, pralin aux amandes de Provence</p>
-                            <span class="menu-item-tag menu-item-tag--signature"
-                                data-i18n="menu.tag.sign">Signature</span>
+                            <h2 class="menu-item-name">Millefeuille à la vanille Bourbon</h2>
+                            <p class="menu-item-desc">Feuilletage caramélisé maison, crème diplomate à la vanille
+                                de Bourbon, pralin aux amandes de Provence</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
                         </div>
                         <span class="menu-item-prix">19 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.d3.nom">Soufflé chaud au Grand Marnier</h2>
-                            <p class="menu-item-desc" data-i18n="menu.d3.desc">À commander en début de repas · Soufflé
-                                léger, crème anglaise à l'orange, zeste confit</p>
-                            <span class="menu-item-tag" data-i18n="menu.tag.commande">À commander à l'avance</span>
+                            <h2 class="menu-item-name">Soufflé chaud au Grand Marnier</h2>
+                            <p class="menu-item-desc">À commander en début de repas · Soufflé léger, crème
+                                anglaise à l'orange, zeste confit</p>
+                            <span class="menu-item-tag">À commander à l'avance</span>
                         </div>
                         <span class="menu-item-prix">22 €</span>
                     </article>
 
                     <article class="menu-item">
                         <div class="menu-item-left">
-                            <h2 class="menu-item-name" data-i18n="menu.d4.nom">Assiette de fromages affinés</h2>
-                            <p class="menu-item-desc" data-i18n="menu.d4.desc">Sélection de 5 fromages affinés, pain de
-                                campagne, confiture maison, noix et miel de Provence</p>
+                            <h2 class="menu-item-name">Assiette de fromages affinés</h2>
+                            <p class="menu-item-desc">Sélection de 5 fromages affinés, pain de campagne, confiture
+                                maison, noix et miel de Provence</p>
                         </div>
                         <span class="menu-item-prix">24 €</span>
                     </article>
                 </div>
 
                 <div class="menu-accord">
-                    <span class="menu-accord-label" data-i18n="menu.accord.label">Accord suggéré</span>
-                    <p data-i18n="menu.accord.desserts">Muscat de Beaumes-de-Venise · Sauternes — Château Suduiraut</p>
+                    <span class="menu-accord-label">Accord suggéré</span>
+                    <p>Muscat de Beaumes-de-Venise · Sauternes — Château Suduiraut</p>
                 </div>
             </section>
 
@@ -428,90 +440,80 @@
             <section class="menu-section" id="degustation" aria-label="Menu dégustation">
                 <div class="menu-degustation-wrap">
                     <div class="menu-degustation-header">
-                        <span class="menu-cat-label" data-i18n="menu.cat.degustation">Menu Dégustation</span>
-                        <h2 data-i18n="menu.deg.title">L'expérience <em>complète</em></h2>
-                        <p data-i18n="menu.deg.sub">Un voyage en 7 actes à travers notre cuisine — accord mets &amp;
-                            vins disponible</p>
+                        <span class="menu-cat-label">Menu Dégustation</span>
+                        <h2>L'expérience <em>complète</em></h2>
+                        <p>Un voyage en 7 actes à travers notre cuisine — accord mets &amp; vins disponible</p>
                     </div>
 
-                    <!-- Menu 7 services -->
                     <div class="menu-deg-body">
                         <div class="menu-deg-steps">
                             <div class="menu-deg-step">
                                 <span class="step-num">01</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s1.nom">Amuse-bouches du chef</strong>
-                                    <p data-i18n="menu.deg.s1.desc">Variations en trois bouchées — surprise du marché
-                                    </p>
+                                    <strong>Amuse-bouches du chef</strong>
+                                    <p>Variations en trois bouchées — surprise du marché</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">02</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s2.nom">Mise en bouche</strong>
-                                    <p data-i18n="menu.deg.s2.desc">Velouté froid de courgette, espuma de parmesan,
-                                        truffe</p>
+                                    <strong>Mise en bouche</strong>
+                                    <p>Velouté froid de courgette, espuma de parmesan, truffe</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">03</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s3.nom">Première entrée</strong>
-                                    <p data-i18n="menu.deg.s3.desc">Carpaccio de saint-jacques, bottarga, citron caviar
-                                    </p>
+                                    <strong>Première entrée</strong>
+                                    <p>Carpaccio de saint-jacques, bottarga, citron caviar</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">04</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s4.nom">Seconde entrée</strong>
-                                    <p data-i18n="menu.deg.s4.desc">Foie gras mi-cuit, chutney de figues de Solliès</p>
+                                    <strong>Seconde entrée</strong>
+                                    <p>Foie gras mi-cuit, chutney de figues de Solliès</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">05</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s5.nom">Poisson du moment</strong>
-                                    <p data-i18n="menu.deg.s5.desc">Selon arrivage du matin — choix du chef</p>
+                                    <strong>Poisson du moment</strong>
+                                    <p>Selon arrivage du matin — choix du chef</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">06</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s6.nom">Viande de saison</strong>
-                                    <p data-i18n="menu.deg.s6.desc">Agneau de Sisteron ou pigeon de Bresse selon marché
-                                    </p>
+                                    <strong>Viande de saison</strong>
+                                    <p>Agneau de Sisteron ou pigeon de Bresse selon marché</p>
                                 </div>
                             </div>
                             <div class="menu-deg-step">
                                 <span class="step-num">07</span>
                                 <div class="step-content">
-                                    <strong data-i18n="menu.deg.s7.nom">Dessert signature</strong>
-                                    <p data-i18n="menu.deg.s7.desc">Création du pâtissier + mignardises maison</p>
+                                    <strong>Dessert signature</strong>
+                                    <p>Création du pâtissier + mignardises maison</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="menu-deg-aside">
                             <div class="menu-deg-prix-block">
-                                <p class="menu-deg-prix-label" data-i18n="menu.deg.prix.label">Menu dégustation</p>
+                                <p class="menu-deg-prix-label">Menu dégustation</p>
                                 <p class="menu-deg-prix">135 <span>€</span></p>
-                                <p class="menu-deg-prix-note" data-i18n="menu.deg.prix.note">par personne · table
-                                    entière</p>
+                                <p class="menu-deg-prix-note">par personne · table entière</p>
                             </div>
                             <div class="menu-deg-accord-block">
-                                <p class="menu-deg-prix-label" data-i18n="menu.deg.accord.label">Accord vins</p>
+                                <p class="menu-deg-prix-label">Accord vins</p>
                                 <p class="menu-deg-prix">68 <span>€</span></p>
-                                <p class="menu-deg-prix-note" data-i18n="menu.deg.accord.note">5 verres sélectionnés par
-                                    notre sommelier</p>
+                                <p class="menu-deg-prix-note">5 verres sélectionnés par notre sommelier</p>
                             </div>
                             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20pour%20le%20menu%20d%C3%A9gustation."
-                                class="btn-primary menu-deg-btn" target="_blank" rel="noopener"
-                                data-i18n="menu.deg.cta">
+                                class="btn-primary menu-deg-btn" target="_blank" rel="noopener">
                                 Réserver ce menu
                             </a>
-                            <p class="menu-deg-info" data-i18n="menu.deg.info">Réservation obligatoire 48h à l'avance ·
-                                Minimum 2 personnes</p>
+                            <p class="menu-deg-info">Réservation obligatoire 48h à l'avance · Minimum 2 personnes</p>
                         </div>
                     </div>
                 </div>
@@ -519,71 +521,71 @@
 
         </div><!-- /menu-sections -->
 
-        <!-- ── CTA RÉSERVATION ── -->
+        <!-- ═══════════════════════════════════════
+         CTA RÉSERVATION
+    ═══════════════════════════════════════ -->
         <section class="menu-cta">
             <div class="container menu-cta-inner">
-                <p class="menu-cta-label" data-i18n="menu.cta.label">Une question sur la carte ?</p>
-                <h2 data-i18n="menu.cta.title">Contactez-nous <em>directement</em></h2>
-                <p data-i18n="menu.cta.desc">Notre équipe répond à toutes vos questions sur les allergènes, les
-                    préférences alimentaires et les menus sur-mesure.</p>
+                <p class="menu-cta-label">Une question sur la carte ?</p>
+                <h2>Contactez-nous <em>directement</em></h2>
+                <p>Notre équipe répond à toutes vos questions sur les allergènes, les préférences alimentaires et
+                    les menus sur-mesure.</p>
                 <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJ%27ai%20une%20question%20sur%20la%20carte."
-                    class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
-                    WhatsApp</a>
+                    class="btn-primary" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
             </div>
         </section>
 
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer">
                     <span class="logo-name">La Table Méditerranéenne</span>
                 </a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />
                     83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

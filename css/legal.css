@@ -6,8 +6,8 @@
 /* ── HERO BANDEAU LÉGAL ──────────────────────────────────── */
 .legal-hero {
     background-color: var(--brun);
-    padding-top: calc(var(--header-h) + 3rem);
-    padding-bottom: 3rem;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
     border-bottom: 1px solid rgba(184, 151, 90, .2);
 }
 
@@ -30,7 +30,7 @@
 
 .legal-hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(1.85rem, 5vw + 0.3rem, 3.5rem);
     font-weight: 300;
     color: var(--creme);
     margin-bottom: .5rem;
@@ -51,8 +51,8 @@
 }
 
 .legal-section {
-    margin-bottom: 3rem;
-    padding-bottom: 3rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    padding-bottom: clamp(2rem, 5vw, 3rem);
     border-bottom: 1px solid var(--gris-light);
 }
 
@@ -63,7 +63,7 @@
 
 .legal-section h2 {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: clamp(1.3rem, 1.5vw + 0.9rem, 1.5rem);
     font-weight: 400;
     color: var(--brun);
     margin-bottom: 1.25rem;
@@ -129,6 +129,7 @@
 /* Tableau */
 .legal-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     margin: 1rem 0;
     border-radius: var(--radius-sm);
     border: 1px solid var(--gris-light);
@@ -136,6 +137,7 @@
 
 .legal-table {
     width: 100%;
+    min-width: 480px;
     border-collapse: collapse;
     font-family: var(--font-body);
     font-size: var(--fs-sm);
@@ -250,13 +252,15 @@
 }
 
 .legal-page-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
     font-family: var(--font-body);
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--or-dark);
     text-decoration: none;
     border-bottom: 1px solid var(--or-light);
-    padding-bottom: .15rem;
     transition: color var(--dur-fast) var(--ease);
 }
 
@@ -280,7 +284,7 @@
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 768px) {
     .legal-content {
-        padding-block: 3rem 4rem;
+        padding-block: clamp(2rem, 6vw, 3rem) 4rem;
     }
 
     .legal-rights-grid {
@@ -289,6 +293,6 @@
 
     .legal-nav-pages {
         flex-direction: column;
-        gap: .85rem;
+        gap: .5rem;
     }
 }

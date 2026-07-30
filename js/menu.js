@@ -18,7 +18,6 @@
 
     /* Positionner la ligne sous un bouton */
     function moveLine(btn) {
-        /* offsetLeft est relatif au parent — plus fiable que getBoundingClientRect au init */
         line.style.left = btn.offsetLeft + 'px';
         line.style.width = btn.offsetWidth + 'px';
     }
@@ -29,7 +28,6 @@
         const target = document.getElementById(targetId);
         if (target) {
             target.classList.add('active');
-            /* Déclencher les animations des items */
             animateItems(target);
         }
     }
@@ -57,10 +55,24 @@
         btn.addEventListener('click', () => {
             activateBtn(btn);
             showSection(btn.dataset.target);
-            /* Scroll doux vers la section si on est en dessous */
             const menuNavTop = nav.getBoundingClientRect().bottom;
             if (menuNavTop < 0) {
                 nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        /* Navigation clavier gauche/droite entre onglets */
+        btn.addEventListener('keydown', e => {
+            const list = Array.from(btns);
+            const i = list.indexOf(btn);
+            let next = null;
+            if (e.key === 'ArrowRight') next = list[(i + 1) % list.length];
+            if (e.key === 'ArrowLeft') next = list[(i - 1 + list.length) % list.length];
+            if (next) {
+                e.preventDefault();
+                next.focus();
+                activateBtn(next);
+                showSection(next.dataset.target);
             }
         });
     });
@@ -128,8 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-/* ── STICKY NAV : ajuster top quand header scrolled ─────────
-   Le header passe de 90px à 70px au scroll
+/* ── STICKY NAV : ajuster top quand le header change de hauteur ──
+   Le header est fluide (clamp) et rétrécit au scroll — on lit sa
+   hauteur réelle plutôt que de figer une valeur en dur.
    ─────────────────────────────────────────────────────────── */
 (function () {
     const menuNav = document.getElementById('menu-nav');

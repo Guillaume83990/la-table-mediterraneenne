@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0A06" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -41,71 +42,89 @@
 
 <body class="cave-page">
 
-    <!-- ── HEADER ── -->
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" class="active" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html" class="active">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
             <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20une%20table."
-                class="header-resa" data-i18n="nav.reserver" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+                class="header-resa" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
                     <span class="lang-code">FR</span>
                     <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/cave.html" class="lang-option" role="option">English</a>
+                    <a href="it/cave.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
-    <!-- ── MENU MOBILE ── -->
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" class="active" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" data-i18n="nav.reserver"
-                        target="_blank" rel="noopener">Réserver sur WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html" class="active">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/cave.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/cave.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main>
+    <main id="contenu-principal">
 
-        <!-- ── HERO CAVE ── -->
+        <!-- ═══════════════════════════════════════
+         HERO CAVE
+    ═══════════════════════════════════════ -->
         <section class="cave-hero">
             <div class="cave-hero-media">
                 <picture>
@@ -117,47 +136,50 @@
                 <div class="cave-hero-overlay"></div>
             </div>
             <div class="cave-hero-content">
-                <p class="cave-hero-label" data-i18n="cave.hero.label">La Cave</p>
-                <h1 class="cave-hero-title" data-i18n="cave.hero.title">L'art de <em>l'accord</em><br />parfait</h1>
+                <p class="cave-hero-label">La Cave</p>
+                <h1 class="cave-hero-title">L'art de <em>l'accord</em><br />parfait</h1>
                 <div class="cave-hero-line"></div>
-                <p class="cave-hero-sub" data-i18n="cave.hero.sub">Plus de 200 références — Provence, Bordeaux,
-                    Bourgogne, Rhône, Champagne</p>
+                <p class="cave-hero-sub">Plus de 200 références — Provence, Bordeaux, Bourgogne, Rhône, Champagne
+                </p>
             </div>
             <div class="cave-hero-stats">
                 <div class="cave-stat">
                     <span class="cave-stat-num">200+</span>
-                    <span class="cave-stat-label" data-i18n="cave.stat1">références</span>
+                    <span class="cave-stat-label">références</span>
                 </div>
                 <div class="cave-stat-sep"></div>
                 <div class="cave-stat">
                     <span class="cave-stat-num">5</span>
-                    <span class="cave-stat-label" data-i18n="cave.stat2">régions</span>
+                    <span class="cave-stat-label">régions</span>
                 </div>
                 <div class="cave-stat-sep"></div>
                 <div class="cave-stat">
                     <span class="cave-stat-num">12</span>
-                    <span class="cave-stat-label" data-i18n="cave.stat3">ans de sélection</span>
+                    <span class="cave-stat-label">ans de sélection</span>
                 </div>
             </div>
         </section>
 
 
-        <!-- ── INTRO SOMMELIER ── -->
+        <!-- ═══════════════════════════════════════
+         INTRO SOMMELIER
+    ═══════════════════════════════════════ -->
         <section class="cave-intro">
             <div class="container cave-intro-grid">
                 <div class="cave-intro-text">
-                    <span class="section-label cave-reveal" data-i18n="cave.intro.label">Notre Sommelier</span>
-                    <h2 class="cave-reveal" data-i18n="cave.intro.title">Sophie <em>Marchand</em></h2>
-                    <p class="cave-reveal" data-i18n="cave.intro.p1">
-                        Sommelière depuis quinze ans, Sophie Marchand a forgé son palais dans les plus grandes maisons
-                        françaises avant de rejoindre La Table Méditerranéenne en 2015. Sa philosophie : un vin ne se
-                        choisit pas — il se trouve, au croisement d'un terroir, d'un millésime et d'une assiette.
+                    <span class="section-label cave-reveal">Notre Sommelier</span>
+                    <h2 class="cave-reveal">Sophie <em>Marchand</em></h2>
+                    <p class="cave-reveal">
+                        Sommelière depuis quinze ans, Sophie Marchand a forgé son palais dans les plus grandes
+                        maisons françaises avant de rejoindre La Table Méditerranéenne en 2015. Sa philosophie : un
+                        vin ne se choisit pas — il se trouve, au croisement d'un terroir, d'un millésime et d'une
+                        assiette.
                     </p>
-                    <p class="cave-reveal" data-i18n="cave.intro.p2">
-                        Sa cave privilégie les vignerons indépendants, les appellations méconnues de Provence et du Var,
-                        sans jamais négliger les grands classiques que nos convives aiment retrouver.
+                    <p class="cave-reveal">
+                        Sa cave privilégie les vignerons indépendants, les appellations méconnues de Provence et du
+                        Var, sans jamais négliger les grands classiques que nos convives aiment retrouver.
                     </p>
-                    <blockquote class="cave-intro-quote cave-reveal" data-i18n="cave.intro.quote">
+                    <blockquote class="cave-intro-quote cave-reveal">
                         « Le meilleur accord, c'est celui qui rend le plat meilleur et le vin plus grand. »
                     </blockquote>
                 </div>
@@ -174,24 +196,47 @@
         </section>
 
 
-        <!-- ── NAVIGATION RÉGIONS ── -->
+        <!-- ═══════════════════════════════════════
+         NAVIGATION RÉGIONS
+    ═══════════════════════════════════════ -->
         <nav class="cave-nav" id="cave-nav" aria-label="Régions viticoles">
             <div class="cave-nav-inner">
-                <button class="cave-nav-btn active" data-target="provence"
-                    data-i18n="cave.reg.provence.short">Provence</button>
-                <button class="cave-nav-btn" data-target="bordeaux"
-                    data-i18n="cave.reg.bordeaux.short">Bordeaux</button>
-                <button class="cave-nav-btn" data-target="bourgogne"
-                    data-i18n="cave.reg.bourgogne.short">Bourgogne</button>
-                <button class="cave-nav-btn" data-target="rhone" data-i18n="cave.reg.rhone.short">Rhône</button>
-                <button class="cave-nav-btn" data-target="champagne"
-                    data-i18n="cave.reg.champagne.short">Champagne</button>
+                <button class="cave-nav-btn active" data-target="provence">Provence</button>
+                <button class="cave-nav-btn" data-target="bordeaux">Bordeaux</button>
+                <button class="cave-nav-btn" data-target="bourgogne">Bourgogne</button>
+                <button class="cave-nav-btn" data-target="rhone">Rhône</button>
+                <button class="cave-nav-btn" data-target="champagne">Champagne</button>
                 <div class="cave-nav-line" id="cave-nav-line"></div>
+            </div>
+
+            <!-- Sélecteur déroulant — remplace les onglets sur mobile, où 5
+                 onglets ne peuvent pas tenir proprement sans se faire couper. -->
+            <div class="cave-nav-select" id="cave-nav-select">
+                <button class="cave-select-toggle" id="cave-select-toggle" aria-haspopup="listbox" aria-expanded="false"
+                    aria-controls="cave-select-options">
+                    <span class="cave-select-label">Région</span>
+                    <span class="cave-select-current" id="cave-select-current">Provence</span>
+                    <svg class="cave-select-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                        <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <ul class="cave-select-options" id="cave-select-options" role="listbox" aria-label="Choisir une région">
+                    <li role="option" aria-selected="true" tabindex="0" class="active" data-target="provence">Provence
+                    </li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="bordeaux">Bordeaux</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="bourgogne">Bourgogne</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="rhone">Rhône</li>
+                    <li role="option" aria-selected="false" tabindex="0" data-target="champagne">Champagne</li>
+                </ul>
+            </div>
             </div>
         </nav>
 
 
-        <!-- ── SECTIONS RÉGIONS ── -->
+        <!-- ═══════════════════════════════════════
+         SECTIONS RÉGIONS
+    ═══════════════════════════════════════ -->
         <div class="cave-sections">
 
             <!-- ══ PROVENCE ══ -->
@@ -206,9 +251,8 @@
                     </picture>
                     <div class="cave-region-overlay">
                         <div class="cave-region-label-wrap">
-                            <span class="cave-region-name" data-i18n="cave.reg.provence">Provence</span>
-                            <span class="cave-region-sub" data-i18n="cave.provence.sub">Côtes de Provence · Bandol ·
-                                Cassis · Les Baux</span>
+                            <span class="cave-region-name">Provence</span>
+                            <span class="cave-region-sub">Côtes de Provence · Bandol · Cassis · Les Baux</span>
                         </div>
                     </div>
                 </div>
@@ -222,13 +266,12 @@
                                 <span class="vin-millesime">2022</span>
                             </div>
                             <p class="vin-appellation">Côtes de Provence Rosé</p>
-                            <p class="vin-cepage" data-i18n="cave.cepage">Grenache, Cinsault, Mourvèdre</p>
-                            <p class="vin-desc" data-i18n="cave.p1.desc">Notes de fraises, pamplemousse et fleurs
-                                blanches. Bouche fraîche et soyeuse, longue finale minérale.</p>
+                            <p class="vin-cepage">Grenache, Cinsault, Mourvèdre</p>
+                            <p class="vin-desc">Notes de fraises, pamplemousse et fleurs blanches. Bouche fraîche
+                                et soyeuse, longue finale minérale.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">16 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">68 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">16 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">68 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -242,12 +285,11 @@
                             </div>
                             <p class="vin-appellation">Cassis Blanc</p>
                             <p class="vin-cepage">Marsanne, Clairette, Ugni blanc</p>
-                            <p class="vin-desc" data-i18n="cave.p2.desc">Nez d'agrumes et de fleurs blanches, iodé
-                                caractéristique. Parfait avec les poissons de roche.</p>
+                            <p class="vin-desc">Nez d'agrumes et de fleurs blanches, iodé caractéristique. Parfait
+                                avec les poissons de roche.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">18 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">78 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">18 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">78 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -261,12 +303,11 @@
                             </div>
                             <p class="vin-appellation">Bandol Rouge</p>
                             <p class="vin-cepage">Mourvèdre 80%, Grenache, Cinsault</p>
-                            <p class="vin-desc" data-i18n="cave.p3.desc">Grand Bandol de garde — fruits noirs, épices,
-                                garrigue. Structure tannique élégante, finale longue et complexe.</p>
+                            <p class="vin-desc">Grand Bandol de garde — fruits noirs, épices, garrigue. Structure
+                                tannique élégante, finale longue et complexe.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">22 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">95 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">22 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">95 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -280,12 +321,11 @@
                             </div>
                             <p class="vin-appellation">Les Baux-de-Provence Rouge</p>
                             <p class="vin-cepage">Grenache, Syrah, Cabernet Sauvignon</p>
-                            <p class="vin-desc" data-i18n="cave.p4.desc">Biodynamie rigoureuse — cerises noires,
-                                lavande, poivre. Tannins veloutés, boisé intégré avec finesse.</p>
+                            <p class="vin-desc">Biodynamie rigoureuse — cerises noires, lavande, poivre. Tannins
+                                veloutés, boisé intégré avec finesse.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">110 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">110 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -305,9 +345,8 @@
                     </picture>
                     <div class="cave-region-overlay">
                         <div class="cave-region-label-wrap">
-                            <span class="cave-region-name" data-i18n="cave.reg.bordeaux">Bordeaux</span>
-                            <span class="cave-region-sub" data-i18n="cave.bordeaux.sub">Saint-Émilion · Pauillac ·
-                                Pomerol · Pessac-Léognan</span>
+                            <span class="cave-region-name">Bordeaux</span>
+                            <span class="cave-region-sub">Saint-Émilion · Pauillac · Pomerol · Pessac-Léognan</span>
                         </div>
                     </div>
                 </div>
@@ -322,12 +361,11 @@
                             </div>
                             <p class="vin-appellation">Saint-Julien 2ème Grand Cru Classé</p>
                             <p class="vin-cepage">Cabernet Sauvignon 72%, Merlot 20%, Cabernet Franc 8%</p>
-                            <p class="vin-desc">Cassis, cèdre, tabac blond. Grande structure, tanins fins, potentiel de
-                                garde exceptionnel.</p>
+                            <p class="vin-desc">Cassis, cèdre, tabac blond. Grande structure, tanins fins,
+                                potentiel de garde exceptionnel.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">195 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">195 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -341,12 +379,11 @@
                             </div>
                             <p class="vin-appellation">Saint-Émilion Grand Cru Classé B</p>
                             <p class="vin-cepage">Merlot 90%, Cabernet Franc 10%</p>
-                            <p class="vin-desc">Fruits rouges mûrs, truffe, notes florales. Texture crémeuse, finale
-                                d'une grande élégance.</p>
+                            <p class="vin-desc">Fruits rouges mûrs, truffe, notes florales. Texture crémeuse,
+                                finale d'une grande élégance.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">165 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">165 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -364,8 +401,7 @@
                                 d'acacia, minéralité fumée.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">145 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">145 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -385,9 +421,9 @@
                     </picture>
                     <div class="cave-region-overlay">
                         <div class="cave-region-label-wrap">
-                            <span class="cave-region-name" data-i18n="cave.reg.bourgogne">Bourgogne</span>
-                            <span class="cave-region-sub" data-i18n="cave.bourgogne.sub">Côte de Nuits · Côte de Beaune
-                                · Chablis · Mâconnais</span>
+                            <span class="cave-region-name">Bourgogne</span>
+                            <span class="cave-region-sub">Côte de Nuits · Côte de Beaune · Chablis ·
+                                Mâconnais</span>
                         </div>
                     </div>
                 </div>
@@ -402,12 +438,11 @@
                             </div>
                             <p class="vin-appellation">Puligny-Montrachet 1er Cru</p>
                             <p class="vin-cepage">Chardonnay 100%</p>
-                            <p class="vin-desc">La quintessence du Chardonnay bourguignon — noisette grillée, beurre
-                                frais, citron confit. Finale d'une longueur remarquable.</p>
+                            <p class="vin-desc">La quintessence du Chardonnay bourguignon — noisette grillée,
+                                beurre frais, citron confit. Finale d'une longueur remarquable.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">220 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">220 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -425,8 +460,7 @@
                                 finesse et d'une pureté exceptionnelles.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">185 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">185 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -440,12 +474,11 @@
                             </div>
                             <p class="vin-appellation">Chablis Grand Cru «Les Clos»</p>
                             <p class="vin-cepage">Chardonnay 100%</p>
-                            <p class="vin-desc">Iode, silex, citron blanc. Minéralité tranchante, droiture absolue —
-                                l'alliance parfaite avec les huîtres et saint-pierre.</p>
+                            <p class="vin-desc">Iode, silex, citron blanc. Minéralité tranchante, droiture absolue
+                                — l'alliance parfaite avec les huîtres et saint-pierre.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">28 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">135 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">28 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">135 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -465,9 +498,9 @@
                     </picture>
                     <div class="cave-region-overlay">
                         <div class="cave-region-label-wrap">
-                            <span class="cave-region-name" data-i18n="cave.reg.rhone">Vallée du Rhône</span>
-                            <span class="cave-region-sub" data-i18n="cave.rhone.sub">Châteauneuf-du-Pape · Côte-Rôtie ·
-                                Condrieu · Gigondas</span>
+                            <span class="cave-region-name">Vallée du Rhône</span>
+                            <span class="cave-region-sub">Châteauneuf-du-Pape · Côte-Rôtie · Condrieu ·
+                                Gigondas</span>
                         </div>
                     </div>
                 </div>
@@ -486,8 +519,7 @@
                                 profondeur hors norme pour ce cépage.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">280 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">280 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -501,12 +533,11 @@
                             </div>
                             <p class="vin-appellation">Condrieu Blanc</p>
                             <p class="vin-cepage">Viognier 100%</p>
-                            <p class="vin-desc">Abricot, pêche blanche, fleurs d'acacia. Texture opulente, onctuosité
-                                remarquable — accord exceptionnel avec les gambas.</p>
+                            <p class="vin-desc">Abricot, pêche blanche, fleurs d'acacia. Texture opulente,
+                                onctuosité remarquable — accord exceptionnel avec les gambas.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">24 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">115 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">24 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">115 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -523,9 +554,8 @@
                             <p class="vin-desc">Mûre, réglisse, garrigue provençale. Puissance maîtrisée, belle
                                 persistance aromatique.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">20 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">88 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">20 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">88 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -545,9 +575,9 @@
                     </picture>
                     <div class="cave-region-overlay">
                         <div class="cave-region-label-wrap">
-                            <span class="cave-region-name" data-i18n="cave.reg.champagne">Champagne</span>
-                            <span class="cave-region-sub" data-i18n="cave.champagne.sub">Grandes Maisons ·
-                                Récoltants-Manipulants · Blanc de Blancs</span>
+                            <span class="cave-region-name">Champagne</span>
+                            <span class="cave-region-sub">Grandes Maisons · Récoltants-Manipulants · Blanc de
+                                Blancs</span>
                         </div>
                     </div>
                 </div>
@@ -562,12 +592,11 @@
                             </div>
                             <p class="vin-appellation">Champagne Brut</p>
                             <p class="vin-cepage">Pinot Noir, Chardonnay, Pinot Meunier</p>
-                            <p class="vin-desc">L'absolu du Champagne — brioche, noisette, fruits secs, agrumes confits.
-                                Complexité et profondeur hors norme.</p>
+                            <p class="vin-desc">L'absolu du Champagne — brioche, noisette, fruits secs, agrumes
+                                confits. Complexité et profondeur hors norme.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">45 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">245 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">45 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">245 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -581,12 +610,11 @@
                             </div>
                             <p class="vin-appellation">Champagne Blanc de Blancs Millésimé</p>
                             <p class="vin-cepage">Chardonnay 100% — Le Mesnil-sur-Oger</p>
-                            <p class="vin-desc">Mythe vivant — craie, citron vert, pomme Granny. Tension électrique,
-                                longueur infinie. Millésimé uniquement les grandes années.</p>
+                            <p class="vin-desc">Mythe vivant — craie, citron vert, pomme Granny. Tension
+                                électrique, longueur infinie. Millésimé uniquement les grandes années.</p>
                             <div class="vin-prix">
                                 <span class="vin-verre">—</span>
-                                <span class="vin-bouteille">480 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-bouteille">480 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -600,12 +628,11 @@
                             </div>
                             <p class="vin-appellation">Champagne Rosé Brut</p>
                             <p class="vin-cepage">Pinot Noir, Chardonnay, Pinot Meunier</p>
-                            <p class="vin-desc">Fraise des bois, groseille, fleurs roses. Finesse et délicatesse — l'un
-                                des plus beaux rosés de Champagne.</p>
+                            <p class="vin-desc">Fraise des bois, groseille, fleurs roses. Finesse et délicatesse —
+                                l'un des plus beaux rosés de Champagne.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">28 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">145 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">28 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">145 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -619,12 +646,11 @@
                             </div>
                             <p class="vin-appellation">Champagne Extra-Brut Blanc de Blancs</p>
                             <p class="vin-cepage">Chardonnay 100% — Côte des Blancs</p>
-                            <p class="vin-desc">Récoltant-manipulant d'exception — citron yuzu, craie, fleurs blanches.
-                                Pureté cristalline, dosage minimal.</p>
+                            <p class="vin-desc">Récoltant-manipulant d'exception — citron yuzu, craie, fleurs
+                                blanches. Pureté cristalline, dosage minimal.</p>
                             <div class="vin-prix">
-                                <span class="vin-verre">22 € <small data-i18n="cave.verre">/ verre</small></span>
-                                <span class="vin-bouteille">95 € <small data-i18n="cave.bouteille">/
-                                        bouteille</small></span>
+                                <span class="vin-verre">22 € <small>/ verre</small></span>
+                                <span class="vin-bouteille">95 € <small>/ bouteille</small></span>
                             </div>
                         </div>
                     </div>
@@ -634,43 +660,42 @@
         </div><!-- /cave-sections -->
 
 
-        <!-- ── ACCORDS METS & VINS ── -->
+        <!-- ═══════════════════════════════════════
+         ACCORDS METS & VINS
+    ═══════════════════════════════════════ -->
         <section class="cave-accords">
             <div class="container cave-accords-inner">
                 <div class="cave-accords-text">
-                    <span class="section-label cave-reveal" data-i18n="cave.accords.label">Accords Mets &amp;
-                        Vins</span>
-                    <h2 class="cave-reveal" data-i18n="cave.accords.title">Sophie choisit pour <em>vous</em></h2>
-                    <p class="cave-reveal" data-i18n="cave.accords.desc">
-                        Pour chaque table, Sophie Marchand propose un accord personnalisé en fonction de votre menu et
-                        de vos préférences. Le menu dégustation en 7 services est accompagné d'une sélection de 5 verres
-                        pour 68 €.
+                    <span class="section-label cave-reveal">Accords Mets &amp; Vins</span>
+                    <h2 class="cave-reveal">Sophie choisit pour <em>vous</em></h2>
+                    <p class="cave-reveal">
+                        Pour chaque table, Sophie Marchand propose un accord personnalisé en fonction de votre menu
+                        et de vos préférences. Le menu dégustation en 7 services est accompagné d'une sélection de
+                        5 verres pour 68 €.
                     </p>
                     <div class="cave-accords-items">
                         <div class="accord-item cave-reveal">
-                            <span class="accord-plat" data-i18n="cave.accord1.plat">Loup en croûte de sel</span>
+                            <span class="accord-plat">Loup en croûte de sel</span>
                             <div class="accord-dot-line"></div>
-                            <span class="accord-vin" data-i18n="cave.accord1.vin">Cassis Blanc — Clos
-                                Sainte-Magdeleine</span>
+                            <span class="accord-vin">Cassis Blanc — Clos Sainte-Magdeleine</span>
                         </div>
                         <div class="accord-item cave-reveal">
-                            <span class="accord-plat" data-i18n="cave.accord2.plat">Agneau de Sisteron</span>
+                            <span class="accord-plat">Agneau de Sisteron</span>
                             <div class="accord-dot-line"></div>
-                            <span class="accord-vin" data-i18n="cave.accord2.vin">Bandol Rouge — Domaine Tempier</span>
+                            <span class="accord-vin">Bandol Rouge — Domaine Tempier</span>
                         </div>
                         <div class="accord-item cave-reveal">
-                            <span class="accord-plat" data-i18n="cave.accord3.plat">Foie gras mi-cuit</span>
+                            <span class="accord-plat">Foie gras mi-cuit</span>
                             <div class="accord-dot-line"></div>
-                            <span class="accord-vin" data-i18n="cave.accord3.vin">Sauternes — Château Suduiraut</span>
+                            <span class="accord-vin">Sauternes — Château Suduiraut</span>
                         </div>
                         <div class="accord-item cave-reveal">
-                            <span class="accord-plat" data-i18n="cave.accord4.plat">Gambas flambées</span>
+                            <span class="accord-plat">Gambas flambées</span>
                             <div class="accord-dot-line"></div>
-                            <span class="accord-vin" data-i18n="cave.accord4.vin">Condrieu — Guigal «La Doriane»</span>
+                            <span class="accord-vin">Condrieu — Guigal «La Doriane»</span>
                         </div>
                     </div>
-                    <a href="menu.html" class="btn-primary cave-reveal" data-i18n="cave.accords.cta">Voir la carte des
-                        plats</a>
+                    <a href="menu.html" class="btn-primary cave-reveal">Voir la carte des plats</a>
                 </div>
                 <div class="cave-accords-visual cave-reveal">
                     <picture>
@@ -685,71 +710,71 @@
         </section>
 
 
-        <!-- ── CTA ── -->
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
         <section class="cave-cta">
             <div class="container cave-cta-inner">
-                <span class="section-label" data-i18n="cave.cta.label">La Cave vous attend</span>
-                <h2 data-i18n="cave.cta.title">Un conseil, une <em>bouteille</em>, une soirée</h2>
-                <p data-i18n="cave.cta.desc">Sophie Marchand est disponible pour vous conseiller lors de votre
-                    réservation ou directement en salle.</p>
+                <span class="section-label">La Cave vous attend</span>
+                <h2>Un conseil, une <em>bouteille</em>, une soirée</h2>
+                <p>Sophie Marchand est disponible pour vous conseiller lors de votre réservation ou directement en
+                    salle.</p>
                 <a href="https://api.whatsapp.com/send?phone=33612345678&text=Bonjour%2C%0AJe%20souhaite%20r%C3%A9server%20et%20avoir%20un%20conseil%20sur%20les%20vins."
-                    class="btn-primary" target="_blank" rel="noopener" data-i18n="nav.reserver">Réserver sur
-                    WhatsApp</a>
+                    class="btn-primary" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
             </div>
         </section>
 
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer">
                     <span class="logo-name">La Table Méditerranéenne</span>
                 </a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine
-                    méditerranéenne, produits du terroir varois.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
+                <h3>Nous trouver</h3>
                 <address>
                     8 Place des Lices<br />
                     83990 Saint-Tropez<br />
                     <a href="tel:+33494561234">04 94 56 12 34</a><br />
                     <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche
-                    &amp; Lundi : fermé</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
                 <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/cave.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

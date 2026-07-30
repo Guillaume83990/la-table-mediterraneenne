@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon-512.png" />
+    <meta name="description"
+        content="The menu at La Table Méditerranéenne — Starters, fish, meat, desserts and tasting menu. Fine dining in Saint-Tropez, local Var produce." />
+    <meta name="keywords"
+        content="restaurant menu Saint-Tropez, fine dining menu Var, tasting menu Saint-Tropez, Mediterranean restaurant" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content="Menu — La Table Méditerranéenne Saint-Tropez" />
+    <meta property="og:description"
+        content="Discover our menu: starters, locally caught fish, meat and desserts. Tasting menu available." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://la-table-mediterraneenne.fr/en/menu.html" />
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "name": "Menu — La Table Méditerranéenne",
+    "description": "Menu of the fine dining restaurant La Table Méditerranéenne in Saint-Tropez",
+    "url": "https://la-table-mediterraneenne.fr/en/menu.html",
+    "inLanguage": "en",
+    "hasMenuSection": [
+      { "@type": "MenuSection", "name": "Starters" },
+      { "@type": "MenuSection", "name": "Fish" },
+      { "@type": "MenuSection", "name": "Meat" },
+      { "@type": "MenuSection", "name": "Desserts" }
+    ]
+  }
+  </script>
+
+    <title>Menu — La Table Méditerranéenne · Fine Dining Restaurant Saint-Tropez</title>
+    <link rel="canonical" href="https://la-table-mediterraneenne.fr/en/menu.html" />
+    <link rel="alternate" hreflang="fr" href="https://la-table-mediterraneenne.fr/menu.html" />
+    <link rel="alternate" hreflang="en" href="https://la-table-mediterraneenne.fr/en/menu.html" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/menu.css" />
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenu-principal">Skip to content</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Home">
+                <span class="logo-name">La Table Méditerranéenne</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20would%20like%20to%20book%20a%20table."
+                class="header-resa" target="_blank" rel="noopener">Book on WhatsApp</a>
+
+            <div class="lang-switcher" id="lang-switcher">
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">EN</span>
+                    <span class="lang-arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <a href="../menu.html" class="lang-option" role="option">Français</a>
+                    <span class="lang-option active" role="option" aria-selected="true">English</span>
+                    <a href="../it/menu.html" class="lang-option" role="option">Italiano</a>
+                </div>
+            </div>
+
+            <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+       MOBILE MENU — 100dvh overlay + internal scroll
+  ═══════════════════════════════════════ -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"></button>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Mobile navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20would%20like%20to%20book%20a%20table."
+                            class="btn-resa" target="_blank" rel="noopener">Book on WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <a href="../menu.html" class="mobile-lang-link">Français</a>
+                <span class="mobile-lang-sep">·</span>
+                <span class="mobile-lang-link active">English</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="../it/menu.html" class="mobile-lang-link">Italiano</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="contenu-principal">
+
+        <!-- ═══════════════════════════════════════
+         MENU HERO
+    ═══════════════════════════════════════ -->
+        <section class="menu-hero">
+            <div class="menu-hero-media">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="../images/hero-menu-mobile.webp" width="768"
+                        height="500" />
+                    <img src="../images/hero-menu-desktop.webp"
+                        alt="The gastronomic menu of La Table Méditerranéenne — Saint-Tropez" class="menu-hero-img"
+                        fetchpriority="high" decoding="async" width="1920" height="800" />
+                </picture>
+                <div class="menu-hero-overlay"></div>
+            </div>
+            <div class="menu-hero-inner">
+                <p class="menu-hero-label">Summer Season 2025</p>
+                <h1 class="menu-hero-title">The <em>Menu</em></h1>
+                <p class="menu-hero-sub">
+                    Refreshed weekly according to the day's arrivals — local Var produce, the morning's catch
+                </p>
+                <div class="menu-hero-line"></div>
+                <p class="menu-hero-note">
+                    All our meats come from responsibly raised livestock · Allergen information available on
+                    request
+                </p>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════
+         CATEGORY NAVIGATION
+    ═══════════════════════════════════════ -->
+        <nav class="menu-nav" id="menu-nav" aria-label="Menu categories">
+            <div class="menu-nav-inner">
+                <button class="menu-nav-btn active" data-target="entrees">Starters</button>
+                <button class="menu-nav-btn" data-target="poissons">Fish</button>
+                <button class="menu-nav-btn" data-target="viandes">Meat</button>
+                <button class="menu-nav-btn" data-target="desserts">Desserts</button>
+                <button class="menu-nav-btn" data-target="degustation">Tasting Menu</button>
+                <div class="menu-nav-line" id="menu-nav-line"></div>
+            </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+         DISH SECTIONS
+    ═══════════════════════════════════════ -->
+        <div class="menu-sections container">
+
+            <!-- STARTERS -->
+            <section class="menu-section active" id="entrees" aria-label="Starters">
+                <div class="menu-section-head">
+                    <span class="menu-cat-label">Starters</span>
+                    <p class="menu-cat-desc">Freshness and lightness — the opening notes of our cuisine</p>
+                </div>
+
+                <div class="menu-cat-banner">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/entree-burrata-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/entree-burrata-desktop.webp" alt="Starters at La Table Méditerranéenne"
+                            width="1200" height="500" loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+
+                <div class="menu-list">
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Heirloom tomatoes &amp; burrata</h2>
+                            <p class="menu-item-desc">Colourful heirloom tomatoes from Cogolin market, buffalo
+                                burrata, homemade pesto, Camargue fleur de sel</p>
+                            <span class="menu-item-tag">Vegetarian</span>
+                        </div>
+                        <span class="menu-item-prix">€22</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Scallop carpaccio</h2>
+                            <p class="menu-item-desc">Diver scallops, white truffle oil, finger lime, grated
+                                bottarga, fresh herbs</p>
+                        </div>
+                        <span class="menu-item-prix">€28</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Truffled courgette velouté</h2>
+                            <p class="menu-item-desc">Round Var courgettes, light summer truffle cream, toasted
+                                hazelnuts, AOP olive oil</p>
+                            <span class="menu-item-tag">Vegetarian</span>
+                        </div>
+                        <span class="menu-item-prix">€24</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Semi-cooked duck foie gras</h2>
+                            <p class="menu-item-desc">Homemade semi-cooked foie gras, Solliès fig chutney, toasted
+                                brioche, fleur de sel and Timut pepper</p>
+                        </div>
+                        <span class="menu-item-prix">€32</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Flambéed plancha-seared gambas</h2>
+                            <p class="menu-item-desc">Mediterranean gambas, coral butter, crunchy vegetables,
+                                Provençal herb vierge sauce</p>
+                        </div>
+                        <span class="menu-item-prix">€34</span>
+                    </article>
+                </div>
+
+                <div class="menu-accord">
+                    <span class="menu-accord-label">Suggested pairing</span>
+                    <p>Bandol Blanc — Domaine Tempier · Côtes de Provence Rosé — Château Sainte-Roseline</p>
+                </div>
+            </section>
+
+            <!-- FISH -->
+            <section class="menu-section" id="poissons" aria-label="Fish">
+                <div class="menu-section-head">
+                    <span class="menu-cat-label">Fish</span>
+                    <p class="menu-cat-desc">The morning's catch — delivered at dawn by the fishermen of Cogolin
+                    </p>
+                </div>
+
+                <div class="menu-cat-banner">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/poissons-peche-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/poissons-peche-desktop.webp"
+                            alt="Locally caught fish — La Table Méditerranéenne Saint-Tropez" width="1200" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+
+                <div class="menu-list">
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Sea bass in salt crust</h2>
+                            <p class="menu-item-desc">Whole sea bass cooked in Camargue salt crust, Provençal
+                                herb beurre blanc, roasted Var vegetables, Estérel olive oil</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
+                        </div>
+                        <span class="menu-item-prix">€38</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Plancha-seared gilt-head bream</h2>
+                            <p class="menu-item-desc">Bream fillet, squid ink risotto, citrus vierge sauce,
+                                Pantelleria capers, wild rocket</p>
+                        </div>
+                        <span class="menu-item-prix">€36</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">John Dory en papillote</h2>
+                            <p class="menu-item-desc">John Dory from the gulf, confit fennel, roasted cherry
+                                tomatoes, taggiasche olives, lemon vierge sauce</p>
+                        </div>
+                        <span class="menu-item-prix">€42</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Traditional bouillabaisse</h2>
+                            <p class="menu-item-desc">For two · Scorpionfish, gurnard, weever, John Dory,
+                                homemade rouille, olive oil toasted bread</p>
+                            <span class="menu-item-tag">For 2</span>
+                        </div>
+                        <span class="menu-item-prix">€98</span>
+                    </article>
+                </div>
+
+                <div class="menu-accord">
+                    <span class="menu-accord-label">Suggested pairing</span>
+                    <p>Cassis Blanc — Clos Sainte-Magdeleine · Bellet Blanc — Domaine de la Source</p>
+                </div>
+            </section>
+
+            <!-- MEAT -->
+            <section class="menu-section" id="viandes" aria-label="Meat">
+                <div class="menu-section-head">
+                    <span class="menu-cat-label">Meat</span>
+                    <p class="menu-cat-desc">Responsibly raised — selected by our chef from local producers</p>
+                </div>
+
+                <div class="menu-cat-banner">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/qualite-viandes-mobile.webp" width="768"
+                            height="400" />
+                        <img src="../images/qualite-viandes-desktop.webp"
+                            alt="Quality meats — La Table Méditerranéenne Saint-Tropez" width="1200" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+
+                <div class="menu-list">
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Confit Sisteron lamb</h2>
+                            <p class="menu-item-desc">Shoulder confit for 12 hours, taggiasche olive jus, creamy
+                                24-month parmesan polenta, confit garlic and fresh rosemary</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
+                        </div>
+                        <span class="menu-item-prix">€42</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Roasted milk-fed veal chop</h2>
+                            <p class="menu-item-desc">Var milk-fed veal, butter-sautéed morels, homemade ricotta
+                                gnocchi, robust white wine jus</p>
+                        </div>
+                        <span class="menu-item-prix">€46</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Bresse pigeon two ways</h2>
+                            <p class="menu-item-desc">Roasted breast and confit leg, multicoloured beetroot, foie
+                                gras sauce, parmesan tuile</p>
+                        </div>
+                        <span class="menu-item-prix">€52</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Beef fillet Rossini</h2>
+                            <p class="menu-item-desc">Simmental beef fillet, pan-seared foie gras escalope,
+                                Périgord black truffle, sauce Périgueux</p>
+                        </div>
+                        <span class="menu-item-prix">€62</span>
+                    </article>
+                </div>
+
+                <div class="menu-accord">
+                    <span class="menu-accord-label">Suggested pairing</span>
+                    <p>Bandol Rouge — Domaine Ott · Les Baux-de-Provence — Château Romanin</p>
+                </div>
+            </section>
+
+            <!-- DESSERTS -->
+            <section class="menu-section" id="desserts" aria-label="Desserts">
+                <div class="menu-section-head">
+                    <span class="menu-cat-label">Desserts</span>
+                    <p class="menu-cat-desc">Creations by our pastry chef — Provençal sweets, reimagined</p>
+                </div>
+
+                <div class="menu-cat-banner">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="../images/presentation-desserts-mobile.webp"
+                            width="768" height="400" />
+                        <img src="../images/presentation-desserts-desktop.webp"
+                            alt="Fine dining desserts — La Table Méditerranéenne Saint-Tropez" width="1200" height="500"
+                            loading="lazy" decoding="async" />
+                    </picture>
+                </div>
+
+                <div class="menu-list">
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Menton lemon tart</h2>
+                            <p class="menu-item-desc">Silky Menton PGI lemon cream, torch-toasted Italian
+                                meringue, Breton shortbread, basil sorbet</p>
+                        </div>
+                        <span class="menu-item-prix">€18</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Bourbon vanilla millefeuille</h2>
+                            <p class="menu-item-desc">Homemade caramelised puff pastry, Bourbon vanilla diplomat
+                                cream, Provençal almond praline</p>
+                            <span class="menu-item-tag menu-item-tag--signature">Signature</span>
+                        </div>
+                        <span class="menu-item-prix">€19</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Hot Grand Marnier soufflé</h2>
+                            <p class="menu-item-desc">To order at the start of your meal · Light soufflé, orange
+                                custard, candied zest</p>
+                            <span class="menu-item-tag">Pre-order required</span>
+                        </div>
+                        <span class="menu-item-prix">€22</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <div class="menu-item-left">
+                            <h2 class="menu-item-name">Selection of aged cheeses</h2>
+                            <p class="menu-item-desc">A selection of 5 aged cheeses, country bread, homemade jam,
+                                walnuts and Provençal honey</p>
+                        </div>
+                        <span class="menu-item-prix">€24</span>
+                    </article>
+                </div>
+
+                <div class="menu-accord">
+                    <span class="menu-accord-label">Suggested pairing</span>
+                    <p>Muscat de Beaumes-de-Venise · Sauternes — Château Suduiraut</p>
+                </div>
+            </section>
+
+            <!-- TASTING MENU -->
+            <section class="menu-section" id="degustation" aria-label="Tasting menu">
+                <div class="menu-degustation-wrap">
+                    <div class="menu-degustation-header">
+                        <span class="menu-cat-label">Tasting Menu</span>
+                        <h2>The <em>complete</em> experience</h2>
+                        <p>A journey in 7 acts through our cuisine — wine pairing available</p>
+                    </div>
+
+                    <div class="menu-deg-body">
+                        <div class="menu-deg-steps">
+                            <div class="menu-deg-step">
+                                <span class="step-num">01</span>
+                                <div class="step-content">
+                                    <strong>Chef's amuse-bouches</strong>
+                                    <p>Three-bite variations — market surprise</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">02</span>
+                                <div class="step-content">
+                                    <strong>Opening bite</strong>
+                                    <p>Chilled courgette velouté, parmesan espuma, truffle</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">03</span>
+                                <div class="step-content">
+                                    <strong>First course</strong>
+                                    <p>Scallop carpaccio, bottarga, finger lime</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">04</span>
+                                <div class="step-content">
+                                    <strong>Second course</strong>
+                                    <p>Semi-cooked foie gras, Solliès fig chutney</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">05</span>
+                                <div class="step-content">
+                                    <strong>Fish of the moment</strong>
+                                    <p>Based on the morning's arrival — chef's choice</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">06</span>
+                                <div class="step-content">
+                                    <strong>Seasonal meat</strong>
+                                    <p>Sisteron lamb or Bresse pigeon, depending on the market</p>
+                                </div>
+                            </div>
+                            <div class="menu-deg-step">
+                                <span class="step-num">07</span>
+                                <div class="step-content">
+                                    <strong>Signature dessert</strong>
+                                    <p>Pastry chef's creation + homemade petits fours</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-deg-aside">
+                            <div class="menu-deg-prix-block">
+                                <p class="menu-deg-prix-label">Tasting menu</p>
+                                <p class="menu-deg-prix">135 <span>€</span></p>
+                                <p class="menu-deg-prix-note">per person · whole table</p>
+                            </div>
+                            <div class="menu-deg-accord-block">
+                                <p class="menu-deg-prix-label">Wine pairing</p>
+                                <p class="menu-deg-prix">68 <span>€</span></p>
+                                <p class="menu-deg-prix-note">5 glasses selected by our sommelier</p>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20would%20like%20to%20book%20the%20tasting%20menu."
+                                class="btn-primary menu-deg-btn" target="_blank" rel="noopener">
+                                Book this menu
+                            </a>
+                            <p class="menu-deg-info">Booking required 48h in advance · Minimum 2 guests</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /menu-sections -->
+
+        <!-- ═══════════════════════════════════════
+         CTA
+    ═══════════════════════════════════════ -->
+        <section class="menu-cta">
+            <div class="container menu-cta-inner">
+                <p class="menu-cta-label">A question about the menu?</p>
+                <h2>Contact us <em>directly</em></h2>
+                <p>Our team answers all your questions about allergens, dietary preferences and bespoke menus.
+                </p>
+                <a href="https://api.whatsapp.com/send?phone=33612345678&text=Hello%2C%0AI%20have%20a%20question%20about%20the%20menu."
+                    class="btn-primary" target="_blank" rel="noopener">Book on WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo logo-footer">
+                    <span class="logo-name">La Table Méditerranéenne</span>
+                </a>
+                <p>A fine dining restaurant in the heart of Saint-Tropez.<br />Mediterranean cuisine, local Var
+                    produce.</p>
+            </div>
+            <div class="footer-nav">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="chef.html">The Chef</a></li>
+                    <li><a href="cave.html">Wine Cellar</a></li>
+                    <li><a href="galerie.html">Gallery</a></li>
+                    <li><a href="evenements.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Find us</h3>
+                <address>
+                    8 Place des Lices<br />83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">+33 4 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </address>
+                <p class="footer-horaires">Tue–Sat: 12–2:30pm &amp; 7–10:30pm<br />Sunday &amp; Monday: closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2025 La Table Méditerranéenne — All rights reserved</p>
+                <ul>
+                    <li><a href="mentions-legales.html">Legal Notice</a></li>
+                    <li><a href="politique-confidentialite.html">Privacy Policy</a></li>
+                </ul>
+                <p><span>Made by</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud
+                        Web Project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/cookie-banner.js"></script>
+</body>
+
+</html>

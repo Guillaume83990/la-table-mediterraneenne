@@ -18,7 +18,6 @@
     --champagne: #C8B86A;
 }
 
-/* Page entière fond sombre */
 .cave-page {
     background-color: var(--cave-bg);
     color: var(--cave-text);
@@ -29,7 +28,6 @@
 }
 
 /* ── ANIMATION CAVE ──────────────────────────────────────── */
-/* Fondu + légère montée — sobre pour l'ambiance cave */
 .cave-reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -42,12 +40,28 @@
     transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+
+    .cave-reveal,
+    .cave-hero-label,
+    .cave-hero-title,
+    .cave-hero-line,
+    .cave-hero-sub,
+    .cave-hero-stats,
+    .cave-section.active,
+    .cave-region-hero img {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
 
 /* ── HERO CAVE ───────────────────────────────────────────── */
 .cave-hero {
     position: relative;
     height: 100svh;
-    min-height: 600px;
+    min-height: 560px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -92,7 +106,7 @@
     z-index: 2;
     width: min(var(--max-width), 100% - 2 * var(--space-md));
     margin-inline: auto;
-    padding-bottom: 6rem;
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
 }
 
 .cave-hero-label {
@@ -109,7 +123,7 @@
 
 .cave-hero-title {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
     font-weight: 300;
     color: var(--blanc);
     line-height: 1.05;
@@ -170,22 +184,23 @@
     align-items: center;
     justify-content: center;
     gap: 0;
-    padding: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
     background: rgba(6, 4, 2, .6);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--cave-border);
     animation: caveFadeUp .7s ease 1s both;
+    flex-wrap: wrap;
 }
 
 .cave-stat {
     text-align: center;
-    padding: 0 3rem;
+    padding: 0 clamp(1rem, 4vw, 3rem);
 }
 
 .cave-stat-num {
     display: block;
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.5rem);
     font-weight: 300;
     color: var(--or-light);
     line-height: 1;
@@ -209,6 +224,16 @@
     flex-shrink: 0;
 }
 
+@media (max-width: 480px) {
+    .cave-stat-sep {
+        display: none;
+    }
+
+    .cave-stat {
+        padding: 0 1rem;
+    }
+}
+
 
 /* ── INTRO SOMMELIER ─────────────────────────────────────── */
 .cave-intro {
@@ -220,7 +245,7 @@
 .cave-intro-grid {
     display: grid;
     grid-template-columns: 1fr 380px;
-    gap: clamp(3rem, 6vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 6rem);
     align-items: center;
 }
 
@@ -229,7 +254,7 @@
 }
 
 .cave-intro h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.7rem, 3.5vw + 0.5rem, 2.75rem);
     color: var(--creme);
     margin-top: .5rem;
     margin-bottom: 1.5rem;
@@ -263,19 +288,34 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
 }
 
+.cave-intro-visual picture,
 .cave-intro-visual img {
     width: 100%;
-    height: 500px;
+    aspect-ratio: 4 / 4.6;
+    height: auto;
     object-fit: cover;
     object-position: center top;
     display: block;
+}
+
+@media (max-width: 1024px) {
+    .cave-intro-grid {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cave-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
 }
 
 
 /* ── NAVIGATION RÉGIONS ──────────────────────────────────── */
 .cave-nav {
     position: sticky;
-    top: 70px;
+    top: var(--header-h);
     z-index: 100;
     background-color: var(--cave-surface);
     border-bottom: 1px solid var(--cave-border);
@@ -290,27 +330,28 @@
     padding-inline: clamp(1rem, 4vw, 2rem);
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .cave-nav-inner::-webkit-scrollbar {
     display: none;
 }
 
-.cave-nav-inner {
-    -webkit-overflow-scrolling: touch;
-}
-
 .cave-nav-btn {
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 500;
-    letter-spacing: .14em;
+    letter-spacing: .13em;
     text-transform: uppercase;
     color: var(--cave-text-dim);
     background: none;
     border: none;
-    padding: 1.25rem 1rem;
+    padding: 0 clamp(.7rem, 2vw, 1rem);
     cursor: pointer;
     white-space: nowrap;
     transition: color var(--dur-fast) var(--ease);
@@ -330,6 +371,141 @@
     height: 2px;
     background: linear-gradient(to right, var(--or-dark), var(--or-light));
     transition: left .35s var(--ease-out), width .35s var(--ease-out);
+}
+
+/* ── SÉLECTEUR DÉROULANT (mobile) ─────────────────────────────
+   Remplace les onglets en dessous de 769px — 5 régions ne
+   tiennent pas proprement sur un onglet horizontal scrollable
+   sans se faire couper en plein milieu du texte. */
+.cave-nav-select {
+    display: none;
+    position: relative;
+    padding: .75rem clamp(1rem, 4vw, 2rem);
+}
+
+.cave-select-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: var(--touch);
+    padding: .8rem 1.1rem;
+    background-color: var(--cave-card);
+    border: 1px solid var(--cave-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease);
+}
+
+.cave-select-toggle:hover,
+.cave-nav-select.open .cave-select-toggle {
+    border-color: var(--or);
+}
+
+.cave-select-label {
+    font-family: var(--font-body);
+    font-size: .6rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--cave-text-dim);
+    flex-shrink: 0;
+}
+
+.cave-select-current {
+    flex: 1;
+    text-align: left;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--or-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cave-select-chevron {
+    flex-shrink: 0;
+    color: var(--or);
+    transition: transform var(--dur-fast) var(--ease);
+}
+
+.cave-nav-select.open .cave-select-chevron {
+    transform: rotate(180deg);
+}
+
+.cave-select-options {
+    list-style: none;
+    position: absolute;
+    left: clamp(1rem, 4vw, 2rem);
+    right: clamp(1rem, 4vw, 2rem);
+    top: calc(100% - .1rem);
+    z-index: 20;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cave-card);
+    border: 1px solid var(--cave-border);
+    border-radius: 6px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .5);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.cave-nav-select.open .cave-select-options {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.cave-select-options li {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: .75rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: .85rem;
+    letter-spacing: .03em;
+    color: var(--cave-text);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.cave-select-options li+li {
+    border-top: 1px solid var(--cave-border);
+}
+
+.cave-select-options li:hover,
+.cave-select-options li:focus-visible {
+    background-color: rgba(184, 151, 90, .1);
+    color: var(--creme);
+    outline: none;
+}
+
+.cave-select-options li.active {
+    color: var(--or-light);
+}
+
+.cave-select-options li.active::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin-left: auto;
+    border-radius: 50%;
+    background-color: var(--or);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .cave-nav-inner {
+        display: none;
+    }
+
+    .cave-nav-select {
+        display: block;
+    }
 }
 
 
@@ -359,13 +535,14 @@
     }
 }
 
-/* ── Image région ── */
+/* Image région — aspect-ratio plutôt que hauteurs fixes en paliers */
 .cave-region-hero {
     position: relative;
-    height: 380px;
+    aspect-ratio: 16 / 6.5;
     overflow: hidden;
 }
 
+.cave-region-hero picture,
 .cave-region-hero img {
     width: 100%;
     height: 100%;
@@ -386,13 +563,13 @@
             rgba(6, 4, 2, .65) 100%);
     display: flex;
     align-items: flex-end;
-    padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 4rem);
 }
 
 .cave-region-name {
     display: block;
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 6vw + 0.5rem, 4.5rem);
     font-weight: 300;
     color: var(--blanc);
     letter-spacing: .04em;
@@ -410,13 +587,18 @@
     margin-top: .4rem;
 }
 
+@media (max-width: 768px) {
+    .cave-region-hero {
+        aspect-ratio: 16 / 9;
+    }
+}
+
 
 /* ── Grille des vins ── */
 .cave-vins-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5px;
-    padding-block: 0;
     background-color: var(--cave-border);
 }
 
@@ -431,7 +613,6 @@
     background-color: #2C1E12;
 }
 
-/* Bande couleur vin à gauche */
 .vin-color {
     width: 4px;
     flex-shrink: 0;
@@ -455,7 +636,7 @@
 
 .vin-body {
     flex: 1;
-    padding: 1.75rem 1.75rem 1.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 1.75rem) clamp(1.1rem, 2.5vw, 1.5rem);
 }
 
 .vin-header {
@@ -468,10 +649,10 @@
 
 .vin-nom {
     font-family: var(--font-display);
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-size: clamp(1rem, 1.2vw + 0.7rem, 1.2rem);
     font-weight: 400;
     color: var(--creme);
-    line-height: 1.2;
+    line-height: 1.25;
     flex: 1;
 }
 
@@ -522,7 +703,7 @@
 .vin-verre,
 .vin-bouteille {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--or);
 }
@@ -537,6 +718,12 @@
     margin-left: .15rem;
 }
 
+@media (max-width: 768px) {
+    .cave-vins-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /* ── ACCORDS METS & VINS ─────────────────────────────────── */
 .cave-accords {
@@ -548,7 +735,7 @@
 .cave-accords-inner {
     display: grid;
     grid-template-columns: 1fr 400px;
-    gap: clamp(3rem, 6vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 6rem);
     align-items: center;
 }
 
@@ -557,7 +744,7 @@
 }
 
 .cave-accords h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.6rem, 3.5vw + 0.5rem, 2.75rem);
     color: var(--creme);
     margin-top: .5rem;
     margin-bottom: 1.25rem;
@@ -599,10 +786,7 @@
     flex: 1;
     height: 1px;
     background-image: repeating-linear-gradient(to right,
-            var(--cave-border) 0px,
-            var(--cave-border) 4px,
-            transparent 4px,
-            transparent 10px);
+            var(--cave-border) 0px, var(--cave-border) 4px, transparent 4px, transparent 10px);
     min-width: 30px;
 }
 
@@ -621,11 +805,40 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
 }
 
+.cave-accords-visual picture,
 .cave-accords-visual img {
     width: 100%;
-    height: 500px;
+    aspect-ratio: 4 / 4.6;
+    height: auto;
     object-fit: cover;
     display: block;
+}
+
+@media (max-width: 1024px) {
+    .cave-accords-inner {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cave-accords-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .accord-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .25rem;
+    }
+
+    .accord-dot-line {
+        display: none;
+    }
+
+    .accord-vin {
+        text-align: left;
+    }
 }
 
 
@@ -647,7 +860,7 @@
 }
 
 .cave-cta h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.6rem, 3.5vw + 0.5rem, 2.75rem);
     color: var(--creme);
     margin-bottom: 1rem;
 }
@@ -661,102 +874,4 @@
     color: var(--cave-text);
     margin-bottom: 2rem;
     line-height: 1.75;
-}
-
-
-/* ── RESPONSIVE ──────────────────────────────────────────── */
-@media (max-width: 1024px) {
-    .cave-intro-grid {
-        grid-template-columns: 1fr 320px;
-    }
-
-    .cave-accords-inner {
-        grid-template-columns: 1fr 320px;
-    }
-}
-
-@media (max-width: 768px) {
-
-    /* Hero */
-    .cave-hero-stats {
-        gap: 0;
-        padding: 1.25rem 1rem;
-    }
-
-    .cave-stat {
-        padding: 0 1.25rem;
-    }
-
-    .cave-stat-num {
-        font-size: 1.5rem;
-    }
-
-    /* Intro */
-    .cave-intro-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .cave-intro-visual img {
-        height: 340px;
-    }
-
-    /* Nav */
-    /* Nav régions mobile — texte réduit + scroll horizontal */
-    .cave-nav-btn {
-        padding: .9rem .6rem;
-        font-size: .55rem;
-        letter-spacing: .08em;
-    }
-
-    /* Région hero */
-    .cave-region-hero {
-        height: 260px;
-    }
-
-    /* Grille vins → 1 colonne */
-    .cave-vins-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* Accords */
-    .cave-accords-inner {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .cave-accords-visual img {
-        height: 300px;
-    }
-
-    /* Accord items : empiler sur mobile */
-    .accord-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: .25rem;
-    }
-
-    .accord-dot-line {
-        display: none;
-    }
-
-    .accord-vin {
-        text-align: left;
-    }
-}
-
-@media (max-width: 480px) {
-    .cave-stat-sep {
-        display: none;
-    }
-
-    .cave-hero-stats {
-        flex-wrap: wrap;
-        gap: 1rem;
-        justify-content: center;
-    }
-
-    .cave-stat {
-        padding: 0 1rem;
-    }
 }

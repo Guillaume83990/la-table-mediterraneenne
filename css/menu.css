@@ -7,16 +7,13 @@
 /* ── HERO CARTE ──────────────────────────────────────────── */
 .menu-hero {
     position: relative;
-    height: 70vh;
-    min-height: 480px;
-    max-height: 700px;
+    height: clamp(420px, 65vh, 700px);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
 }
 
-/* Photo de fond */
 .menu-hero-media {
     position: absolute;
     inset: 0;
@@ -43,7 +40,7 @@
     z-index: 2;
     max-width: 680px;
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
     padding-top: var(--header-h);
     text-align: center;
 }
@@ -52,7 +49,7 @@
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 500;
-    letter-spacing: .3em;
+    letter-spacing: .28em;
     text-transform: uppercase;
     color: var(--or-light);
     margin-bottom: 1.25rem;
@@ -61,7 +58,7 @@
 
 .menu-hero-title {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-size: clamp(2.75rem, 9vw, 7rem);
     font-weight: 300;
     color: var(--blanc);
     line-height: 1;
@@ -128,14 +125,33 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-hero-label,
+    .menu-hero-title,
+    .menu-hero-sub,
+    .menu-hero-line,
+    .menu-hero-note,
+    .menu-section.active,
+    .menu-item,
+    .menu-deg-step {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* ── NAVIGATION CATÉGORIES ───────────────────────────────── */
 .menu-nav {
     position: sticky;
-    top: 70px;
+    top: var(--header-h);
     z-index: 100;
     background-color: var(--blanc);
     border-bottom: 1px solid var(--gris-light);
     box-shadow: 0 2px 20px rgba(44, 32, 22, .06);
+    /* Le top exact est réajusté en JS (menu.js) car la hauteur du
+       header change au scroll — cette valeur n'est qu'un point de
+       départ propre avant que le JS ne prenne le relais. */
 }
 
 .menu-nav-inner {
@@ -156,15 +172,19 @@
 
 .menu-nav-btn {
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 500;
-    letter-spacing: .14em;
+    letter-spacing: .13em;
     text-transform: uppercase;
     color: var(--gris-txt);
     background: none;
     border: none;
-    padding: 1.25rem 1.5rem;
+    padding: 0 clamp(.85rem, 2vw, 1.5rem);
     cursor: pointer;
     position: relative;
     transition: color var(--dur-fast) var(--ease);
@@ -179,7 +199,6 @@
     color: var(--brun);
 }
 
-/* Ligne glissante sous les onglets */
 .menu-nav-line {
     position: absolute;
     bottom: 0;
@@ -190,7 +209,7 @@
 
 /* ── SECTIONS ────────────────────────────────────────────── */
 .menu-sections {
-    padding-block: clamp(3rem, 6vw, 5rem);
+    padding-block: var(--space-xl);
 }
 
 .menu-section {
@@ -216,8 +235,8 @@
 
 .menu-section-head {
     text-align: center;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    padding-bottom: 2rem;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(1.25rem, 3vw, 2rem);
     border-bottom: 1px solid var(--gris-light);
 }
 
@@ -240,6 +259,56 @@
     font-weight: 300;
 }
 
+/* ── BANNIÈRES CATÉGORIES ────────────────────────────────── */
+.menu-cat-banner {
+    max-width: 780px;
+    margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 32px rgba(44, 32, 22, .12);
+}
+
+.menu-cat-banner picture {
+    display: block;
+}
+
+.menu-cat-banner img {
+    width: 100%;
+    aspect-ratio: 12 / 5;
+    height: auto;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform .7s var(--ease);
+}
+
+/* Centrage spécifique par catégorie */
+#entrees .menu-cat-banner img {
+    object-position: center 40%;
+}
+
+#poissons .menu-cat-banner img {
+    object-position: center 55%;
+}
+
+#viandes .menu-cat-banner img {
+    object-position: center 40%;
+}
+
+#desserts .menu-cat-banner img {
+    object-position: center 35%;
+}
+
+.menu-cat-banner:hover img {
+    transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+    .menu-cat-banner img {
+        aspect-ratio: 16 / 10;
+    }
+}
+
 /* ── LISTE DE PLATS ──────────────────────────────────────── */
 .menu-list {
     max-width: 780px;
@@ -256,7 +325,6 @@
     padding: 1.75rem 0;
     border-bottom: 1px solid var(--creme-deep);
     position: relative;
-    /* Animation décalée au scroll */
     opacity: 0;
     transform: translateX(-16px);
     transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
@@ -267,7 +335,6 @@
     transform: translateX(0);
 }
 
-/* Ligne pointillée décorative entre nom et prix */
 .menu-item::after {
     content: '';
     position: absolute;
@@ -276,10 +343,7 @@
     right: 0;
     height: 1px;
     background-image: repeating-linear-gradient(to right,
-            var(--gris-light) 0px,
-            var(--gris-light) 4px,
-            transparent 4px,
-            transparent 10px);
+            var(--gris-light) 0px, var(--gris-light) 4px, transparent 4px, transparent 10px);
     z-index: 0;
     pointer-events: none;
 }
@@ -287,7 +351,6 @@
 .menu-item-left {
     flex: 1;
     background-color: var(--blanc);
-    /* masque la ligne pointillée sous le texte */
     padding-right: .5rem;
     position: relative;
     z-index: 1;
@@ -295,11 +358,11 @@
 
 .menu-item-name {
     font-family: var(--font-display);
-    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    font-size: clamp(1.1rem, 1.6vw + 0.7rem, 1.35rem);
     font-weight: 400;
     color: var(--brun);
     margin-bottom: .4rem;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 .menu-item-desc {
@@ -320,7 +383,7 @@
     text-transform: uppercase;
     color: var(--gris-txt);
     border: 1px solid var(--gris-light);
-    padding: .2rem .5rem;
+    padding: .3rem .6rem;
     border-radius: 2px;
     margin-top: .4rem;
 }
@@ -333,7 +396,7 @@
 
 .menu-item-prix {
     font-family: var(--font-display);
-    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-size: clamp(1.1rem, 1.6vw + 0.7rem, 1.4rem);
     font-weight: 600;
     color: var(--or-dark);
     white-space: nowrap;
@@ -347,8 +410,8 @@
 /* ── ACCORD METS & VINS ──────────────────────────────────── */
 .menu-accord {
     max-width: 780px;
-    margin: 2.5rem auto 0;
-    padding: 1.25rem 1.5rem;
+    margin: clamp(1.75rem, 4vw, 2.5rem) auto 0;
+    padding: 1.1rem clamp(1rem, 3vw, 1.5rem);
     border-left: 2px solid var(--or);
     background: linear-gradient(to right, rgba(184, 151, 90, .05), transparent);
 }
@@ -367,7 +430,7 @@
 .menu-accord p {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 1rem;
+    font-size: clamp(.92rem, 1vw + 0.7rem, 1rem);
     color: var(--brun-mid);
     line-height: 1.6;
 }
@@ -380,13 +443,13 @@
 
 .menu-degustation-header {
     text-align: center;
-    margin-bottom: 3.5rem;
-    padding-bottom: 2rem;
+    margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+    padding-bottom: clamp(1.25rem, 3vw, 2rem);
     border-bottom: 1px solid var(--gris-light);
 }
 
 .menu-degustation-header h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.85rem, 4vw + 0.5rem, 3rem);
     margin-top: .5rem;
     margin-bottom: .75rem;
 }
@@ -400,11 +463,10 @@
 .menu-deg-body {
     display: grid;
     grid-template-columns: 1fr 320px;
-    gap: 4rem;
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
 }
 
-/* ── Étapes du menu ── */
 .menu-deg-steps {
     display: flex;
     flex-direction: column;
@@ -413,9 +475,9 @@
 
 .menu-deg-step {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
     align-items: flex-start;
-    padding: 1.5rem 0;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem) 0;
     border-bottom: 1px solid var(--creme-deep);
     opacity: 0;
     transform: translateX(-12px);
@@ -441,7 +503,7 @@
 .step-content strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: clamp(1.05rem, 1vw + 0.85rem, 1.2rem);
     font-weight: 400;
     color: var(--brun);
     margin-bottom: .3rem;
@@ -458,13 +520,13 @@
 /* ── Colonne prix ── */
 .menu-deg-aside {
     position: sticky;
-    top: 130px;
+    top: calc(var(--header-h) + 2.5rem);
 }
 
 .menu-deg-prix-block,
 .menu-deg-accord-block {
     background-color: var(--brun);
-    padding: 2rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
     text-align: center;
     margin-bottom: 1px;
 }
@@ -485,7 +547,7 @@
 
 .menu-deg-prix {
     font-family: var(--font-display);
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 6vw + 0.5rem, 3.5rem);
     font-weight: 300;
     color: var(--creme);
     line-height: 1;
@@ -493,7 +555,7 @@
 }
 
 .menu-deg-prix span {
-    font-size: 1.5rem;
+    font-size: .45em;
     opacity: .7;
 }
 
@@ -506,7 +568,9 @@
 }
 
 .menu-deg-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     margin-top: 1.5rem;
     width: 100%;
@@ -545,7 +609,7 @@
 }
 
 .menu-cta h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-size: clamp(1.6rem, 3.5vw + 0.5rem, 2.5rem);
     margin-bottom: 1rem;
 }
 
@@ -558,49 +622,43 @@
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 768px) {
-    .menu-hero {
-        height: 55vh;
-        min-height: 380px;
-    }
-
-    .menu-nav-btn {
-        padding: 1rem .85rem;
-        font-size: .58rem;
-        letter-spacing: .1em;
-    }
-
     .menu-item {
         flex-direction: column;
+        align-items: stretch;
         gap: .5rem;
     }
 
-    /* Masquer ligne pointillée sur mobile */
     .menu-item::after {
         display: none;
     }
 
-    /* Prix centré sur mobile */
+    .menu-item-left {
+        padding-right: 0;
+    }
+
     .menu-item-prix {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         padding-left: 0;
         text-align: center;
-        display: block;
-        padding: .5rem 0;
+        padding: .6rem 0 0;
+        margin-top: .3rem;
         border-top: 1px solid var(--creme-deep);
         color: var(--or);
     }
 
-    /* Tag centré sur mobile */
     .menu-item-tag {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 28px;
         text-align: center;
         width: fit-content;
-        margin: .25rem auto 0;
+        margin: .35rem auto 0;
     }
 
     .menu-deg-body {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 2.25rem;
     }
 
     .menu-deg-aside {
@@ -608,7 +666,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1px;
-        align-items: start;
+        align-items: stretch;
     }
 
     .menu-deg-btn {
@@ -626,63 +684,7 @@
     }
 
     .menu-nav-btn {
-        padding: .9rem .65rem;
-        font-size: .55rem;
-    }
-}
-
-/* ── BANNIÈRES CATÉGORIES ────────────────────────────────── */
-.menu-cat-banner {
-    max-width: 780px;
-    margin: 0 auto 2.5rem;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    box-shadow: 0 8px 32px rgba(44, 32, 22, .12);
-}
-
-.menu-cat-banner picture {
-    display: block;
-}
-
-.menu-cat-banner img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    object-position: center center;
-    display: block;
-    transition: transform .7s var(--ease);
-}
-
-/* Centrage spécifique par catégorie */
-#entrees .menu-cat-banner img {
-    object-position: center 40%;
-    /* burrata : montrer le plat centré */
-}
-
-#poissons .menu-cat-banner img {
-    object-position: center 55%;
-    /* poissons : centrer sur les têtes */
-}
-
-#viandes .menu-cat-banner img {
-    object-position: center 40%;
-}
-
-#desserts .menu-cat-banner img {
-    object-position: center 35%;
-}
-
-.menu-cat-banner:hover img {
-    transform: scale(1.03);
-}
-
-@media (max-width: 768px) {
-    .menu-cat-banner img {
-        height: 200px;
-    }
-
-    .menu-hero {
-        height: 55vh;
-        min-height: 380px;
+        padding: 0 .65rem;
+        font-size: .58rem;
     }
 }

@@ -5,12 +5,19 @@
 
 'use strict';
 
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ── CHEF-REVEAL (rotation + fade au scroll) ─────────────────
    Distinct du .reveal de l'index (translateY simple)
    ─────────────────────────────────────────────────────────── */
 (function () {
     const elements = document.querySelectorAll('.chef-reveal');
     if (!elements.length) return;
+
+    if (REDUCED_MOTION) {
+        elements.forEach(el => el.classList.add('visible'));
+        return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -42,7 +49,7 @@
    ─────────────────────────────────────────────────────────── */
 (function () {
     const heroImg = document.querySelector('.chef-hero-img');
-    if (!heroImg) return;
+    if (!heroImg || REDUCED_MOTION) return;
 
     /* Désactivé sur mobile pour les performances */
     if (window.matchMedia('(max-width: 768px)').matches) return;
@@ -72,6 +79,12 @@
     if (!badge) return;
 
     const target = 2012;
+
+    if (REDUCED_MOTION) {
+        badge.textContent = target;
+        return;
+    }
+
     let started = false;
 
     const observer = new IntersectionObserver((entries) => {
@@ -84,7 +97,7 @@
             function update(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                const ease = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                const ease = 1 - Math.pow(1 - progress, 3);
                 badge.textContent = Math.round(start + (target - start) * ease);
                 if (progress < 1) requestAnimationFrame(update);
             }

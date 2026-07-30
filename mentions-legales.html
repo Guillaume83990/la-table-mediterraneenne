@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C2016" />
     <!-- ── FAVICON ── -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -22,80 +23,98 @@
 
 <body>
 
+    <a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+    <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="La Table Méditerranéenne — Accueil">
                 <span class="logo-name">La Table Méditerranéenne</span>
             </a>
+
             <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                    <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                    <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
-            <a href="https://api.whatsapp.com/send?phone=33612345678" class="header-resa" data-i18n="nav.reserver"
-                target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+
+            <a href="https://api.whatsapp.com/send?phone=33612345678" class="header-resa" target="_blank"
+                rel="noopener">Réserver sur WhatsApp</a>
+
             <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-current" id="lang-current" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="lang-flag">🇫🇷</span><span class="lang-code">FR</span><span
-                        class="lang-arrow">▼</span>
+                <button class="lang-current" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-code">FR</span>
+                    <span class="lang-arrow">▼</span>
                 </button>
-                <div class="lang-dropdown" id="lang-dropdown">
-                    <a href="#" class="active" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
-                    <a href="#" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
-                    <a href="#" data-lang="it"><span class="lang-flag">🇮🇹</span> Italiano</a>
+                <div class="lang-dropdown" role="listbox" id="lang-dropdown">
+                    <span class="lang-option active" role="option" aria-selected="true">Français</span>
+                    <a href="en/mentions-legales.html" class="lang-option" role="option">English</a>
+                    <a href="it/mentions-legales.html" class="lang-option" role="option">Italiano</a>
                 </div>
             </div>
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="mobile-menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </header>
 
+    <!-- ═══════════════════════════════════════
+       MENU MOBILE — overlay 100dvh + scroll interne
+  ═══════════════════════════════════════ -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fermer le menu"></button>
-        <nav>
-            <ul>
-                <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                <li><a href="chef.html" data-i18n="nav.chef">Le Chef</a></li>
-                <li><a href="cave.html" data-i18n="nav.cave">La Cave</a></li>
-                <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
-                <li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li>
-                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" data-i18n="nav.reserver"
-                        target="_blank" rel="noopener">Réserver sur WhatsApp</a></li>
-            </ul>
-        </nav>
-        <div class="mobile-lang">
-            <a href="#" class="mobile-lang-link active" data-lang="fr"><span>🇫🇷</span> Français</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="en"><span>🇬🇧</span> English</a>
-            <span class="mobile-lang-sep">·</span>
-            <a href="#" class="mobile-lang-link" data-lang="it"><span>🇮🇹</span> Italiano</a>
+
+        <div class="mobile-menu-scroll">
+            <nav aria-label="Navigation mobile">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="https://api.whatsapp.com/send?phone=33612345678" class="btn-resa" target="_blank"
+                            rel="noopener">Réserver sur WhatsApp</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="mobile-lang">
+                <span class="mobile-lang-link active">Français</span>
+                <span class="mobile-lang-sep">·</span>
+                <a href="en/mentions-legales.html" class="mobile-lang-link">English</a>
+                <span class="mobile-lang-sep">·</span>
+                <a href="it/mentions-legales.html" class="mobile-lang-link">Italiano</a>
+            </div>
         </div>
     </div>
 
-    <main class="legal-main">
+    <main class="legal-main" id="contenu-principal">
         <div class="legal-hero">
             <div class="container">
-                <p class="legal-breadcrumb"><a href="index.html" data-i18n="nav.accueil">Accueil</a> › <span
-                        data-i18n="footer.legal">Mentions légales</span></p>
-                <h1 data-i18n="footer.legal">Mentions légales</h1>
-                <p class="legal-update" data-i18n="legal.update">Dernière mise à jour : janvier 2025</p>
+                <p class="legal-breadcrumb"><a href="index.html">Accueil</a> › <span>Mentions légales</span></p>
+                <h1>Mentions légales</h1>
+                <p class="legal-update">Dernière mise à jour : janvier 2025</p>
             </div>
         </div>
 
         <div class="container legal-content">
 
             <section class="legal-section">
-                <h2 data-i18n="legal.editeur.title">Éditeur du site</h2>
-                <p data-i18n="legal.editeur.p1">Le présent site internet est édité par :</p>
+                <h2>Éditeur du site</h2>
+                <p>Le présent site internet est édité par :</p>
                 <div class="legal-info-block">
                     <p><strong>La Table Méditerranéenne</strong><br />
                         Société à Responsabilité Limitée (SARL)<br />
@@ -108,12 +127,11 @@
                             href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                     </p>
                 </div>
-                <p data-i18n="legal.editeur.directeur"><strong>Directeur de la publication :</strong> Marc Villeneuve
-                </p>
+                <p><strong>Directeur de la publication :</strong> Marc Villeneuve</p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.hebergeur.title">Hébergeur</h2>
+                <h2>Hébergeur</h2>
                 <div class="legal-info-block">
                     <p><strong>Netlify, Inc.</strong><br />
                         44 Montgomery Street, Suite 300<br />
@@ -124,108 +142,116 @@
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.propriete.title">Propriété intellectuelle</h2>
-                <p data-i18n="legal.propriete.p1">L'ensemble du contenu de ce site (textes, images, vidéos, graphismes,
-                    logos, icônes, sons, logiciels…) est la propriété exclusive de La Table Méditerranéenne ou de ses
-                    partenaires, et est protégé par les lois françaises et internationales relatives à la propriété
-                    intellectuelle.</p>
-                <p data-i18n="legal.propriete.p2">Toute reproduction, représentation, modification, publication,
-                    transmission, dénaturation, totale ou partielle, du site ou de son contenu, par quelque procédé que
-                    ce soit, sans l'autorisation expresse et préalable de La Table Méditerranéenne est interdite et
-                    constituerait une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la
-                    Propriété Intellectuelle.</p>
+                <h2>Propriété intellectuelle</h2>
+                <p>L'ensemble du contenu de ce site (textes, images, vidéos, graphismes, logos, icônes, sons,
+                    logiciels…) est la propriété exclusive de La Table Méditerranéenne ou de ses partenaires, et
+                    est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.
+                </p>
+                <p>Toute reproduction, représentation, modification, publication, transmission, dénaturation,
+                    totale ou partielle, du site ou de son contenu, par quelque procédé que ce soit, sans
+                    l'autorisation expresse et préalable de La Table Méditerranéenne est interdite et constituerait
+                    une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la Propriété
+                    Intellectuelle.</p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.responsabilite.title">Limitation de responsabilité</h2>
-                <p data-i18n="legal.responsabilite.p1">La Table Méditerranéenne s'efforce d'assurer l'exactitude et la
-                    mise à jour des informations diffusées sur ce site. Cependant, elle ne peut garantir l'exactitude,
-                    la précision ou l'exhaustivité des informations mises à disposition sur ce site.</p>
-                <p data-i18n="legal.responsabilite.p2">La Table Méditerranéenne décline toute responsabilité pour toute
-                    imprécision, inexactitude ou omission portant sur des informations disponibles sur ce site, ainsi
-                    que pour tous dommages résultant d'une intrusion frauduleuse d'un tiers.</p>
+                <h2>Limitation de responsabilité</h2>
+                <p>La Table Méditerranéenne s'efforce d'assurer l'exactitude et la mise à jour des informations
+                    diffusées sur ce site. Cependant, elle ne peut garantir l'exactitude, la précision ou
+                    l'exhaustivité des informations mises à disposition sur ce site.</p>
+                <p>La Table Méditerranéenne décline toute responsabilité pour toute imprécision, inexactitude ou
+                    omission portant sur des informations disponibles sur ce site, ainsi que pour tous dommages
+                    résultant d'une intrusion frauduleuse d'un tiers.</p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.liens.title">Liens hypertextes</h2>
-                <p data-i18n="legal.liens.p1">Ce site peut contenir des liens hypertextes vers d'autres sites. La Table
-                    Méditerranéenne ne dispose d'aucun moyen pour contrôler les sites en connexion avec son site
-                    internet et ne répond pas de la disponibilité de tels sites et sources externes.</p>
+                <h2>Liens hypertextes</h2>
+                <p>Ce site peut contenir des liens hypertextes vers d'autres sites. La Table Méditerranéenne ne
+                    dispose d'aucun moyen pour contrôler les sites en connexion avec son site internet et ne
+                    répond pas de la disponibilité de tels sites et sources externes.</p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.donnees.title">Données personnelles</h2>
-                <p data-i18n="legal.donnees.p1">Les informations recueillies via les formulaires de ce site sont
-                    traitées conformément à notre <a href="politique-confidentialite.html"
-                        data-i18n="footer.privacy">Politique de confidentialité</a> et au Règlement Général sur la
-                    Protection des Données (RGPD).</p>
-                <p data-i18n="legal.donnees.p2">Conformément à la loi Informatique et Libertés du 6 janvier 1978
-                    modifiée, vous disposez d'un droit d'accès, de rectification et de suppression des données vous
-                    concernant. Pour exercer ces droits, contactez-nous à : <a
-                        href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a></p>
+                <h2>Données personnelles</h2>
+                <p>Les informations recueillies via les formulaires de ce site sont traitées conformément à notre
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a> et au Règlement
+                    Général sur la Protection des Données (RGPD).
+                </p>
+                <p>Conformément à la loi Informatique et Libertés du 6 janvier 1978 modifiée, vous disposez d'un
+                    droit d'accès, de rectification et de suppression des données vous concernant. Pour exercer
+                    ces droits, contactez-nous à : <a
+                        href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
+                </p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.cookies.title">Cookies</h2>
-                <p data-i18n="legal.cookies.p1">Ce site utilise des cookies techniques nécessaires à son bon
-                    fonctionnement (préférence de langue). Pour en savoir plus, consultez notre <a href="cookies.html"
-                        data-i18n="legal.cookies.link">Politique de cookies</a>.</p>
+                <h2>Cookies</h2>
+                <p>Ce site utilise des cookies techniques nécessaires à son bon fonctionnement. Pour en savoir
+                    plus, consultez notre <a href="cookies.html">Politique de cookies</a>.</p>
             </section>
 
             <section class="legal-section">
-                <h2 data-i18n="legal.droit.title">Droit applicable</h2>
-                <p data-i18n="legal.droit.p1">Le présent site et ses mentions légales sont soumis au droit français. En
-                    cas de litige, les tribunaux français seront compétents.</p>
+                <h2>Droit applicable</h2>
+                <p>Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, les
+                    tribunaux français seront compétents.</p>
             </section>
 
             <div class="legal-nav-pages">
-                <a href="politique-confidentialite.html" class="legal-page-link" data-i18n="footer.privacy">Politique de
-                    confidentialité →</a>
-                <a href="cookies.html" class="legal-page-link" data-i18n="legal.cookies.link">Politique de cookies →</a>
+                <a href="politique-confidentialite.html" class="legal-page-link">Politique de confidentialité →</a>
+                <a href="cookies.html" class="legal-page-link">Politique de cookies →</a>
             </div>
 
         </div>
     </main>
 
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="index.html" class="logo logo-footer"><span class="logo-name">La Table
                         Méditerranéenne</span></a>
-                <p data-i18n="footer.desc">Restaurant gastronomique au cœur de Saint-Tropez.</p>
+                <p>Restaurant gastronomique au cœur de Saint-Tropez.<br />Cuisine méditerranéenne, produits du
+                    terroir varois.</p>
             </div>
             <div class="footer-nav">
-                <h3 data-i18n="footer.nav.title">Navigation</h3>
+                <h3>Navigation</h3>
                 <ul>
-                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-                    <li><a href="menu.html" data-i18n="nav.carte">La Carte</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">La Carte</a></li>
+                    <li><a href="chef.html">Le Chef</a></li>
+                    <li><a href="cave.html">La Cave</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="evenements.html">Événements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3 data-i18n="footer.loc.title">Nous trouver</h3>
-                <address>8 Place des Lices<br />83990 Saint-Tropez<br /><a href="tel:+33494561234">04 94 56 12 34</a>
+                <h3>Nous trouver</h3>
+                <address>
+                    8 Place des Lices<br />83990 Saint-Tropez<br />
+                    <a href="tel:+33494561234">04 94 56 12 34</a><br />
+                    <a href="mailto:contact@la-table-mediterraneenne.fr">contact@la-table-mediterraneenne.fr</a>
                 </address>
-                <p class="footer-horaires" data-i18n="footer.horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30</p>
+                <p class="footer-horaires">Mar–Sam : 12h–14h30 &amp; 19h–22h30<br />Dimanche &amp; Lundi : fermé</p>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
-                <p>© 2025 La Table Méditerranéenne</p>
+                <p>© 2025 La Table Méditerranéenne — Tous droits réservés</p>
                 <ul>
-                    <li><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a></li>
-                    <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Politique de
-                            confidentialité</a></li>
-                    <li><a href="cookies.html" data-i18n="legal.cookies.link">Cookies</a></li>
+                    <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
                 </ul>
-                <p><span data-i18n="footer.credit">Réalisé par</span> <a href="https://sudwebproject.com"
-                        target="_blank" rel="noopener">Sud Web Project</a></p>
+                <p><span>Réalisé par</span> <a href="https://sudwebproject.com" target="_blank" rel="noopener">Sud Web
+                        Project</a></p>
             </div>
         </div>
     </footer>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/legal.js"></script>
     <script src="js/cookie-banner.js"></script>
 </body>

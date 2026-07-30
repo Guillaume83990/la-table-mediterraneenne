@@ -17,13 +17,23 @@
     transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: reduce) {
+
+    .ct-reveal,
+    .ct-hero-label,
+    .ct-hero-title,
+    .ct-hero-sub {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
 
 /* ── HERO BANDEAU ────────────────────────────────────────── */
 .ct-hero {
     position: relative;
-    height: 42vh;
-    min-height: 280px;
-    max-height: 420px;
+    height: clamp(260px, 40vh, 420px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,7 +62,7 @@
     position: relative;
     z-index: 2;
     text-align: center;
-    padding-top: var(--header-h);
+    padding-top: calc(var(--header-h) + .5rem);
     padding-inline: 1.5rem;
 }
 
@@ -70,7 +80,7 @@
 
 .ct-hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-size: clamp(2.1rem, 7vw + 0.5rem, 5rem);
     font-weight: 300;
     color: var(--blanc);
     line-height: 1.05;
@@ -114,8 +124,22 @@
 .ct-main-grid {
     display: grid;
     grid-template-columns: 380px 1fr;
-    gap: clamp(3rem, 6vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 6rem);
     align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .ct-main-grid {
+        grid-template-columns: 320px 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ct-main-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
 }
 
 
@@ -123,11 +147,11 @@
 .ct-infos {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: clamp(2rem, 4vw, 2.5rem);
 }
 
 .ct-bloc {
-    padding-bottom: 2.5rem;
+    padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
     border-bottom: 1px solid var(--gris-light);
 }
 
@@ -161,13 +185,15 @@
 }
 
 .ct-map-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
     font-family: var(--font-body);
     font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--or-dark);
     text-decoration: none;
     border-bottom: 1px solid var(--or-light);
-    padding-bottom: .1rem;
     transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
@@ -187,6 +213,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    min-height: var(--touch);
     text-decoration: none;
     padding: .85rem 1rem;
     border-radius: var(--radius-sm);
@@ -328,12 +355,12 @@
 .ct-form-wrap {
     background-color: var(--creme);
     border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .ct-form-title {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-size: clamp(1.4rem, 2.5vw + 0.5rem, 2rem);
     font-weight: 400;
     color: var(--brun);
     margin-bottom: .5rem;
@@ -349,8 +376,8 @@
 .ct-form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin-bottom: 1.25rem;
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
 }
 
 .ct-form-group {
@@ -360,7 +387,7 @@
 }
 
 .ct-form-full {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
 }
 
 .ct-form-group label {
@@ -382,6 +409,7 @@
     border: 1.5px solid var(--gris-light);
     border-radius: var(--radius-sm);
     padding: .75rem 1rem;
+    min-height: var(--touch);
     width: 100%;
     appearance: none;
     transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
@@ -413,6 +441,7 @@
     color: var(--gris-txt);
     line-height: 1.5;
     flex: 1;
+    min-width: 200px;
 }
 
 .ct-form-success {
@@ -440,6 +469,17 @@
     color: var(--brun-mid);
 }
 
+@media (max-width: 640px) {
+    .ct-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 
 /* ── CARTE MAPS ──────────────────────────────────────────── */
 .ct-map-section {
@@ -447,12 +487,12 @@
 }
 
 .ct-map-header {
-    padding-block: 3rem 2rem;
+    padding-block: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 3vw, 2rem);
     text-align: center;
 }
 
 .ct-map-header h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-size: clamp(1.6rem, 3.5vw + 0.5rem, 2.5rem);
     color: var(--brun);
     margin-bottom: .5rem;
 }
@@ -468,8 +508,9 @@
 }
 
 .ct-map-embed {
+    position: relative;
     width: 100%;
-    height: 480px;
+    height: clamp(280px, 45vw, 480px);
     overflow: hidden;
 }
 
@@ -479,6 +520,30 @@
     display: block;
     border: 0;
     filter: grayscale(15%) contrast(1.05);
+}
+
+.ct-map-ph-inner {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.ct-map-ph-icon {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: .75rem;
+}
+
+.ct-map-ph-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--brun);
+    margin-bottom: .25rem;
+}
+
+.ct-map-ph-addr {
+    font-size: var(--fs-sm);
+    color: var(--gris-txt);
+    margin-bottom: 1.25rem;
 }
 
 
@@ -491,13 +556,13 @@
 .ct-acces-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    margin-top: clamp(2.25rem, 5vw, 4rem);
 }
 
 .ct-acces-item {
     text-align: center;
-    padding: 2rem 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2rem) 1.5rem;
     background-color: var(--creme);
     border-radius: var(--radius-md);
     transition: box-shadow var(--dur-fast) var(--ease);
@@ -528,6 +593,20 @@
     font-weight: 300;
 }
 
+@media (max-width: 900px) {
+    .ct-acces-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .ct-acces-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-inline: auto;
+    }
+}
+
 
 /* ── CTA ─────────────────────────────────────────────────── */
 .ct-cta {
@@ -546,7 +625,7 @@
 }
 
 .ct-cta h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.6rem, 3.5vw + 0.5rem, 2.75rem);
     color: var(--creme);
     margin-bottom: 1rem;
 }
@@ -572,6 +651,8 @@
 .btn-secondary-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 500;
@@ -579,7 +660,7 @@
     text-transform: uppercase;
     color: var(--creme);
     border: 1.5px solid rgba(245, 239, 228, .4);
-    padding: .85rem 1.75rem;
+    padding: 0 1.75rem;
     border-radius: var(--radius-sm);
     text-decoration: none;
     transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
@@ -590,55 +671,14 @@
     color: var(--or-light);
 }
 
-
-/* ── RESPONSIVE ──────────────────────────────────────────── */
-@media (max-width: 1024px) {
-    .ct-main-grid {
-        grid-template-columns: 320px 1fr;
-        gap: 3rem;
-    }
-
-    .ct-acces-grid {
-        grid-template-columns: 1fr 1fr 1fr;
-    }
-}
-
-@media (max-width: 768px) {
-    .ct-hero {
-        height: 35vh;
-        min-height: 240px;
-    }
-
-    .ct-hero-title {
-        font-size: clamp(2rem, 8vw, 3rem);
-    }
-
-    .ct-main-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-
-    .ct-form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .ct-form-footer {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .ct-acces-grid {
-        grid-template-columns: 1fr;
-        max-width: 420px;
-        margin-inline: auto;
-    }
-
-    .ct-map-embed {
-        height: 300px;
-    }
-
+@media (max-width: 640px) {
     .ct-cta-btns {
         flex-direction: column;
         align-items: center;
+    }
+
+    .ct-cta-btns>* {
+        width: 100%;
+        max-width: 320px;
     }
 }
